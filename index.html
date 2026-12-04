@@ -1,0 +1,2540 @@
+<title>Falar — seis línguas</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Falar">
+<meta name="theme-color" content="#12100d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+  :root{
+    --bg:#f5f2ea; --panel:#fffdf7; --panel2:#faf6ec; --ink:#1b1915; --muted:#6c6356;
+    --line:#e4ddcd; --gold:#8a6d2f; --goldl:#b08d3f;
+    --warn:#a8412f; --warn-bg:#fbeeea; --good:#2f6b4f; --good-bg:#eaf3ee;
+    --blue:#39618c; --blue-bg:#ebf1f7; --veil:rgba(27,25,21,.52);
+    color-scheme:light;
+  }
+  @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
+    --bg:#12100d; --panel:#1c1915; --panel2:#221e18; --ink:#eee8dc; --muted:#9a9184;
+    --line:#332e26; --gold:#cba86a; --goldl:#e0c288;
+    --warn:#e08b78; --warn-bg:#331f1a; --good:#8fc7a7; --good-bg:#17291f;
+    --blue:#8db3d8; --blue-bg:#1a2430; --veil:rgba(0,0,0,.68);
+    color-scheme:dark; } }
+  :root[data-theme="dark"]{
+    --bg:#12100d; --panel:#1c1915; --panel2:#221e18; --ink:#eee8dc; --muted:#9a9184;
+    --line:#332e26; --gold:#cba86a; --goldl:#e0c288;
+    --warn:#e08b78; --warn-bg:#331f1a; --good:#8fc7a7; --good-bg:#17291f;
+    --blue:#8db3d8; --blue-bg:#1a2430; --veil:rgba(0,0,0,.68);
+    color-scheme:dark; }
+
+  *{box-sizing:border-box}
+  html{overscroll-behavior:none}
+  body{background:var(--bg);color:var(--ink);margin:0;
+    font-family:system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.45;
+    -webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;
+    padding-left:max(14px,env(safe-area-inset-left,0px));
+    padding-right:max(14px,env(safe-area-inset-right,0px));
+    padding-top:max(8px,env(safe-area-inset-top,0px));
+    padding-bottom:max(84px,calc(72px + env(safe-area-inset-bottom,0px)))}
+  .wrap{max-width:560px;margin:0 auto}
+
+  header{padding:4px 0 7px}
+  .brand{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700;
+    color:var(--gold)}
+  .langs{display:flex;gap:5px;overflow-x:auto;padding:0 0 10px;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .langs::-webkit-scrollbar{display:none}
+  .langs button{font:inherit;font-size:.74rem;font-weight:600;padding:7px 11px;
+    border-radius:999px;border:1px solid var(--line);background:var(--panel);
+    color:var(--muted);cursor:pointer;min-height:0;flex:none;white-space:nowrap}
+  .langs button.on{background:var(--gold);border-color:var(--gold);color:#fff}
+  .langs button:disabled{opacity:.42}
+
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;
+    padding:14px;margin-bottom:10px}
+  h2{font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);
+    margin:0 0 9px;font-weight:700}
+  h3{font-size:1rem;margin:0 0 6px;font-weight:700}
+  p{margin:0 0 8px;font-size:.87rem} p:last-child{margin-bottom:0}
+  .muted{color:var(--muted);font-size:.8rem}
+  .big{font-size:2.1rem;line-height:1.25;font-weight:600;letter-spacing:.02em}
+  .huge{font-size:3.6rem;line-height:1.1;font-weight:600}
+  .rom{font-family:ui-monospace,monospace;font-size:.82rem;color:var(--muted);margin-top:4px}
+  .pron{background:var(--blue-bg);color:var(--blue);border-left:3px solid var(--blue);
+    padding:7px 10px;border-radius:5px;font-size:.88rem;font-weight:600;margin:8px 0}
+  .pron small{display:block;font-weight:400;font-size:.68rem;opacity:.8;letter-spacing:.06em;
+    text-transform:uppercase;margin-bottom:2px}
+  .trad{font-size:1rem;font-weight:600;margin-top:6px}
+  .nota{font-size:.8rem;color:var(--muted);margin-top:6px;font-style:italic}
+
+  button{font:inherit;font-size:.84rem;font-weight:600;padding:12px 10px;border-radius:9px;
+    border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;
+    min-height:46px}
+  button:active{transform:scale(.98)} button:disabled{opacity:.42}
+  button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .primary{background:var(--gold);color:#fff;border-color:var(--gold)}
+  .row{display:flex;gap:7px} .row>*{flex:1}
+  .say{display:inline-flex;align-items:center;justify-content:center;gap:5px;
+    min-height:40px;padding:8px 14px;border-radius:999px;flex:none}
+  .say.round{width:46px;padding:0}
+  .saybar{display:flex;gap:7px;align-items:center;margin-top:10px}
+
+  .item{border-top:1px solid var(--line);padding:11px 0;display:flex;gap:10px;
+    align-items:flex-start}
+  .item:first-of-type{border-top:0}
+  .item .txt{flex:1;min-width:0}
+  .item .sign{font-size:1.5rem;font-weight:700;line-height:1.25;margin-bottom:2px}
+  .item .prbig{font-size:1.06rem;font-weight:700;color:var(--blue);line-height:1.3}
+  .item .trbig{font-size:.92rem;font-weight:600;margin-top:3px}
+  .item .orig{font-size:.82rem;color:var(--muted);margin-top:3px}
+  .item .nt{font-size:.75rem;color:var(--muted);font-style:italic;margin-top:4px}
+  .item button{flex:none;width:40px;min-height:40px;padding:0;border-radius:999px;font-size:1rem}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:7px}
+  .kana{background:var(--panel2);border:1px solid var(--line);border-radius:9px;
+    padding:9px 4px;text-align:center;cursor:pointer;min-height:auto}
+  .kana .c{font-size:1.6rem;font-weight:600;line-height:1.1}
+  .kana .r{font-size:.66rem;color:var(--muted);margin-top:2px}
+
+  nav{position:fixed;left:0;right:0;bottom:0;background:var(--panel);
+    border-top:1px solid var(--line);display:flex;z-index:20;
+    padding-bottom:env(safe-area-inset-bottom,0px)}
+  nav button{flex:1;border:0;background:none;border-radius:0;padding:9px 2px 7px;
+    font-size:.6rem;font-weight:600;color:var(--muted);min-height:0;letter-spacing:.04em}
+  nav button.on{color:var(--gold)}
+  nav .ic{display:block;font-size:1.12rem;margin-bottom:1px;line-height:1}
+
+  .pill{display:inline-block;font-size:.66rem;font-weight:700;padding:3px 8px;
+    border-radius:999px;background:var(--panel2);color:var(--muted);border:1px solid var(--line)}
+  .pill.due{background:var(--warn-bg);color:var(--warn);border-color:var(--warn)}
+  .pill.ok{background:var(--good-bg);color:var(--good);border-color:var(--good)}
+  button.qt{min-height:0;padding:4px 11px;border-radius:999px;font-size:.75rem;
+    flex:none;margin-left:5px}
+  button.qt.on{background:var(--gold);color:#fff;border-color:var(--gold)}
+  .bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:8px 0 4px}
+  .bar i{display:block;height:100%;background:var(--gold)}
+  .alert{background:var(--warn-bg);border-left:3px solid var(--warn);color:var(--warn);
+    padding:10px 12px;border-radius:6px;font-size:.82rem;margin-bottom:10px}
+  .alert b{display:block;margin-bottom:3px}
+  .ok-box{background:var(--good-bg);border-left:3px solid var(--good);color:var(--good);
+    padding:10px 12px;border-radius:6px;font-size:.82rem;margin-bottom:10px}
+  details{border-top:1px solid var(--line);padding-top:9px;margin-top:9px}
+  summary{font-size:.78rem;font-weight:600;color:var(--gold);cursor:pointer}
+  .week{border-left:2px solid var(--line);padding:0 0 12px 12px;margin-left:4px}
+  .week.now{border-color:var(--gold)}
+  .week h3{font-size:.88rem}
+  .week li{font-size:.82rem;color:var(--muted);margin-bottom:3px}
+  ul{margin:4px 0 0;padding-left:16px}
+  .studywrap{position:fixed;inset:0;background:var(--bg);z-index:40;display:none;
+    flex-direction:column;padding:max(12px,env(safe-area-inset-top,0px)) 16px
+    max(16px,env(safe-area-inset-bottom,0px))}
+  .studywrap.open{display:flex}
+  .stop{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+  .stop button{min-height:38px;padding:7px 12px;font-size:.76rem;flex:none}
+  .scard{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;gap:4px;overflow-y:auto;padding:10px 0}
+  .ask{font-size:1.5rem;font-weight:700;line-height:1.3;max-width:19ch}
+  .origbig{font-size:.95rem;color:var(--muted);margin-top:7px}
+  .sgrade{display:flex;gap:7px;margin-top:10px}
+  .sgrade button{flex:1;font-size:.8rem}
+  .g0{border-color:var(--warn);color:var(--warn)}
+  .g1{border-color:var(--goldl);color:var(--goldl)}
+  .g2{border-color:var(--good);color:var(--good)}
+</style>
+
+<div class="wrap">
+  <header><span class="brand">Falar</span></header>
+  <div class="langs" id="langs"></div>
+  <div id="view"></div>
+</div>
+
+<nav id="nav"></nav>
+
+<div class="studywrap" id="study">
+  <div class="stop">
+    <button id="squit">Sair</button>
+    <span class="pill" id="sprog"></span>
+  </div>
+  <div class="scard" id="scard"></div>
+  <div id="sactions"></div>
+</div>
+
+<script>
+/* Japonês — conteúdo. Pronúncia escrita para ouvido português (pt-PT/pt-BR).
+   x = som de "xadrez"; tch = "tcheco"; dj = "adjacente"; r = r brando de "caro". */
+window.LANG_JA={
+code:'ja', bcp:'ja-JP', name:'Japonês', native:'日本語',
+voiceHint:'Kyoko, Otoya ou uma voz Siri japonesa',
+
+sounds:[
+{id:'vogais', title:'As cinco vogais — já as tens',
+ body:'Japonês tem cinco vogais e são praticamente as portuguesas: <b>a i u e o</b>, sempre '+
+  'puras, nunca ditongadas, nunca reduzidas. Isto é um presente: a maior parte dos ingleses '+
+  'nunca chega a soar bem em japonês por causa disto, e tu já lá estás.<br><br>'+
+  'A única diferença: o <b>u</b> japonês é dito <i>sem arredondar os lábios</i>. Diz "u" '+
+  'português e depois espalma os lábios como se fosses sorrir. É esse.',
+ drills:[{j:'あいうえお',r:'a i u e o',p:'a i u e o',t:'as cinco vogais'},
+   {j:'うえ',r:'ue',p:'u-é',t:'em cima'},{j:'あお',r:'ao',p:'a-o',t:'azul'},
+   {j:'いえ',r:'ie',p:'i-é',t:'casa'},{j:'おい',r:'oi',p:'o-i',t:'sobrinho'}]},
+
+{id:'mora', title:'Tempo: cada sílaba vale um batimento',
+ body:'Esta é a mudança grande. Em português carregamos numa sílaba e comemos as outras '+
+  '("Tóquio" = TÓ-kio, duas e meia). Em japonês <b>cada unidade dura exactamente o mesmo</b>, '+
+  'como notas de metrónomo.<br><br>とうきょう não é "Tókio". É <b>to-o-kyo-o</b>, quatro '+
+  'batimentos iguais. Bate com o dedo na mesa enquanto dizes. Se fizeres só isto, já soas '+
+  'melhor que a maioria dos estrangeiros.',
+ drills:[{j:'とうきょう',r:'Tōkyō',p:'to-o-kio-o (4 batimentos)',t:'Tóquio'},
+   {j:'おおさか',r:'Ōsaka',p:'o-o-sa-ka (4)',t:'Osaka'},
+   {j:'きょうと',r:'Kyōto',p:'kio-o-to (3)',t:'Quioto'},
+   {j:'ありがとう',r:'arigatō',p:'a-ri-ga-to-o (5)',t:'obrigado'},
+   {j:'おばさん',r:'obasan',p:'o-ba-san',t:'tia / senhora'},
+   {j:'おばあさん',r:'obāsan',p:'o-ba-a-san (um batimento a mais)',t:'avó'}]},
+
+{id:'r', title:'O R japonês — já o tens na boca',
+ body:'ら り る れ ろ não é o L inglês nem o RR de "carro". É <b>exactamente o r brando '+
+  'de "caro", "para", "hora"</b> — a língua toca o céu da boca uma vez e sai.<br><br>'+
+  'Outro presente da tua língua materna. Não penses nisto, só não exageres.',
+ drills:[{j:'らりるれろ',r:'ra ri ru re ro',p:'ra ri ru re ro (r de "caro")',t:''},
+   {j:'ありがとう',r:'arigatō',p:'a-ri-ga-to-o',t:'obrigado'},
+   {j:'さようなら',r:'sayōnara',p:'sa-io-o-na-ra',t:'adeus'},
+   {j:'りょかん',r:'ryokan',p:'rio-kan',t:'pousada tradicional'},
+   {j:'とり',r:'tori',p:'to-ri',t:'pássaro / frango'}]},
+
+{id:'fu', title:'ふ — nem F nem H',
+ body:'ふ não se faz com os dentes no lábio como o nosso <b>F</b>. Junta os dois lábios '+
+  'como se fosses <b>apagar uma vela</b> e sopra. Sai algo entre F e H.',
+ drills:[{j:'ふじさん',r:'Fujisan',p:'fu-dji-san (sopro, sem dentes)',t:'Monte Fuji'},
+   {j:'ふたつ',r:'futatsu',p:'fu-ta-tsu',t:'dois (objectos)'},
+   {j:'おふろ',r:'ofuro',p:'o-fu-ro',t:'banho'}]},
+
+{id:'tsu', title:'つ e o っ pequeno',
+ body:'<b>つ</b> = "tsu", o som de "tsé-tsé". Começa com a língua no T e solta para S.'+
+  '<br><br><b>っ</b> (um つ pequeno) não se diz: é <b>um batimento de silêncio</b>, a '+
+  'consoante seguinte fica presa. きって = ki-(pausa)-te. É a diferença entre palavras '+
+  'diferentes, não é um pormenor.',
+ drills:[{j:'つなみ',r:'tsunami',p:'tsu-na-mi',t:'tsunami'},
+   {j:'きて',r:'kite',p:'ki-te',t:'vem cá'},
+   {j:'きって',r:'kitte',p:'ki-(pausa)-te',t:'selo'},
+   {j:'いっぱい',r:'ippai',p:'i-(pausa)-pai',t:'cheio / muito'},
+   {j:'ちょっと',r:'chotto',p:'tcho-(pausa)-to',t:'um pouco'}]},
+
+{id:'n', title:'ん — uma consoante com batimento próprio',
+ body:'O <b>ん</b> vale um batimento inteiro, ao contrário do nosso "n" final. E muda de '+
+  'forma conforme o que vem a seguir: antes de <b>p/b/m</b> soa M, antes de <b>k/g</b> soa '+
+  'como o "ng" de "tango". Não forces — a tua boca faz isso sozinha se lhe deres o tempo.',
+ drills:[{j:'にほん',r:'Nihon',p:'ni-ho-n (3 batimentos)',t:'Japão'},
+   {j:'せんぱい',r:'senpai',p:'sem-pai',t:'veterano / mais velho'},
+   {j:'りんご',r:'ringo',p:'rin-go (n nasal)',t:'maçã'},
+   {j:'こんにちは',r:"kon'nichiwa",p:'kon-ni-tchi-uá',t:'olá'}]},
+
+{id:'devoz', title:'As vogais que desaparecem',
+ body:'Entre consoantes surdas (k, s, t, h, p) ou no fim de palavra, o <b>u</b> e o <b>i</b> '+
+  'quase somem. Isto é o que faz a diferença entre soar a manual e soar a pessoa.<br><br>'+
+  'です não é "dessu", é <b>"déss"</b>. ました é <b>"máshta"</b>. すき é <b>"ski"</b>.',
+ drills:[{j:'です',r:'desu',p:'déss (não "dessu")',t:'é / sou'},
+   {j:'しつれいします',r:'shitsurei shimasu',p:'xtsu-rei xi-mass',t:'com licença'},
+   {j:'すきです',r:'suki desu',p:'ski déss',t:'gosto'},
+   {j:'わかりました',r:'wakarimashita',p:'ua-ka-ri-máxta',t:'entendi'}]},
+
+{id:'acento', title:'Não carregues em sílaba nenhuma',
+ body:'Português vive de acento tónico. Japonês <b>não tem</b> — tem altura (agudo/grave), '+
+  'não força. Se disseres aRIgato com força no RI, soa estrangeiro.<br><br>'+
+  'Regra prática: <b>diz tudo plano e igual</b>. Vais estar certo 90% das vezes, e isso '+
+  'chega perfeitamente para conversar.',
+ drills:[{j:'ありがとうございます',r:'arigatō gozaimasu',p:'a-ri-ga-to-o go-zai-mass — plano',t:'muito obrigado'},
+   {j:'はし',r:'hashi',p:'ha-xi (agudo no fim = ponte)',t:'ponte / pauzinhos'},
+   {j:'すみません',r:'sumimasen',p:'su-mi-ma-sen — plano',t:'desculpe'}]}
+],
+
+kana:[
+{set:'Placas que vais ver todos os dias', items:[
+ {c:'出口',r:'deguchi',p:'de-gu-tchi',m:'saída'},
+ {c:'入口',r:'iriguchi',p:'i-ri-gu-tchi',m:'entrada'},
+ {c:'お手洗い',r:'otearai',p:'o-te-a-rai',m:'casa de banho'},
+ {c:'トイレ',r:'toire',p:'to-i-re',m:'casa de banho'},
+ {c:'駅',r:'eki',p:'é-ki',m:'estação'},
+ {c:'改札',r:'kaisatsu',p:'kai-sa-tsu',m:'cancela dos bilhetes'},
+ {c:'切符',r:'kippu',p:'ki-(pausa)-pu',m:'bilhete'},
+ {c:'精算',r:'seisan',p:'sei-san',m:'acerto de bilhete, se pagaste a menos'},
+ {c:'男',r:'otoko',p:'o-to-ko',m:'homem'},
+ {c:'女',r:'onna',p:'o-(pausa)-na',m:'mulher'},
+ {c:'押す',r:'osu',p:'o-su',m:'empurrar'},
+ {c:'引く',r:'hiku',p:'xi-ku',m:'puxar'},
+ {c:'営業中',r:'eigyōchū',p:'ei-guio-o-tchu-u',m:'aberto'},
+ {c:'準備中',r:'junbichū',p:'djun-bi-tchu-u',m:'fechado, a preparar'},
+ {c:'禁煙',r:"kin'en",p:'kin-en',m:'proibido fumar'},
+ {c:'病院',r:'byōin',p:'bio-o-in',m:'hospital'},
+ {c:'薬局',r:'yakkyoku',p:'iá-(pausa)-kio-ku',m:'farmácia'},
+ {c:'コンビニ',r:'konbini',p:'kom-bi-ni',m:'loja de conveniência'},
+ {c:'円',r:'en',p:'en',m:'iene (¥)'},
+ {c:'無料',r:'muryō',p:'mu-rio-o',m:'grátis'},
+ {c:'注意',r:'chūi',p:'tchu-u-i',m:'atenção'},
+ {c:'危険',r:'kiken',p:'ki-ken',m:'perigo'},
+ {c:'非常口',r:'hijōguchi',p:'xi-djo-o-gu-tchi',m:'saída de emergência'},
+ {c:'案内',r:'annai',p:'a-(pausa)-nai',m:'informações'}]},
+
+{set:'Hiragana — linha A e K', items:[
+ {c:'あ',r:'a',m:'um "A" com uma perna cruzada'},{c:'い',r:'i',m:'duas barras = ii'},
+ {c:'う',r:'u',m:'um "u" com chapéu'},{c:'え',r:'e',m:'parece um "e" de mão'},
+ {c:'お',r:'o',m:'um "o" com laço'},
+ {c:'か',r:'ka',m:'uma faca (ka-ca)'},{c:'き',r:'ki',m:'uma chave (key)'},
+ {c:'く',r:'ku',m:'um bico de cuco'},{c:'け',r:'ke',m:'um "k" espreguiçado'},
+ {c:'こ',r:'ko',m:'duas linhas = duas cordas'}]},
+{set:'Hiragana — S e T', items:[
+ {c:'さ',r:'sa',m:'um anzol'},{c:'し',r:'shi',m:'um gancho — "xi"'},
+ {c:'す',r:'su',m:'um laço com cauda'},{c:'せ',r:'se',m:'uma boca aberta'},
+ {c:'そ',r:'so',m:'um ziguezague'},
+ {c:'た',r:'ta',m:'um "ta" de mesa'},{c:'ち',r:'chi',m:'espelho do た — "tchi"'},
+ {c:'つ',r:'tsu',m:'uma onda — tsunami'},{c:'て',r:'te',m:'uma mão (te = mão)'},
+ {c:'と',r:'to',m:'um prego com dedo'}]},
+{set:'Hiragana — N e H', items:[
+ {c:'な',r:'na',m:'uma cruz com nó'},{c:'に',r:'ni',m:'duas linhas = ni (2)'},
+ {c:'ぬ',r:'nu',m:'macarrão (noodle)'},{c:'ね',r:'ne',m:'um gato (neko)'},
+ {c:'の',r:'no',m:'um rodopio — fácil'},
+ {c:'は',r:'ha',m:'o "ha" com escada'},{c:'ひ',r:'hi',m:'um sorriso'},
+ {c:'ふ',r:'fu',m:'o monte Fuji'},{c:'へ',r:'he',m:'uma colina'},
+ {c:'ほ',r:'ho',m:'は com telhado'}]},
+{set:'Hiragana — M, Y, R', items:[
+ {c:'ま',r:'ma',m:'mãe com laço'},{c:'み',r:'mi',m:'um 21 — "mi"'},
+ {c:'む',r:'mu',m:'uma vaca a dizer mu'},{c:'め',r:'me',m:'um olho (me = olho)'},
+ {c:'も',r:'mo',m:'um anzol com dois'},
+ {c:'や',r:'ya',m:'um ioiô'},{c:'ゆ',r:'yu',m:'um peixe'},{c:'よ',r:'yo',m:'um remo'},
+ {c:'ら',r:'ra',m:'r de "caro"'},{c:'り',r:'ri',m:'duas linhas tortas'},
+ {c:'る',r:'ru',m:'laço fechado'},{c:'れ',r:'re',m:'laço aberto'},{c:'ろ',r:'ro',m:'る sem laço'}]},
+{set:'Hiragana — W, N e vozeadas', items:[
+ {c:'わ',r:'wa',m:'parecido com れ'},{c:'を',r:'o (partícula)',m:'só como partícula'},
+ {c:'ん',r:'n',m:'o único n sozinho'},
+ {c:'が',r:'ga',m:'か + aspas'},{c:'ざ',r:'za',m:'さ + aspas'},
+ {c:'だ',r:'da',m:'た + aspas'},{c:'ば',r:'ba',m:'は + aspas'},
+ {c:'ぱ',r:'pa',m:'は + círculo'},{c:'じ',r:'ji',m:'し + aspas — "dji"'},
+ {c:'ず',r:'zu',m:'す + aspas'}]},
+{set:'Katakana — o essencial para sobreviver', items:[
+ {c:'ア',r:'a',m:''},{c:'イ',r:'i',m:''},{c:'ウ',r:'u',m:''},{c:'エ',r:'e',m:''},
+ {c:'オ',r:'o',m:''},{c:'カ',r:'ka',m:''},{c:'コ',r:'ko',m:''},{c:'シ',r:'shi',m:'traços de lado'},
+ {c:'ス',r:'su',m:''},{c:'ソ',r:'so',m:'traços de cima'},{c:'ト',r:'to',m:''},
+ {c:'ナ',r:'na',m:''},{c:'ニ',r:'ni',m:''},{c:'ハ',r:'ha',m:''},{c:'フ',r:'fu',m:''},
+ {c:'ホ',r:'ho',m:''},{c:'マ',r:'ma',m:''},{c:'ミ',r:'mi',m:''},{c:'ラ',r:'ra',m:''},
+ {c:'リ',r:'ri',m:''},{c:'ル',r:'ru',m:''},{c:'レ',r:'re',m:''},{c:'ロ',r:'ro',m:''},
+ {c:'ン',r:'n',m:'parecido com ソ'},{c:'ー',r:'vogal longa',m:'traço = esticar'}]}
+],
+
+decks:[
+{id:'basico', title:'As primeiras vinte', note:'Se só aprenderes isto, já passas a semana.',
+ items:[
+ {j:'こんにちは',r:"kon'nichiwa",p:'kon-ni-tchi-uá',t:'olá / boa tarde',n:'Só das 11h ao anoitecer.'},
+ {j:'おはようございます',r:'ohayō gozaimasu',p:'o-ha-io-o go-zai-mass',t:'bom dia',n:'Até cerca das 11h.'},
+ {j:'こんばんは',r:"konbanwa",p:'kom-ban-uá',t:'boa noite (ao chegar)',n:''},
+ {j:'ありがとうございます',r:'arigatō gozaimasu',p:'a-ri-ga-to-o go-zai-mass',t:'muito obrigado',n:'A forma completa. Usa esta com desconhecidos.'},
+ {j:'すみません',r:'sumimasen',p:'su-mi-ma-sen',t:'desculpe / com licença / obrigado',n:'A palavra mais útil do idioma. Serve para chamar alguém, pedir desculpa e agradecer um favor.'},
+ {j:'はい',r:'hai',p:'rái',t:'sim',n:''},
+ {j:'いいえ',r:'iie',p:'i-i-é',t:'não',n:'Raramente dito directamente. Normalmente usa-se ちがいます.'},
+ {j:'おねがいします',r:'onegai shimasu',p:'o-ne-gai xi-mass',t:'por favor / peço-lhe',n:'Usa ao pedir seja o que for.'},
+ {j:'だいじょうぶです',r:'daijōbu desu',p:'dai-djo-o-bu déss',t:'está tudo bem / não é preciso',n:'Serve também para recusar com delicadeza.'},
+ {j:'わかりません',r:'wakarimasen',p:'ua-ka-ri-ma-sen',t:'não percebo',n:''},
+ {j:'わかりました',r:'wakarimashita',p:'ua-ka-ri-máxta',t:'percebi',n:''},
+ {j:'にほんごがすこしわかります',r:'nihongo ga sukoshi wakarimasu',p:'ni-hon-go ga su-ko-xi ua-ka-ri-mass',t:'percebo um pouco de japonês',n:'Dizer isto muda a forma como falam contigo.'},
+ {j:'えいごがはなせますか',r:'eigo ga hanasemasu ka',p:'ei-go ga ha-na-se-mass ka',t:'fala inglês?',n:''},
+ {j:'ゆっくりおねがいします',r:'yukkuri onegai shimasu',p:'iu-(pausa)-ku-ri o-ne-gai xi-mass',t:'mais devagar, por favor',n:'Vais usar esta todos os dias.'},
+ {j:'もういちどおねがいします',r:'mō ichido onegai shimasu',p:'mo-o i-tchi-do o-ne-gai xi-mass',t:'outra vez, por favor',n:''},
+ {j:'これはなんですか',r:'kore wa nan desu ka',p:'ko-re uá nan déss ka',t:'o que é isto?',n:'Aponta. Funciona sempre.'},
+ {j:'いくらですか',r:'ikura desu ka',p:'i-ku-ra déss ka',t:'quanto custa?',n:''},
+ {j:'どこですか',r:'doko desu ka',p:'do-ko déss ka',t:'onde é?',n:'Junta a qualquer substantivo: トイレはどこですか'},
+ {j:'おいしい',r:'oishii',p:'o-i-xi-i',t:'está delicioso',n:'Diz em voz alta num restaurante. Muda o ambiente.'},
+ {j:'しつれいします',r:'shitsurei shimasu',p:'xtsu-rei xi-mass',t:'com licença (ao entrar ou sair)',n:''}]},
+
+{id:'casual', title:'Casual — o que se diz mesmo',
+ note:'Tudo o que está no deck anterior é a forma educada, para balcões e desconhecidos. '+
+  'Isto é o que se diz a alguém da tua idade, num bar, depois da primeira cerveja. Usar a '+
+  'forma errada não ofende ninguém — mas isto soa a pessoa, não a manual.',
+ items:[
+ {j:'ありがとう',r:'arigatō',p:'a-ri-ga-to-o',t:'obrigado (casual)',n:'Sem ございます. Entre amigos é esta.'},
+ {j:'どうも',r:'dōmo',p:'do-o-mo',t:'obrigado / olá (muito casual)',n:'Serve para as duas coisas. Ouve-se o dia todo.'},
+ {j:'ごめん',r:'gomen',p:'go-men',t:'desculpa',n:'Casual. A versão séria é ごめんなさい.'},
+ {j:'うん',r:'un',p:'un',t:'sim / pois',n:'Casual de はい. Diz-se muito, baixinho.'},
+ {j:'ううん',r:'uun',p:'u-un',t:'não',n:'Repara: うん é sim, ううん é não. Só muda o comprimento.'},
+ {j:'そうだね',r:'sō da ne',p:'so-o da ne',t:'pois é',n:'O lubrificante de qualquer conversa.'},
+ {j:'まじ？',r:'maji?',p:'ma-dji',t:'a sério?',n:'Casual de ほんとう. Muito usado.'},
+ {j:'すごい',r:'sugoi',p:'su-go-i',t:'incrível / que fixe',n:''},
+ {j:'やばい',r:'yabai',p:'ia-bai',t:'brutal / terrível',n:'Serve para muito bom e para muito mau. Pelo tom é que se sabe. Palavra-chave do japonês falado.'},
+ {j:'いいね',r:'ii ne',p:'i-i ne',t:'boa / gosto disso',n:''},
+ {j:'だいじょうぶ',r:'daijōbu',p:'dai-djo-o-bu',t:'tudo bem / não é preciso',n:'Sem です. Também serve para recusar.'},
+ {j:'わかった',r:'wakatta',p:'ua-ká-(pausa)-ta',t:'percebi',n:'Casual de わかりました.'},
+ {j:'しらない',r:'shiranai',p:'xi-ra-nai',t:'não sei / nem ideia',n:''},
+ {j:'なに？',r:'nani?',p:'na-ni',t:'o quê?',n:''},
+ {j:'いくら？',r:'ikura?',p:'i-ku-ra',t:'quanto é?',n:'Sem ですか. Em mercados e bancas.'},
+ {j:'つかれた',r:'tsukareta',p:'tsu-ka-re-ta',t:'estou morto / que cansaço',n:''},
+ {j:'おなかすいた',r:'onaka suita',p:'o-na-ka su-i-ta',t:'tenho fome',n:''},
+ {j:'うまい',r:'umai',p:'u-mai',t:'está bom (casual)',n:'Versão masculina e informal de おいしい.'},
+ {j:'いこう',r:'ikō',p:'i-ko-o',t:'vamos',n:''},
+ {j:'のもう',r:'nomō',p:'no-mo-o',t:'vamos beber',n:''},
+ {j:'おつかれ',r:'otsukare',p:'o-tsu-ka-re',t:'bom trabalho / até logo',n:'Diz-se ao fim do dia, ao sair, ao brindar depois do trabalho. Não tem tradução e usa-se imenso.'},
+ {j:'じゃあね',r:'jā ne',p:'dja-a ne',t:'até logo',n:'A despedida normal entre amigos. さようなら é demasiado solene.'},
+ {j:'またあした',r:'mata ashita',p:'ma-ta a-xi-ta',t:'até amanhã',n:''}]},
+
+{id:'eu', title:'Apresentares-te',
+ note:'Os japoneses vão perguntar-te de onde és. Tem isto pronto.',
+ items:[
+ {j:'はじめまして',r:'hajimemashite',p:'ha-dji-me-máxte',t:'muito prazer (primeira vez)',n:''},
+ {j:'ルーカスです',r:'Rūkasu desu',p:'ru-u-ka-su déss',t:'sou o Lucas',n:'O teu nome em katakana: ルーカス'},
+ {j:'ブラジルからきました',r:'Burajiru kara kimashita',p:'bu-ra-dji-ru ka-ra ki-máxta',t:'venho do Brasil',n:'O Brasil tem a maior comunidade japonesa fora do Japão. Isto abre portas.'},
+ {j:'いしゃです',r:'isha desu',p:'i-xa déss',t:'sou médico',n:'Vai impressionar mais do que esperas.'},
+ {j:'さっかです',r:'sakka desu',p:'sa-(pausa)-ka déss',t:'sou escritor',n:''},
+ {j:'りょこうちゅうです',r:'ryokō chū desu',p:'rio-ko-o tchu-u déss',t:'estou a viajar',n:''},
+ {j:'よろしくおねがいします',r:'yoroshiku onegai shimasu',p:'io-ro-xi-ku o-ne-gai xi-mass',t:'é um prazer / conto consigo',n:'Não tem tradução. Diz-se no fim de qualquer apresentação.'},
+ {j:'おなまえは',r:'onamae wa',p:'o-na-ma-e uá',t:'como se chama?',n:''},
+ {j:'にほんははじめてです',r:'Nihon wa hajimete desu',p:'ni-hon uá ha-dji-me-te déss',t:'é a minha primeira vez no Japão',n:''},
+ {j:'にほんがだいすきです',r:'Nihon ga daisuki desu',p:'ni-hon ga dai-ski déss',t:'adoro o Japão',n:''},
+ {j:'ポルトガルごとスペインごをはなします',r:'Porutogarugo to Supeingo o hanashimasu',p:'po-ru-to-ga-ru-go to su-pein-go o ha-na-xi-mass',t:'falo português e espanhol',n:''}]},
+
+{id:'comer', title:'Restaurante, izakaya, konbini',
+ note:'Onde vais passar metade do tempo.',
+ items:[
+ {j:'いらっしゃいませ',r:'irasshaimase',p:'i-ra-(pausa)-xai-ma-se',t:'bem-vindo!',n:'Gritam-te isto à entrada. Não tens de responder — basta acenar.'},
+ {j:'ひとりです',r:'hitori desu',p:'xi-to-ri déss',t:'sou um (mesa para 1)',n:'Dois: ふたりです futari desu'},
+ {j:'メニューをおねがいします',r:'menyū o onegai shimasu',p:'me-niu-u o o-ne-gai xi-mass',t:'o menu, por favor',n:''},
+ {j:'これをください',r:'kore o kudasai',p:'ko-re o ku-da-sai',t:'queria isto',n:'Aponta para o menu ou para a montra de plástico. Resolve tudo.'},
+ {j:'おすすめはなんですか',r:'osusume wa nan desu ka',p:'o-su-su-me uá nan déss ka',t:'o que recomenda?',n:'A melhor pergunta que podes fazer num izakaya.'},
+ {j:'ビールをおねがいします',r:'bīru o onegai shimasu',p:'bi-i-ru o o-ne-gai xi-mass',t:'uma cerveja, por favor',n:''},
+ {j:'おみずをください',r:'omizu o kudasai',p:'o-mi-zu o ku-da-sai',t:'água, por favor',n:''},
+ {j:'いただきます',r:'itadakimasu',p:'i-ta-da-ki-mass',t:'(antes de comer)',n:'Diz-se sempre antes da primeira dentada. Mãos juntas.'},
+ {j:'ごちそうさまでした',r:'gochisōsama deshita',p:'go-tchi-so-o-sa-ma déxta',t:'(depois de comer)',n:'Diz ao sair. É o maior elogio possível ao cozinheiro.'},
+ {j:'おかいけいおねがいします',r:'okaikei onegai shimasu',p:'o-kai-kei o-ne-gai xi-mass',t:'a conta, por favor',n:'Muitas vezes paga-se ao balcão, não à mesa.'},
+ {j:'にくはたべません',r:'niku wa tabemasen',p:'ni-ku uá ta-be-ma-sen',t:'não como carne',n:''},
+ {j:'アレルギーがあります',r:'arerugī ga arimasu',p:'a-re-ru-gui-i ga a-ri-mass',t:'tenho alergia',n:''},
+ {j:'からいですか',r:'karai desu ka',p:'ka-rai déss ka',t:'é picante?',n:''},
+ {j:'もうひとつおねがいします',r:'mō hitotsu onegai shimasu',p:'mo-o xi-to-tsu o-ne-gai xi-mass',t:'mais um, por favor',n:''},
+ {j:'たばこはすえますか',r:'tabako wa suemasu ka',p:'ta-ba-ko uá su-e-mass ka',t:'pode fumar-se aqui?',n:''},
+ {j:'おなかがすきました',r:'onaka ga sukimashita',p:'o-na-ka ga su-ki-máxta',t:'tenho fome',n:''},
+ {j:'とてもおいしかったです',r:'totemo oishikatta desu',p:'to-te-mo o-i-xi-ká-(pausa)-ta déss',t:'estava muito bom',n:''}]},
+
+{id:'caminho', title:'Ruas, comboios, perder-se',
+ note:'O sistema ferroviário japonês é o melhor do mundo e vais perder-te nele à mesma.',
+ items:[
+ {j:'えきはどこですか',r:'eki wa doko desu ka',p:'e-ki uá do-ko déss ka',t:'onde é a estação?',n:''},
+ {j:'トイレはどこですか',r:'toire wa doko desu ka',p:'to-i-re uá do-ko déss ka',t:'onde é a casa de banho?',n:''},
+ {j:'みぎ',r:'migi',p:'mi-gui',t:'direita',n:''},
+ {j:'ひだり',r:'hidari',p:'xi-da-ri',t:'esquerda',n:''},
+ {j:'まっすぐ',r:'massugu',p:'ma-(pausa)-su-gu',t:'em frente',n:''},
+ {j:'ちかい',r:'chikai',p:'tchi-kai',t:'perto',n:''},
+ {j:'とおい',r:'tōi',p:'to-o-i',t:'longe',n:''},
+ {j:'みちにまよいました',r:'michi ni mayoimashita',p:'mi-tchi ni ma-io-i-máxta',t:'perdi-me',n:''},
+ {j:'これはどこへいきますか',r:'kore wa doko e ikimasu ka',p:'ko-re uá do-ko e i-ki-mass ka',t:'para onde vai este (comboio)?',n:''},
+ {j:'なんばんせんですか',r:'nanbansen desu ka',p:'nan-ban-sen déss ka',t:'qual é a plataforma?',n:''},
+ {j:'つぎはなんですか',r:'tsugi wa nan desu ka',p:'tsu-gui uá nan déss ka',t:'qual é a próxima (paragem)?',n:''},
+ {j:'きっぷをかいたいです',r:'kippu o kaitai desu',p:'ki-(pausa)-pu o kai-tai déss',t:'quero comprar um bilhete',n:''},
+ {j:'タクシーをよんでください',r:'takushī o yonde kudasai',p:'ta-ku-xi-i o ion-de ku-da-sai',t:'chame um táxi, por favor',n:''},
+ {j:'ここでおります',r:'koko de orimasu',p:'ko-ko de o-ri-mass',t:'saio aqui',n:''},
+ {j:'ちょっとまってください',r:'chotto matte kudasai',p:'tcho-(pausa)-to má-(pausa)-te ku-da-sai',t:'espere um momento, por favor',n:''},
+ {j:'てつだってくれますか',r:'tetsudatte kuremasu ka',p:'te-tsu-dá-(pausa)-te ku-re-mass ka',t:'pode ajudar-me?',n:''}]},
+
+{id:'conversa', title:'Abrir conversa de verdade',
+ note:'Isto é o que separa um turista de alguém que fala com pessoas. Usa no balcão de um izakaya.',
+ items:[
+ {j:'いっしょにのみませんか',r:'issho ni nomimasen ka',p:'i-(pausa)-xo ni no-mi-ma-sen ka',t:'bebe comigo?',n:'Convite. Em japonês convida-se pela negativa — é mais delicado.'},
+ {j:'なにがおすすめですか',r:'nani ga osusume desu ka',p:'na-ni ga o-su-su-me déss ka',t:'o que me recomenda?',n:''},
+ {j:'ここはよくきますか',r:'koko wa yoku kimasu ka',p:'ko-ko uá io-ku ki-mass ka',t:'vem aqui muitas vezes?',n:''},
+ {j:'おしごとはなんですか',r:'oshigoto wa nan desu ka',p:'o-xi-go-to uá nan déss ka',t:'o que faz?',n:''},
+ {j:'どうおもいますか',r:'dō omoimasu ka',p:'do-o o-mo-i-mass ka',t:'o que acha?',n:''},
+ {j:'そうですね',r:'sō desu ne',p:'so-o déss ne',t:'pois é / tem razão',n:'O lubrificante de toda a conversa japonesa. Diz muito.'},
+ {j:'ほんとうですか',r:'hontō desu ka',p:'hon-to-o déss ka',t:'a sério?',n:''},
+ {j:'なるほど',r:'naruhodo',p:'na-ru-ho-do',t:'ah, estou a ver',n:''},
+ {j:'たのしいです',r:'tanoshii desu',p:'ta-no-xi-i déss',t:'é divertido / estou a gostar',n:''},
+ {j:'また あいましょう',r:'mata aimashō',p:'ma-ta ai-ma-xo-o',t:'até à próxima',n:''},
+ {j:'れんらくさきをきいてもいいですか',r:'renrakusaki o kiite mo ii desu ka',p:'ren-ra-ku-sa-ki o ki-i-te mo i-i déss ka',t:'posso pedir-lhe o contacto?',n:''},
+ {j:'しゃしんをとってもいいですか',r:'shashin o totte mo ii desu ka',p:'xa-xin o tó-(pausa)-te mo i-i déss ka',t:'posso tirar uma fotografia?',n:'Pergunta sempre. É importante lá.'},
+ {j:'きれいですね',r:'kirei desu ne',p:'ki-rei déss ne',t:'é bonito, não é?',n:''},
+ {j:'つかれました',r:'tsukaremashita',p:'tsu-ka-re-máxta',t:'estou cansado',n:''},
+ {j:'かんぱい',r:'kanpai',p:'kam-pai',t:'saúde! (brinde)',n:'Nunca bebas o primeiro gole antes disto.'}]},
+
+{id:'hotel', title:'Dormir e dinheiro',
+ items:[
+ {j:'よやくしています',r:'yoyaku shite imasu',p:'io-ia-ku xi-te i-mass',t:'tenho reserva',n:''},
+ {j:'チェックインおねがいします',r:'chekku in onegai shimasu',p:'tché-(pausa)-ku in o-ne-gai xi-mass',t:'check-in, por favor',n:''},
+ {j:'にもつをあずかってください',r:'nimotsu o azukatte kudasai',p:'ni-mo-tsu o a-zu-ká-(pausa)-te ku-da-sai',t:'pode guardar-me a bagagem?',n:''},
+ {j:'ワイファイのパスワードは',r:'waifai no pasuwādo wa',p:'uai-fai no pa-su-ua-a-do uá',t:'qual é a palavra-passe do wi-fi?',n:''},
+ {j:'カードでもいいですか',r:'kādo de mo ii desu ka',p:'ka-a-do de mo i-i déss ka',t:'posso pagar com cartão?',n:'O Japão ainda usa muito dinheiro vivo. Pergunta sempre.'},
+ {j:'げんきんだけですか',r:'genkin dake desu ka',p:'guen-kin da-ke déss ka',t:'só dinheiro?',n:''},
+ {j:'ATMはどこですか',r:'ATM wa doko desu ka',p:'ei-ti-emu uá do-ko déss ka',t:'onde há multibanco?',n:'Os das lojas 7-Eleven aceitam cartões estrangeiros.'},
+ {j:'たかいです',r:'takai desu',p:'ta-kai déss',t:'é caro',n:''},
+ {j:'やすくなりますか',r:'yasuku narimasu ka',p:'ia-su-ku na-ri-mass ka',t:'pode ficar mais barato?',n:'Quase nunca. Não se regateia no Japão.'}]},
+
+{id:'chat', title:'Conversa de cinco minutos',
+ note:'Um turista debita frases soltas e a conversa morre em trinta segundos. O que a mantém '+
+  'viva é a cola: reagir, ligar ideias, devolver a pergunta, e saber pedir socorro sem '+
+  'passar ao inglês. É isto.',
+ items:[
+ {j:'そうですね',r:'sō desu ne',p:'so-o déss ne',t:'pois é',n:'O lubrificante do japonês. Diz isto enquanto pensas no que vais dizer a seguir.'},
+ {j:'なるほど',r:'naruhodo',p:'na-ru-ho-do',t:'ah, estou a ver',n:'Mostra que estás a acompanhar. Usa muito.'},
+ {j:'へえ',r:'hē',p:'hé-é',t:'ah é?',n:'Som de interesse genuíno. Alonga-o.'},
+ {j:'そうなんですか',r:'sō nan desu ka',p:'so-o nan déss ka',t:'a sério?',n:''},
+ {j:'たしかに',r:'tashika ni',p:'ta-xi-ka ni',t:'de facto / tens razão',n:''},
+ {j:'でも',r:'demo',p:'de-mo',t:'mas…',n:'Começa a frase com isto para discordar com suavidade.'},
+ {j:'だから',r:'dakara',p:'da-ka-ra',t:'por isso',n:''},
+ {j:'それから',r:'sore kara',p:'so-re ka-ra',t:'e depois',n:'Liga dois factos. Faz-te falar mais tempo seguido.'},
+ {j:'わたしも',r:'watashi mo',p:'ua-ta-xi mo',t:'eu também',n:'も colado a qualquer palavra = também.'},
+ {j:'どうしてですか',r:'dōshite desu ka',p:'do-o-xi-te déss ka',t:'porquê?',n:'A pergunta que faz a outra pessoa falar dois minutos.'},
+ {j:'たとえば',r:'tatoeba',p:'ta-to-e-ba',t:'por exemplo?',n:'Pede-lhe que concretize. Mais conversa, sem esforço teu.'},
+ {j:'〜さんは',r:'~san wa?',p:'~san uá',t:'e o senhor?',n:'Devolve a pergunta. O truque mais barato e mais eficaz.'},
+ {j:'いつからですか',r:'itsu kara desu ka',p:'i-tsu ka-ra déss ka',t:'desde quando?',n:''},
+ {j:'えーと',r:'ēto',p:'é-é-to',t:'hmm… / deixa ver…',n:'Enche o silêncio em japonês em vez de em português. Soa muito melhor.'},
+ {j:'なんていうかな',r:'nante iu ka na',p:'nan-te iu ka na',t:'como é que se diz…',n:'Ganha tempo e sinaliza que a palavra te fugiu.'},
+ {j:'にほんごでなんていいますか',r:'nihongo de nan te iimasu ka',p:'ni-hon-go de nan te i-i-mass ka',t:'como se diz isto em japonês?',n:'A pergunta que transforma qualquer conversa numa aula. Usa sem vergonha.'},
+ {j:'ちょっとまってください',r:'chotto matte kudasai',p:'tcho-(pausa)-to má-(pausa)-te ku-da-sai',t:'espere um momento',n:''},
+ {j:'もうすこしゆっくり',r:'mō sukoshi yukkuri',p:'mo-o su-ko-xi iu-(pausa)-ku-ri',t:'um bocadinho mais devagar',n:''},
+ {j:'かいてもらえますか',r:'kaite moraemasu ka',p:'kai-te mo-ra-e-mass ka',t:'pode escrever?',n:'Resolve qualquer impasse. Toda a gente tem telemóvel.'},
+ {j:'おすすめのばしょはありますか',r:'osusume no basho wa arimasu ka',p:'o-su-su-me no ba-xo uá a-ri-mass ka',t:'tem algum sítio a recomendar?',n:'A melhor pergunta de todas. Abre dez minutos de conversa e dá-te um plano.'},
+ {j:'ブラジルからきました。いしゃですが、ほんもかいています',r:'Burajiru kara kimashita. Isha desu ga, hon mo kaite imasu.',p:'bu-ra-dji-ru ka-ra ki-máxta. i-xa déss ga, hon mo kai-te i-mass',t:'venho do Brasil. Sou médico, mas também escrevo livros.',n:'Decora isto inteiro. Uma frase longa dita de seguida muda como falam contigo.'},
+ {j:'たのしかったです',r:'tanoshikatta desu',p:'ta-no-xi-ká-(pausa)-ta déss',t:'gostei muito de falar consigo',n:'Fecha a conversa bem.'}]},
+
+{id:'sos', title:'Se algo correr mal',
+ note:'És médico — alguns destes já os conheces por dentro.',
+ items:[
+ {j:'たすけてください',r:'tasukete kudasai',p:'ta-su-ke-te ku-da-sai',t:'ajude-me, por favor',n:''},
+ {j:'きゅうきゅうしゃをよんでください',r:'kyūkyūsha o yonde kudasai',p:'kiu-u-kiu-u-xa o ion-de ku-da-sai',t:'chame uma ambulância',n:''},
+ {j:'びょういんにいきたいです',r:'byōin ni ikitai desu',p:'bio-o-in ni i-ki-tai déss',t:'preciso de ir ao hospital',n:''},
+ {j:'やっきょくはどこですか',r:'yakkyoku wa doko desu ka',p:'iá-(pausa)-kio-ku uá do-ko déss ka',t:'onde há farmácia?',n:''},
+ {j:'ぐあいがわるいです',r:'guai ga warui desu',p:'gu-ai ga ua-ru-i déss',t:'sinto-me mal',n:''},
+ {j:'いたいです',r:'itai desu',p:'i-tai déss',t:'dói',n:''},
+ {j:'くすりをのんでいます',r:'kusuri o nonde imasu',p:'ku-su-ri o non-de i-mass',t:'estou a tomar medicação',n:''},
+ {j:'けいさつをよんでください',r:'keisatsu o yonde kudasai',p:'kei-sa-tsu o ion-de ku-da-sai',t:'chame a polícia',n:''},
+ {j:'パスポートをなくしました',r:'pasupōto o nakushimashita',p:'pa-su-po-o-to o na-ku-xi-máxta',t:'perdi o passaporte',n:''}]},
+
+{id:'numeros', title:'Números, horas, dias',
+ note:'O japonês tem dois sistemas de contagem. Aprende o segundo — é o que usas para pedir coisas.',
+ items:[
+ {j:'いち に さん し ご',r:'ichi ni san shi go',p:'i-tchi, ni, san, xi, go',t:'1 2 3 4 5',n:''},
+ {j:'ろく しち はち きゅう じゅう',r:'roku shichi hachi kyū jū',p:'ro-ku, xi-tchi, ha-tchi, kiu-u, dju-u',t:'6 7 8 9 10',n:''},
+ {j:'ひとつ ふたつ みっつ',r:'hitotsu futatsu mittsu',p:'xi-to-tsu, fu-ta-tsu, mi-(pausa)-tsu',t:'1, 2, 3 objectos',n:'É este que usas em lojas e restaurantes.'},
+ {j:'ひゃく せん まん',r:'hyaku sen man',p:'xia-ku, sen, man',t:'100, 1000, 10.000',n:'Atenção: o japonês conta em dezenas de milhar. 50.000 ienes = ごまん (5 man).'},
+ {j:'なんじですか',r:'nanji desu ka',p:'nan-dji déss ka',t:'que horas são?',n:''},
+ {j:'きょう あした きのう',r:'kyō ashita kinō',p:'kio-o, a-xi-ta, ki-no-o',t:'hoje, amanhã, ontem',n:''},
+ {j:'いま',r:'ima',p:'i-ma',t:'agora',n:''},
+ {j:'なんぷんかかりますか',r:'nanpun kakarimasu ka',p:'nam-pun ka-ka-ri-mass ka',t:'quanto tempo demora?',n:''}]},
+
+{id:'padroes', title:'Seis moldes que valem por gramática',
+ note:'Mete qualquer palavra nestes seis e produzes centenas de frases. É assim que se fala cedo.',
+ items:[
+ {j:'〜をください',r:'~ o kudasai',p:'~ o ku-da-sai',t:'queria ~',n:'みずをください / これをください / ビールをください'},
+ {j:'〜はどこですか',r:'~ wa doko desu ka',p:'~ uá do-ko déss ka',t:'onde é ~?',n:'えきは / トイレは / ホテルは'},
+ {j:'〜たいです',r:'~tai desu',p:'~tai déss',t:'quero ~ (fazer)',n:'いきたいです quero ir / たべたいです quero comer'},
+ {j:'〜てもいいですか',r:'~te mo ii desu ka',p:'~te mo i-i déss ka',t:'posso ~?',n:'はいってもいいですか posso entrar?'},
+ {j:'〜があります',r:'~ ga arimasu',p:'~ ga a-ri-mass',t:'há ~ / tenho ~',n:'よやくがあります tenho reserva'},
+ {j:'〜はなんですか',r:'~ wa nan desu ka',p:'~ uá nan déss ka',t:'o que é ~?',n:'これはなんですか'}]}
+],
+
+plan:[
+{w:1,t:'Semana 1 — o som antes da letra',d:[
+ 'Módulo Sons: vogais, mora, o R. Vinte minutos por dia, em voz alta.',
+ 'Deck "As primeiras vinte" — ouvir e repetir, sem ler romaji.',
+ 'Hiragana linhas A e K.',
+ 'Objectivo do fim de semana: dizer ありがとうございます sem pensar.']},
+{w:2,t:'Semana 2 — ふ, つ, っ e o resto dos sons',d:[
+ 'Módulo Sons: ふ, つ/っ, ん, vogais que desaparecem.',
+ 'Hiragana S, T, N, H.',
+ 'Deck "Apresentares-te" completo.',
+ 'Objectivo: apresentares-te em japonês de seguida, sem parar.']},
+{w:3,t:'Semana 3 — ler kana a sério',d:[
+ 'Hiragana M, Y, R, W + vozeadas. Todos os dias, recognição cronometrada.',
+ 'Deck "Restaurante" — metade.',
+ 'Começa a ler as placas nas fotos que encontrares.']},
+{w:4,t:'Semana 4 — pedir e comer',d:[
+ 'Deck "Restaurante" completo.',
+ 'Katakana essencial (os menus estão cheios dele).',
+ 'Módulo Sons: revisão de acento — tudo plano.']},
+{w:5,t:'Semana 5 — mover-se',d:[
+ 'Deck "Ruas, comboios".',
+ 'Deck "Números, horas".',
+ 'Revisão espaçada de tudo o anterior.']},
+{w:6,t:'Semana 6 — os seis moldes',d:[
+ 'Deck "Padrões". Constrói dez frases novas por dia com eles.',
+ 'Deck "Hotel e dinheiro".']},
+{w:7,t:'Semana 7 — conversa',d:[
+ 'Deck "Abrir conversa". Este é o que interessa.',
+ 'Pratica em voz alta sozinho: pergunta e responde.',
+ 'Deck "Emergência" — uma passagem, por segurança.']},
+{w:8,t:'Semana 8 — consolidar',d:[
+ 'Só revisão espaçada. Tudo o que o app marcar como devido.',
+ 'Objectivo final: manter dois minutos de conversa num balcão sem mudar para inglês.']}
+]
+};
+
+</script>
+<script>
+/* Coreano. Pronúncia para ouvido português.
+   ó = ㅓ (aberto, lábios relaxados); ô = ㅗ (fechado, redondo); ü = ㅡ (sorriso + u). */
+window.LANG_KO={
+code:'ko', bcp:'ko-KR', name:'Coreano', native:'한국어',
+voiceHint:'Yuna ou uma voz Siri coreana', testWord:'안녕하세요',
+
+sounds:[
+{id:'hangul', title:'O hangul é uma máquina, não um alfabeto',
+ body:'Isto não é como aprender chinês. O hangul foi <b>inventado de propósito em 1443</b> '+
+  'para ser aprendido depressa, e as letras <i>desenham a forma da boca</i> que as produz.'+
+  '<br><br>ㄱ é a língua a tocar no céu da boca. ㅁ é a boca fechada. ㅅ é o ar a passar pelos '+
+  'dentes. As letras juntam-se em <b>blocos de sílaba</b>: 한 = ㅎ+ㅏ+ㄴ = h+a+n.'+
+  '<br><br>Com uma hora por dia estás a ler placas de rua ao sétimo dia. A sério.',
+ drills:[{j:'한',r:'han',p:'ran (ㅎ+ㅏ+ㄴ)',t:'bloco de três letras'},
+   {j:'국',r:'guk',p:'kuk (ㄱ+ㅜ+ㄱ)',t:'país'},
+   {j:'어',r:'eo',p:'ó (ㅇ é mudo no início)',t:'o ㅇ no início não soa'},
+   {j:'한국어',r:'hangugeo',p:'ran-gu-gó',t:'língua coreana'}]},
+
+{id:'tres', title:'O problema a sério: três consoantes onde tu ouves uma',
+ body:'Isto é o único verdadeiro obstáculo, e vale 80% do teu treino. O coreano distingue '+
+  '<b>três</b> versões do mesmo som, e o teu ouvido português só tem uma gaveta para elas.'+
+  '<br><br><b>ㄱ simples</b> — relaxado, quase um G.<br>'+
+  '<b>ㅋ aspirado</b> — com sopro. Põe a mão à frente da boca: tem de sentir o ar.<br>'+
+  '<b>ㄲ tenso</b> — garganta apertada, sem sopro nenhum, seco e curto.'+
+  '<br><br>O mesmo para ㄷ/ㅌ/ㄸ, ㅂ/ㅍ/ㅃ, ㅈ/ㅊ/ㅉ, ㅅ/ㅆ. Ouve os pares em baixo muitas '+
+  'vezes antes de tentares dizer.',
+ drills:[{j:'갈 칼 깔',r:'gal / kal / kkal',p:'gal (solto) · kal (sopro) · kkal (seco)',t:'ir / faca / —'},
+   {j:'달 탈 딸',r:'dal / tal / ttal',p:'dal · tal (sopro) · ttal (seco)',t:'lua / máscara / filha'},
+   {j:'불 풀 뿔',r:'bul / pul / ppul',p:'bul · pul (sopro) · ppul (seco)',t:'fogo / erva / chifre'},
+   {j:'자다 차다 짜다',r:'jada / chada / jjada',p:'djada · tchada · tssada',t:'dormir / frio / salgado'},
+   {j:'살 쌀',r:'sal / ssal',p:'sal · ssal (mais apertado)',t:'carne / arroz cru'}]},
+
+{id:'vogais', title:'ㅓ contra ㅗ, e o ㅡ que não existe em português',
+ body:'<b>ㅗ (o)</b> é o nosso ô fechado, lábios em bico.<br>'+
+  '<b>ㅓ (eo)</b> é um ó aberto <i>mas com os lábios relaxados, nada de bico</i>. '+
+  'Diz "ó" de "avó" e desfaz o bico dos lábios.<br><br>'+
+  '<b>ㅡ (eu)</b> não existe em português. Espalma os lábios como se sorrisses e diz "u". '+
+  'Sai um som surdo, nem i nem u. É esse.',
+ drills:[{j:'오 어',r:'o / eo',p:'ô (bico) · ó (lábios soltos)',t:'o par mais difícil'},
+   {j:'소 서',r:'so / seo',p:'ssô · ssó',t:'vaca / em pé'},
+   {j:'으',r:'eu',p:'ü (sorriso + u)',t:'a vogal nova'},
+   {j:'그 거',r:'geu / geo',p:'kü · kó',t:'aquilo / coisa'},
+   {j:'음식',r:'eumsik',p:'üm-xik',t:'comida'}]},
+
+{id:'rieul', title:'ㄹ — o teu R já serve, depende de onde está',
+ body:'<b>No início de sílaba</b>, ㄹ é o r brando de "caro" — exactamente o teu.<br>'+
+  '<b>No fim de sílaba</b>, vira L.<br><br>É a mesma letra. Só muda com a posição. '+
+  'Outro sítio onde o português te dá vantagem.',
+ drills:[{j:'라면',r:'ramyeon',p:'ra-mión (r de "caro")',t:'ramen'},
+   {j:'서울',r:'Seoul',p:'ssó-ul (L no fim)',t:'Seul'},
+   {j:'물',r:'mul',p:'mul (L)',t:'água'},
+   {j:'사랑',r:'sarang',p:'ssa-rang',t:'amor'}]},
+
+{id:'batchim', title:'받침 — as consoantes finais só têm sete sons',
+ body:'Qualquer consoante no fim do bloco colapsa para <b>um de sete sons</b>, e nunca '+
+  'é solta: fica <i>presa</i>, sem soltar o ar. 밥 não é "bab", é "bap" com os lábios '+
+  'fechados no fim.<br><br>Os sete: <b>k, n, t, l, m, p, ng</b>.',
+ drills:[{j:'밥',r:'bap',p:'pap (lábios ficam fechados)',t:'arroz / refeição'},
+   {j:'한국',r:'hanguk',p:'ran-guk (preso)',t:'Coreia'},
+   {j:'있다',r:'itda',p:'it-ta',t:'haver / ter'},
+   {j:'강',r:'gang',p:'kang (ng)',t:'rio'}]},
+
+{id:'liaison', title:'As sílabas escorregam umas para as outras',
+ body:'Quando um bloco acaba em consoante e o seguinte começa com ㅇ (mudo), a consoante '+
+  '<b>salta para a frente</b>. Escreve-se 한국어, diz-se <b>han-gu-gó</b>.<br><br>'+
+  'Isto é igual ao português falado ("os amigos" → "o-za-mi-gos"). Já o fazes sem pensar.',
+ drills:[{j:'한국어',r:'hangugeo',p:'ran-gu-gó',t:'coreano (língua)'},
+   {j:'음악',r:'eumak',p:'ü-mak',t:'música'},
+   {j:'맛있어요',r:'masisseoyo',p:'ma-xi-ssó-io',t:'está bom'},
+   {j:'괜찮아요',r:'gwaenchanayo',p:'kuen-tcha-na-io',t:'está tudo bem'}]},
+
+{id:'ritmo', title:'Sem tons, sem acento — e isso é bom',
+ body:'Ao contrário do mandarim, o coreano <b>não tem tons</b>. E ao contrário do inglês, '+
+  'quase não tem acento tónico: as sílabas saem com duração parecida, como no português '+
+  'do Brasil falado depressa.<br><br>Fala plano e constante. O que te vai denunciar não é '+
+  'a melodia — são as três consoantes do módulo 2.',
+ drills:[{j:'감사합니다',r:'gamsahamnida',p:'kam-ssa-ram-ni-da — plano',t:'obrigado'},
+   {j:'안녕하세요',r:'annyeonghaseyo',p:'an-nhiong-ra-sse-io',t:'olá'},
+   {j:'반갑습니다',r:'bangapseumnida',p:'pan-gap-ssüm-ni-da',t:'muito prazer'}]}
+],
+
+kana:[
+{set:'Hangul — consoantes básicas', items:[
+ {c:'ㄱ',r:'g/k',m:'a língua a tocar no céu da boca'},{c:'ㄴ',r:'n',m:'a língua atrás dos dentes'},
+ {c:'ㄷ',r:'d/t',m:'ㄴ com tampa'},{c:'ㄹ',r:'r/l',m:'r no início, l no fim'},
+ {c:'ㅁ',r:'m',m:'a boca fechada — um quadrado'},{c:'ㅂ',r:'b/p',m:'ㅁ aberto em cima'},
+ {c:'ㅅ',r:'s',m:'o ar entre os dentes'},{c:'ㅇ',r:'mudo / ng',m:'mudo no início, ng no fim'},
+ {c:'ㅈ',r:'j',m:'ㅅ com tampa — "dj"'},{c:'ㅎ',r:'h',m:'chapéu + boca'}]},
+{set:'Hangul — aspiradas e tensas', items:[
+ {c:'ㅋ',r:'k (sopro)',m:'ㄱ com traço = sopro'},{c:'ㅌ',r:'t (sopro)',m:'ㄷ com traço'},
+ {c:'ㅍ',r:'p (sopro)',m:'ㅂ deitado'},{c:'ㅊ',r:'ch (sopro)',m:'ㅈ com traço'},
+ {c:'ㄲ',r:'kk (tenso)',m:'duplo = garganta apertada'},{c:'ㄸ',r:'tt (tenso)',m:'duplo'},
+ {c:'ㅃ',r:'pp (tenso)',m:'duplo'},{c:'ㅆ',r:'ss (tenso)',m:'duplo'},
+ {c:'ㅉ',r:'jj (tenso)',m:'duplo'}]},
+{set:'Hangul — vogais simples', items:[
+ {c:'ㅏ',r:'a',m:'traço para a direita'},{c:'ㅓ',r:'eo (ó)',m:'traço para a esquerda'},
+ {c:'ㅗ',r:'o (ô)',m:'traço para cima'},{c:'ㅜ',r:'u',m:'traço para baixo'},
+ {c:'ㅡ',r:'eu (ü)',m:'linha deitada — som novo'},{c:'ㅣ',r:'i',m:'linha de pé'},
+ {c:'ㅐ',r:'ae (é)',m:'ㅏ + ㅣ'},{c:'ㅔ',r:'e',m:'ㅓ + ㅣ'}]},
+{set:'Hangul — vogais com y e w', items:[
+ {c:'ㅑ',r:'ya',m:'dois traços = y'},{c:'ㅕ',r:'yeo',m:''},{c:'ㅛ',r:'yo',m:''},
+ {c:'ㅠ',r:'yu',m:''},{c:'ㅘ',r:'wa',m:'ㅗ+ㅏ'},{c:'ㅙ',r:'wae',m:''},
+ {c:'ㅝ',r:'wo',m:'ㅜ+ㅓ'},{c:'ㅞ',r:'we',m:''},{c:'ㅟ',r:'wi',m:''},{c:'ㅢ',r:'ui',m:'ㅡ+ㅣ'}]},
+{set:'Placas que vais ver todos os dias', items:[
+ {c:'출구',r:'chulgu',p:'tchul-GU',m:'saída'},
+ {c:'입구',r:'ipgu',p:'ip-KU',m:'entrada'},
+ {c:'화장실',r:'hwajangsil',p:'rua-djang-XIL',m:'casa de banho'},
+ {c:'지하철',r:'jihacheol',p:'tchi-ra-TCHÓL',m:'metro'},
+ {c:'역',r:'yeok',p:'iók',m:'estação'},
+ {c:'남',r:'nam',p:'nam',m:'homem'},
+ {c:'여',r:'yeo',p:'ió',m:'mulher'},
+ {c:'열다',r:'yeolda',p:'IÓL-da',m:'abrir / aberto'},
+ {c:'닫다',r:'datda',p:'TAT-ta',m:'fechar / fechado'},
+ {c:'병원',r:'byeongwon',p:'biong-UÓN',m:'hospital'},
+ {c:'약국',r:'yakguk',p:'iak-KUK',m:'farmácia'},
+ {c:'식당',r:'sikdang',p:'xik-TANG',m:'restaurante'}]}
+],
+
+decks:[
+{id:'basico', title:'As primeiras vinte', note:'Com isto sobrevives a Seul inteira.',
+ items:[
+ {j:'안녕하세요',r:'annyeonghaseyo',p:'an-nhiong-ra-sse-io',t:'olá',n:'Serve a qualquer hora do dia. A forma educada normal.'},
+ {j:'감사합니다',r:'gamsahamnida',p:'kam-ssa-ram-ni-da',t:'obrigado (formal)',n:'Usa esta com desconhecidos e em lojas.'},
+ {j:'고마워요',r:'gomawoyo',p:'kô-ma-uó-io',t:'obrigado (mais próximo)',n:'Com gente da tua idade, em ambiente relaxado.'},
+ {j:'네',r:'ne',p:'nê',t:'sim',n:'Também serve como "estou a ouvir". Diz-se muito.'},
+ {j:'아니요',r:'aniyo',p:'a-ni-io',t:'não',n:''},
+ {j:'죄송합니다',r:'joesonghamnida',p:'tchué-ssong-ram-ni-da',t:'peço desculpa',n:'Para pedir desculpa a sério.'},
+ {j:'저기요',r:'jeogiyo',p:'tchó-gui-io',t:'desculpe! (para chamar)',n:'É assim que se chama um empregado ou um desconhecido na rua.'},
+ {j:'괜찮아요',r:'gwaenchanayo',p:'kuen-tcha-na-io',t:'está tudo bem / não faz mal',n:'Também serve para recusar: "não, obrigado".'},
+ {j:'몰라요',r:'mollayo',p:'môl-la-io',t:'não sei',n:''},
+ {j:'모르겠어요',r:'moreugesseoyo',p:'mô-rü-gué-ssó-io',t:'não percebo',n:''},
+ {j:'알겠어요',r:'algesseoyo',p:'al-gué-ssó-io',t:'percebi',n:''},
+ {j:'한국말 조금 해요',r:'hangungmal jogeum haeyo',p:'ran-gung-mal tchô-güm ré-io',t:'falo um pouco de coreano',n:'Diz isto cedo. A reacção costuma ser calorosa.'},
+ {j:'영어 할 수 있어요?',r:'yeongeo hal su isseoyo?',p:'iong-ó ral ssu i-ssó-io',t:'fala inglês?',n:''},
+ {j:'천천히 말해 주세요',r:'cheoncheonhi malhae juseyo',p:'tchón-tchón-ri ma-ré tchu-sse-io',t:'fale devagar, por favor',n:'A frase que mais vais usar.'},
+ {j:'다시 말해 주세요',r:'dasi malhae juseyo',p:'ta-xi ma-ré tchu-sse-io',t:'repita, por favor',n:''},
+ {j:'이거 주세요',r:'igeo juseyo',p:'i-gó tchu-sse-io',t:'queria isto',n:'Aponta. Resolve quase tudo.'},
+ {j:'얼마예요?',r:'eolmayeyo?',p:'ól-ma-ié-io',t:'quanto custa?',n:''},
+ {j:'어디예요?',r:'eodiyeyo?',p:'ó-di-ié-io',t:'onde é?',n:'Junta a qualquer palavra: 화장실 어디예요?'},
+ {j:'도와주세요',r:'dowajuseyo',p:'tô-ua-tchu-sse-io',t:'ajude-me',n:''},
+ {j:'안녕히 가세요',r:'annyeonghi gaseyo',p:'an-nhiong-ri ka-sse-io',t:'adeus (a quem sai)',n:'A quem fica diz-se 안녕히 계세요.'}]},
+
+{id:'eu', title:'Apresentares-te',
+ note:'Os coreanos perguntam a idade cedo — não é indelicadeza, é para saber que tratamento usar.',
+ items:[
+ {j:'저는 루카스예요',r:'jeoneun Rukaseu-yeyo',p:'tchó-nün ru-ka-ssü-ié-io',t:'eu sou o Lucas',n:'O teu nome em hangul: 루카스'},
+ {j:'만나서 반갑습니다',r:'mannaseo bangapseumnida',p:'man-na-ssó pan-gap-ssüm-ni-da',t:'muito prazer em conhecê-lo',n:''},
+ {j:'브라질에서 왔어요',r:'Beurajil-eseo wasseoyo',p:'bü-ra-djil-e-ssó uá-ssó-io',t:'venho do Brasil',n:''},
+ {j:'의사예요',r:'uisayeyo',p:'üi-ssa-ié-io',t:'sou médico',n:'Profissão tem muito peso social na Coreia. Vão reagir.'},
+ {j:'작가예요',r:'jakgayeyo',p:'tchak-ka-ié-io',t:'sou escritor',n:''},
+ {j:'여행 중이에요',r:'yeohaeng jung-ieyo',p:'ió-reng tchung-i-é-io',t:'estou a viajar',n:''},
+ {j:'서른한 살이에요',r:'seoreunhan sarieyo',p:'ssó-rün-ran ssa-ri-é-io',t:'tenho trinta e um anos',n:'Vão perguntar. Tem pronto.'},
+ {j:'한국 처음이에요',r:'Hanguk cheo-eum-ieyo',p:'ran-guk tchó-üm-i-é-io',t:'é a minha primeira vez na Coreia',n:''},
+ {j:'한국 음식 좋아해요',r:'Hanguk eumsik joahaeyo',p:'ran-guk üm-xik tchô-a-ré-io',t:'gosto de comida coreana',n:''}]},
+
+{id:'comer', title:'Comer e beber',
+ note:'Na Coreia come-se em grupo e serve-se aos outros. Nunca te sirvas a ti primeiro.',
+ items:[
+ {j:'메뉴 주세요',r:'menyu juseyo',p:'me-niu tchu-sse-io',t:'o menu, por favor',n:''},
+ {j:'뭐가 맛있어요?',r:'mwoga masisseoyo?',p:'muó-ga ma-xi-ssó-io',t:'o que é bom aqui?',n:'A melhor pergunta que podes fazer.'},
+ {j:'추천해 주세요',r:'chucheonhae juseyo',p:'tchu-tchón-ré tchu-sse-io',t:'recomende-me alguma coisa',n:''},
+ {j:'맥주 주세요',r:'maekju juseyo',p:'mek-tchu tchu-sse-io',t:'uma cerveja, por favor',n:''},
+ {j:'소주 한 병 주세요',r:'soju han byeong juseyo',p:'ssô-tchu ran biong tchu-sse-io',t:'uma garrafa de soju',n:'Serve sempre ao outro primeiro, com as duas mãos.'},
+ {j:'건배!',r:'geonbae!',p:'kón-bé',t:'saúde!',n:''},
+ {j:'잘 먹겠습니다',r:'jal meokgesseumnida',p:'tchal mók-ké-ssüm-ni-da',t:'(antes de comer)',n:'Literalmente "vou comer bem". Diz-se sempre.'},
+ {j:'잘 먹었습니다',r:'jal meogeosseumnida',p:'tchal mó-gó-ssüm-ni-da',t:'(depois de comer)',n:'Diz ao sair. Educação básica.'},
+ {j:'맛있어요!',r:'masisseoyo!',p:'ma-xi-ssó-io',t:'está delicioso!',n:'Diz em voz alta. Vão gostar.'},
+ {j:'매워요?',r:'maewoyo?',p:'mé-uó-io',t:'é picante?',n:'Pergunta. A resposta "조금" significa muito.'},
+ {j:'안 매운 거 있어요?',r:'an maeun geo isseoyo?',p:'an mé-un gó i-ssó-io',t:'há alguma coisa não picante?',n:''},
+ {j:'물 좀 주세요',r:'mul jom juseyo',p:'mul tchôm tchu-sse-io',t:'água, por favor',n:''},
+ {j:'계산해 주세요',r:'gyesanhae juseyo',p:'kié-ssan-ré tchu-sse-io',t:'a conta, por favor',n:'Normalmente paga-se ao balcão à saída.'},
+ {j:'하나 더 주세요',r:'hana deo juseyo',p:'ra-na tó tchu-sse-io',t:'mais um, por favor',n:''},
+ {j:'포장해 주세요',r:'pojanghae juseyo',p:'pô-djang-ré tchu-sse-io',t:'para levar, por favor',n:''}]},
+
+{id:'caminho', title:'Andar por aí',
+ items:[
+ {j:'화장실 어디예요?',r:'hwajangsil eodiyeyo?',p:'rua-djang-xil ó-di-ié-io',t:'onde é a casa de banho?',n:''},
+ {j:'지하철역 어디예요?',r:'jihacheolyeok eodiyeyo?',p:'tchi-ra-tchól-iók ó-di-ié-io',t:'onde é a estação de metro?',n:''},
+ {j:'얼마나 걸려요?',r:'eolmana geollyeoyo?',p:'ól-ma-na kól-lió-io',t:'quanto tempo demora?',n:''},
+ {j:'여기서 내려요',r:'yeogiseo naeryeoyo',p:'ió-gui-ssó né-rió-io',t:'saio aqui',n:'No táxi ou no autocarro.'},
+ {j:'이쪽으로 가 주세요',r:'ijjogeuro ga juseyo',p:'i-tssô-gü-rô ka tchu-sse-io',t:'vá por aqui, por favor',n:''},
+ {j:'오른쪽 / 왼쪽',r:'oreunjjok / oenjjok',p:'ô-rün-tssôk / uén-tssôk',t:'direita / esquerda',n:''},
+ {j:'직진',r:'jikjin',p:'tchik-tchin',t:'em frente',n:''},
+ {j:'길을 잃었어요',r:'gireul ireosseoyo',p:'ki-rül i-ró-ssó-io',t:'perdi-me',n:''},
+ {j:'택시 불러 주세요',r:'taeksi bulleo juseyo',p:'tek-xi bul-ló tchu-sse-io',t:'chame um táxi',n:''},
+ {j:'여기 세워 주세요',r:'yeogi sewo juseyo',p:'ió-gui ssé-uó tchu-sse-io',t:'pare aqui, por favor',n:''}]},
+
+{id:'conversa', title:'Conversa a sério',
+ note:'Num pojangmacha ou num bar de soju é onde a Coreia se abre. Leva isto decorado.',
+ items:[
+ {j:'같이 한잔 할래요?',r:'gachi hanjan hallaeyo?',p:'ka-tchi ran-djan ral-lé-io',t:'bebemos um copo juntos?',n:''},
+ {j:'여기 자주 와요?',r:'yeogi jaju wayo?',p:'ió-gui tcha-tchu uá-io',t:'vem aqui muitas vezes?',n:''},
+ {j:'무슨 일 하세요?',r:'museun il haseyo?',p:'mu-ssün il ra-sse-io',t:'o que faz?',n:''},
+ {j:'어떻게 생각해요?',r:'eotteoke saenggakhaeyo?',p:'ó-tó-ké sseng-ga-ké-io',t:'o que acha?',n:''},
+ {j:'맞아요',r:'majayo',p:'ma-djá-io',t:'exacto / tem razão',n:''},
+ {j:'진짜요?',r:'jinjjayo?',p:'tchin-tssa-io',t:'a sério?',n:'Vais ouvir isto o tempo todo.'},
+ {j:'재미있어요',r:'jaemi-isseoyo',p:'tché-mi-i-ssó-io',t:'é interessante / divertido',n:''},
+ {j:'힘들어요',r:'himdeureoyo',p:'rim-dü-ró-io',t:'é difícil / é duro',n:'Palavra central na Coreia. Vai abrir conversas.'},
+ {j:'한국 너무 좋아요',r:'Hanguk neomu joayo',p:'ran-guk nó-mu tchô-a-io',t:'gosto muito da Coreia',n:''},
+ {j:'연락처 물어봐도 돼요?',r:'yeollakcheo mureobwado dwaeyo?',p:'iól-lak-tchó mu-ró-buá-dô tué-io',t:'posso pedir-lhe o contacto?',n:''},
+ {j:'사진 찍어도 돼요?',r:'sajin jjigeodo dwaeyo?',p:'ssa-djin tssi-gó-dô tué-io',t:'posso tirar uma fotografia?',n:''},
+ {j:'또 만나요',r:'tto mannayo',p:'tô man-na-io',t:'até à próxima',n:''}]},
+
+{id:'chat', title:'Conversa de cinco minutos',
+ note:'A cola que mantém uma conversa de pé: reagir, ligar, devolver a pergunta e pedir '+
+  'socorro sem passar ao inglês.',
+ items:[
+ {j:'그렇군요',r:'geureokunyo',p:'kü-RÓ-kun-io',t:'ah, estou a ver',n:''},
+ {j:'맞아요',r:'majayo',p:'ma-DJÁ-io',t:'exacto / é isso',n:''},
+ {j:'진짜요?',r:'jinjjayo?',p:'tchin-TSSÁ-io',t:'a sério?',n:'Vais ouvir e dizer isto o dia todo.'},
+ {j:'아 그래요?',r:'a geuraeyo?',p:'a kü-RÉ-io',t:'ah sim?',n:''},
+ {j:'저도요',r:'jeodoyo',p:'tchó-DÔ-io',t:'eu também',n:''},
+ {j:'그리고',r:'geurigo',p:'kü-ri-GÔ',t:'e…',n:''},
+ {j:'그런데',r:'geureonde',p:'kü-RÓN-dé',t:'mas / por falar nisso',n:'Serve para discordar e para mudar de assunto.'},
+ {j:'그래서',r:'geuraeseo',p:'kü-RÉ-ssó',t:'por isso',n:''},
+ {j:'왜요?',r:'waeyo?',p:'UÉ-io',t:'porquê?',n:'Faz a outra pessoa falar.'},
+ {j:'예를 들면',r:'yereul deulmyeon',p:'IÉ-rül tül-MIÓN',t:'por exemplo?',n:''},
+ {j:'OO 씨는요?',r:'~ssi-neunyo?',p:'~xi-NÜN-io',t:'e você?',n:'Devolve a pergunta.'},
+ {j:'언제부터요?',r:'eonjebuteoyo?',p:'ón-djé-bu-TÓ-io',t:'desde quando?',n:''},
+ {j:'음...',r:'eum...',p:'üm…',t:'hmm…',n:'Enche a pausa em coreano, não em português.'},
+ {j:'뭐라고 하죠?',r:'mworago hajyo?',p:'muó-ra-gô RA-djio',t:'como é que se diz…',n:''},
+ {j:'한국말로 뭐예요?',r:'hangungmallo mwoyeyo?',p:'ran-gung-mal-lô MUÓ-ié-io',t:'como se diz isto em coreano?',n:'Transforma a conversa numa aula. Adoram.'},
+ {j:'잠깐만요',r:'jamkkanmanyo',p:'tcham-kkan-MÁN-io',t:'um momento',n:''},
+ {j:'조금 천천히요',r:'jogeum cheoncheonhiyo',p:'tchô-güm tchón-tchón-RI-io',t:'um bocadinho mais devagar',n:''},
+ {j:'써 주실래요?',r:'sseo jusillaeyo?',p:'ssó tchu-xil-LÉ-io',t:'pode escrever?',n:''},
+ {j:'추천해 주실 데 있어요?',r:'chucheonhae jusil de isseoyo?',p:'tchu-tchón-RÉ tchu-xil té i-SSÓ-io',t:'há algum sítio que recomende?',n:'A melhor pergunta. Dá-te conversa e um plano.'},
+ {j:'브라질에서 왔어요. 의사인데 글도 써요',r:'Beurajil-eseo wasseoyo. Uisa-inde geul-do sseoyo.',p:'bü-ra-djil-e-ssó UÁ-ssó-io. üi-ssa-in-dé kül-dô SSÓ-io',t:'venho do Brasil. Sou médico, mas também escrevo.',n:'Decora inteiro. Uma frase longa muda tudo.'},
+ {j:'얘기 즐거웠어요',r:'yaegi jeulgeowosseoyo',p:'IÉ-gui tchül-gó-UÓ-ssó-io',t:'gostei muito da conversa',n:'Fecha bem.'}]},
+
+{id:'sos', title:'Se algo correr mal',
+ items:[
+ {j:'도와주세요!',r:'dowajuseyo!',p:'tô-ua-tchu-sse-io',t:'ajudem-me!',n:''},
+ {j:'아파요',r:'apayo',p:'a-pá-io',t:'dói / sinto-me mal',n:''},
+ {j:'병원 가야 해요',r:'byeongwon gaya haeyo',p:'biong-uón ka-ia ré-io',t:'preciso de ir ao hospital',n:''},
+ {j:'구급차 불러 주세요',r:'gugeupcha bulleo juseyo',p:'ku-güp-tcha bul-ló tchu-sse-io',t:'chamem uma ambulância',n:'Ambulância e bombeiros: 119.'},
+ {j:'약국 어디예요?',r:'yakguk eodiyeyo?',p:'iak-kuk ó-di-ié-io',t:'onde há farmácia?',n:''},
+ {j:'경찰 불러 주세요',r:'gyeongchal bulleo juseyo',p:'kiong-tchal bul-ló tchu-sse-io',t:'chamem a polícia',n:'Polícia: 112.'},
+ {j:'여권을 잃어버렸어요',r:'yeogwoneul ireobeoryeosseoyo',p:'ió-guó-nül i-ró-bó-rió-ssó-io',t:'perdi o passaporte',n:''},
+ {j:'알레르기가 있어요',r:'allereugiga isseoyo',p:'al-le-rü-gui-ga i-ssó-io',t:'tenho alergia',n:''}]},
+
+{id:'numeros', title:'Dois sistemas de números',
+ note:'O coreano tem dois. Não é opcional — cada um serve para coisas diferentes.',
+ items:[
+ {j:'일 이 삼 사 오',r:'il i sam sa o',p:'il, i, ssam, ssa, ô',t:'1-5 (sino-coreano)',n:'Para dinheiro, datas, minutos, números de telefone.'},
+ {j:'육 칠 팔 구 십',r:'yuk chil pal gu sip',p:'iuk, tchil, pal, ku, xip',t:'6-10 (sino-coreano)',n:''},
+ {j:'하나 둘 셋 넷 다섯',r:'hana dul set net daseot',p:'ra-na, tul, sset, net, ta-ssót',t:'1-5 (nativo)',n:'Para contar objectos, pessoas, horas, idade.'},
+ {j:'여섯 일곱 여덟 아홉 열',r:'yeoseot ilgop yeodeol ahop yeol',p:'ió-ssót, il-gôp, ió-dól, a-rôp, iól',t:'6-10 (nativo)',n:''},
+ {j:'만 원',r:'man won',p:'man uón',t:'10.000 won',n:'A unidade mental da Coreia, como no Japão. Um jantar ronda os 만 원.'},
+ {j:'몇 시예요?',r:'myeot siyeyo?',p:'miót xi-ié-io',t:'que horas são?',n:''},
+ {j:'오늘 내일 어제',r:'oneul naeil eoje',p:'ô-nül, né-il, ó-djé',t:'hoje, amanhã, ontem',n:''}]},
+
+{id:'padroes', title:'Cinco moldes que valem por gramática',
+ note:'O coreano põe o verbo no fim. Mete palavras nestes moldes e já falas.',
+ items:[
+ {j:'~ 주세요',r:'~ juseyo',p:'~ tchu-sse-io',t:'dê-me ~ / faça ~ por favor',n:'물 주세요 / 이거 주세요 / 천천히 말해 주세요'},
+ {j:'~ 어디예요?',r:'~ eodiyeyo?',p:'~ ó-di-ié-io',t:'onde é ~?',n:'화장실 어디예요? / 역 어디예요?'},
+ {j:'~ 있어요?',r:'~ isseoyo?',p:'~ i-ssó-io',t:'há ~? / tem ~?',n:'자리 있어요? há lugar?'},
+ {j:'~ 하고 싶어요',r:'~ hago sipeoyo',p:'~ ra-gô xi-pó-io',t:'quero ~ (fazer)',n:'가고 싶어요 quero ir'},
+ {j:'~ 해도 돼요?',r:'~ haedo dwaeyo?',p:'~ ré-dô tué-io',t:'posso ~?',n:'들어가도 돼요? posso entrar?'}]}
+],
+
+plan:[
+{w:1,t:'Semana 1 — ler hangul',d:[
+ 'Escrita: consoantes básicas e vogais simples. Vinte minutos por dia.',
+ 'Sons: o módulo do hangul, e começa o das três consoantes.',
+ 'Deck "As primeiras vinte" — só ouvir e repetir.',
+ 'Objectivo: ler 한국 e 서울 em voz alta sem hesitar.']},
+{w:2,t:'Semana 2 — as três consoantes',d:[
+ 'Sons: ㄱ/ㅋ/ㄲ e os outros pares. Todos os dias, com a mão à frente da boca.',
+ 'Escrita: aspiradas, tensas, vogais com y e w.',
+ 'Deck "As primeiras vinte" completo, agora a produzir.']},
+{w:3,t:'Semana 3 — ㅓ contra ㅗ, e o ㅡ',d:[
+ 'Sons: vogais. É aqui que a maior parte dos estrangeiros desiste — não desistas.',
+ 'Escrita: as placas de rua.',
+ 'Deck "Apresentares-te".']},
+{w:4,t:'Semana 4 — comer',d:[
+ 'Deck "Comer e beber" completo.',
+ 'Sons: 받침 e liaison.',
+ 'Lê o menu de um restaurante coreano online, em voz alta.']},
+{w:5,t:'Semana 5 — mover-se e contar',d:[
+ 'Deck "Andar por aí" e "Dois sistemas de números".',
+ 'Revisão espaçada de tudo.']},
+{w:6,t:'Semana 6 — os moldes',d:[
+ 'Deck "Padrões". Dez frases novas por dia construídas por ti.',
+ 'Revisão.']},
+{w:7,t:'Semana 7 — conversa',d:[
+ 'Deck "Conversa a sério". Em voz alta, pergunta e responde sozinho.',
+ 'Deck "Emergência" — uma passagem.']},
+{w:8,t:'Semana 8 — consolidar',d:[
+ 'Só revisão espaçada.',
+ 'Objectivo: pedir, pagar e trocar três frases num bar sem mudar para inglês.']}
+]
+};
+
+</script>
+<script>
+/* Mandarim. Pronúncia para ouvido português. Tons marcados: ā á ǎ à */
+window.LANG_ZH={
+code:'zh', bcp:'zh-CN', name:'Mandarim', native:'中文',
+voiceHint:'Ting-Ting / Tingting ou uma voz Siri chinesa', testWord:'你好',
+
+sounds:[
+{id:'tons', title:'Os quatro tons — o jogo todo está aqui',
+ body:'Em português a melodia da voz carrega <i>emoção</i>. Em mandarim carrega <b>significado</b>. '+
+  'A mesma sílaba <b>ma</b> dita de quatro maneiras são quatro palavras sem relação nenhuma.'+
+  '<br><br><b>1º — mā</b> alto e plano, como uma nota cantada que não se mexe.<br>'+
+  '<b>2º — má</b> a subir, como quando perguntas <i>"quê?"</i> em português.<br>'+
+  '<b>3º — mǎ</b> desce, fica em baixo, arranha, e só depois sobe um pouco. É o mais longo.<br>'+
+  '<b>4º — mà</b> cai a pique, seco, como um <i>"Não!"</i> irritado.'+
+  '<br><br>Não tentes "decorar" tons palavra a palavra. Aprende sempre a palavra <i>já com</i> '+
+  'o tom colado, como se fosse uma sílaba diferente. É assim que funciona.',
+ drills:[{j:'妈 麻 马 骂',r:'mā má mǎ mà',p:'plano · a subir · a descer e subir · a cair',t:'mãe / linho / cavalo / ralhar'},
+   {j:'你好',r:'nǐ hǎo',p:'ni rao (os dois 3º — o primeiro vira 2º)',t:'olá'},
+   {j:'谢谢',r:'xièxie',p:'xié-xie (4º + neutro)',t:'obrigado'},
+   {j:'中国',r:'Zhōngguó',p:'djung-guó (1º + 2º)',t:'China'},
+   {j:'不是',r:'bú shì',p:'bu-xî (2º + 4º)',t:'não é'}]},
+
+{id:'sandhi', title:'Três regras em que os tons mudam sozinhos',
+ body:'<b>1.</b> Dois terceiros tons seguidos: o primeiro vira segundo. 你好 escreve-se '+
+  'nǐ hǎo mas diz-se <b>ní hǎo</b>.<br><br>'+
+  '<b>2.</b> 不 (bù) vira <b>bú</b> antes de um quarto tom. 不是 → bú shì.<br><br>'+
+  '<b>3.</b> 一 (yī) vira <b>yì</b> antes de 1º/2º/3º e <b>yí</b> antes de 4º.'+
+  '<br><br>Não precisas de pensar nisto — precisas de ouvir as palavras já assim.',
+ drills:[{j:'你好',r:'nǐ hǎo → ní hǎo',p:'ni-rao',t:'olá'},
+   {j:'很好',r:'hěn hǎo → hén hǎo',p:'ren-rao',t:'muito bom'},
+   {j:'不要',r:'bú yào',p:'bu-iao',t:'não quero'},
+   {j:'不好',r:'bù hǎo',p:'bu-rao',t:'não é bom'},
+   {j:'一个',r:'yí ge',p:'i-gue',t:'um (objecto)'}]},
+
+{id:'jqx', title:'j q x — a fila dos sorrisos',
+ body:'Estes três não existem em português e são onde toda a gente falha. Fazem-se com a '+
+  'língua à frente, encostada aos dentes de baixo, e <b>os lábios bem espalmados num sorriso</b>.'+
+  '<br><br><b>j</b> ≈ o "di" de "dia" dito a sorrir.<br>'+
+  '<b>q</b> ≈ o "ti" de "tia" dito a sorrir, com sopro.<br>'+
+  '<b>x</b> ≈ o "xi" de "xícara" dito a sorrir.<br><br>'+
+  'Sorri mesmo enquanto dizes. Soa ridículo e é exactamente o que está certo.',
+ drills:[{j:'谢谢',r:'xièxie',p:'xié-xie (a sorrir)',t:'obrigado'},
+   {j:'请',r:'qǐng',p:'tching (a sorrir, com sopro)',t:'por favor'},
+   {j:'几',r:'jǐ',p:'dji (a sorrir)',t:'quantos'},
+   {j:'多少钱',r:'duōshao qián',p:'duô-xao tchién',t:'quanto custa'},
+   {j:'去',r:'qù',p:'tchü (sorriso + ü)',t:'ir'}]},
+
+{id:'zhchshr', title:'zh ch sh r — a fila da língua enrolada',
+ body:'Estes são o oposto dos anteriores: a ponta da língua <b>enrola para trás</b>, para o céu '+
+  'da boca, e os lábios ficam quietos.<br><br>'+
+  '<b>zh</b> ≈ "dj" de "adjacente", com a língua atrás.<br>'+
+  '<b>ch</b> ≈ "tch", com a língua atrás e sopro.<br>'+
+  '<b>sh</b> ≈ "x" de "xadrez", com a língua atrás.<br>'+
+  '<b>r</b> ≈ o "j" de "jeito" com a língua enrolada. Não é o r português.',
+ drills:[{j:'中国',r:'Zhōngguó',p:'djung-guó (língua atrás)',t:'China'},
+   {j:'吃',r:'chī',p:'tchi (língua atrás)',t:'comer'},
+   {j:'是',r:'shì',p:'xî (língua atrás)',t:'ser / sim'},
+   {j:'人',r:'rén',p:'jen (j de "jeito", enrolado)',t:'pessoa'},
+   {j:'日本',r:'Rìběn',p:'jî-ben',t:'Japão'}]},
+
+{id:'pinyin', title:'Onde o pinyin mente',
+ body:'O pinyin escreve-se com letras latinas e isso engana. Estes cinco não se leem como parecem:'+
+  '<br><br><b>-ian</b> diz-se <b>"ién"</b>, não "ian". 天 tiān = "tién".<br>'+
+  '<b>-ui</b> diz-se <b>"uei"</b>. 对 duì = "duei".<br>'+
+  '<b>-iu</b> diz-se <b>"iou"</b>. 六 liù = "liou".<br>'+
+  '<b>-ong</b> diz-se <b>"ung"</b>. 中 zhōng = "djung".<br>'+
+  '<b>e</b> sozinho é aquele som surdo de garganta, nem é nem ê. 喝 hē ≈ "rü".',
+ drills:[{j:'天',r:'tiān',p:'tién (não "tian")',t:'céu / dia'},
+   {j:'对',r:'duì',p:'duei',t:'certo / exacto'},
+   {j:'六',r:'liù',p:'liou',t:'seis'},
+   {j:'中国',r:'Zhōngguó',p:'djung-guó',t:'China'},
+   {j:'喝水',r:'hē shuǐ',p:'rü xuei',t:'beber água'},
+   {j:'女',r:'nǚ',p:'nü (lábios em bico a dizer i)',t:'mulher'}]},
+
+{id:'facil', title:'O que é fácil — e é muito',
+ body:'Toda a gente te vai dizer que o chinês é dificílimo. Metade disso é falso.'+
+  '<br><br><b>Não há conjugação.</b> Nenhuma. 我去 wǒ qù = eu vou, eu fui, eu irei.<br>'+
+  '<b>Não há género, nem plural, nem artigos.</b><br>'+
+  '<b>Não há tempos verbais</b> — diz-se "ontem" e pronto.<br><br>'+
+  'A gramática do mandarim é das mais simples que vais encontrar. O preço é todo pago nos '+
+  'tons e nos caracteres. Em dois meses de viagem, paga os tons e ignora os caracteres.',
+ drills:[{j:'我去北京',r:'wǒ qù Běijīng',p:'uô tchü bei-djing',t:'eu vou/fui a Pequim'},
+   {j:'昨天我去北京',r:'zuótiān wǒ qù Běijīng',p:'dzuó-tién uô tchü bei-djing',t:'ontem fui a Pequim'},
+   {j:'他是医生',r:'tā shì yīshēng',p:'ta xî i-xeng',t:'ele é médico'}]}
+],
+
+kana:[
+{set:'Placas — o que precisas de reconhecer', items:[
+ {c:'出口',r:'chūkǒu',p:'tchu-KOU',m:'saída'},{c:'入口',r:'rùkǒu',p:'ju-KOU',m:'entrada'},
+ {c:'男',r:'nán',p:'nan',m:'homem'},{c:'女',r:'nǚ',p:'nü',m:'mulher'},
+ {c:'洗手间',r:'xǐshǒujiān',p:'xi-xou-TCHIÉN',m:'casa de banho'},{c:'地铁',r:'dìtiě',p:'dî-TIÉ',m:'metro'},
+ {c:'火车站',r:'huǒchēzhàn',p:'ruô-tchê-DJAN',m:'estação de comboios'},{c:'机场',r:'jīchǎng',p:'tchi-TCHANG',m:'aeroporto'},
+ {c:'医院',r:'yīyuàn',p:'i-IUÉN',m:'hospital'},{c:'药店',r:'yàodiàn',p:'iao-DIÉN',m:'farmácia'},
+ {c:'银行',r:'yínháng',p:'in-RANG',m:'banco'},{c:'饭店',r:'fàndiàn',p:'fan-DIÉN',m:'restaurante / hotel'}]},
+{set:'Caracteres de todos os dias', items:[
+ {c:'我',r:'wǒ',p:'uô',m:'eu'},{c:'你',r:'nǐ',p:'ni',m:'tu / você'},{c:'他',r:'tā',p:'ta',m:'ele'},
+ {c:'好',r:'hǎo',p:'rao',m:'bom'},{c:'是',r:'shì',p:'xî',m:'ser / sim'},{c:'不',r:'bù',p:'bu',m:'não'},
+ {c:'有',r:'yǒu',p:'iou',m:'ter / haver'},{c:'要',r:'yào',p:'iao',m:'querer'},
+ {c:'去',r:'qù',p:'tchü',m:'ir'},{c:'吃',r:'chī',p:'tchi',m:'comer'},{c:'喝',r:'hē',p:'rü',m:'beber'},
+ {c:'人',r:'rén',p:'jen',m:'pessoa'},{c:'中',r:'zhōng',p:'djung',m:'meio / China'},
+ {c:'大',r:'dà',p:'da',m:'grande'},{c:'小',r:'xiǎo',p:'xiao',m:'pequeno'}]},
+{set:'Números em caracteres', items:[
+ {c:'一',r:'yī',p:'i',m:'1 — um traço'},{c:'二',r:'èr',p:'ar',m:'2 — dois traços'},
+ {c:'三',r:'sān',p:'san',m:'3 — três traços'},{c:'四',r:'sì',p:'ssü',m:'4'},{c:'五',r:'wǔ',p:'u',m:'5'},
+ {c:'六',r:'liù',p:'liou',m:'6'},{c:'七',r:'qī',p:'tchi',m:'7'},{c:'八',r:'bā',p:'ba',m:'8'},
+ {c:'九',r:'jiǔ',p:'tchiou',m:'9'},{c:'十',r:'shí',p:'xü',m:'10'},{c:'百',r:'bǎi',p:'bai',m:'100'},
+ {c:'千',r:'qiān',p:'tchién',m:'1000'},{c:'元',r:'yuán',p:'iuén',m:'yuan (dinheiro)'},
+ {c:'块',r:'kuài',p:'kuai',m:'yuan (como se diz na rua)'}]},
+{set:'Comida no menu', items:[
+ {c:'牛肉',r:'niúròu',p:'niou-JOU',m:'carne de vaca'},{c:'猪肉',r:'zhūròu',p:'dju-JOU',m:'carne de porco'},
+ {c:'鸡',r:'jī',p:'tchi',m:'frango'},{c:'鱼',r:'yú',p:'iü',m:'peixe'},{c:'菜',r:'cài',p:'tssai',m:'legumes / prato'},
+ {c:'米饭',r:'mǐfàn',p:'mi-FAN',m:'arroz'},{c:'面',r:'miàn',p:'mién',m:'massa'},{c:'汤',r:'tāng',p:'tang',m:'sopa'},
+ {c:'辣',r:'là',p:'la',m:'picante'},{c:'茶',r:'chá',p:'tcha',m:'chá'},{c:'啤酒',r:'píjiǔ',p:'pi-TCHIOU',m:'cerveja'},
+ {c:'水',r:'shuǐ',p:'xuei',m:'água'}]}
+],
+
+decks:[
+{id:'basico', title:'As primeiras vinte',
+ note:'Diz tudo isto com o tom colado à palavra, nunca a sílaba sozinha.',
+ items:[
+ {j:'你好',r:'nǐ hǎo',p:'ni-rao',t:'olá',n:'Na prática os chineses usam-no menos do que os manuais sugerem, mas serve sempre.'},
+ {j:'谢谢',r:'xièxie',p:'xié-xie (a sorrir)',t:'obrigado',n:''},
+ {j:'不客气',r:'bú kèqi',p:'bu kê-tchi',t:'de nada',n:''},
+ {j:'对不起',r:'duìbuqǐ',p:'duei-bu-tchi',t:'desculpe (a sério)',n:''},
+ {j:'不好意思',r:'bù hǎoyìsi',p:'bu rao-î-ssü',t:'desculpe / com licença',n:'Mais usado no dia-a-dia que 对不起. Serve para chamar alguém.'},
+ {j:'是',r:'shì',p:'xî',t:'sim / é',n:''},
+ {j:'不是',r:'bú shì',p:'bu-xî',t:'não / não é',n:''},
+ {j:'没有',r:'méiyǒu',p:'mei-iou',t:'não há / não tenho',n:'Vais ouvir isto mil vezes.'},
+ {j:'我不知道',r:'wǒ bù zhīdào',p:'uô bu djü-dao',t:'não sei',n:''},
+ {j:'我不懂',r:'wǒ bù dǒng',p:'uô bu dung',t:'não percebo',n:''},
+ {j:'我懂了',r:'wǒ dǒng le',p:'uô dung le',t:'percebi',n:''},
+ {j:'我会说一点中文',r:'wǒ huì shuō yìdiǎn Zhōngwén',p:'uô ruei xuô i-dién djung-uén',t:'falo um pouco de chinês',n:'A reacção a isto na China é desproporcionada. Diz sempre.'},
+ {j:'你会说英语吗',r:'nǐ huì shuō Yīngyǔ ma?',p:'ni ruei xuô ing-ü ma',t:'fala inglês?',n:'吗 ma no fim transforma qualquer frase em pergunta.'},
+ {j:'请慢一点',r:'qǐng màn yìdiǎn',p:'tching man i-dién',t:'mais devagar, por favor',n:''},
+ {j:'再说一遍',r:'zài shuō yí biàn',p:'dzai xuô i-bién',t:'repita, por favor',n:''},
+ {j:'这个',r:'zhège',p:'djê-gue',t:'este / isto',n:'Aponta e diz 我要这个. Resolve quase tudo.'},
+ {j:'多少钱',r:'duōshao qián?',p:'duô-xao tchién',t:'quanto custa?',n:''},
+ {j:'在哪里',r:'zài nǎlǐ?',p:'dzai na-li',t:'onde é?',n:'厕所在哪里? onde é a casa de banho?'},
+ {j:'好吃',r:'hǎochī',p:'rao-tchi',t:'está bom (de comer)',n:'Para beber diz-se 好喝 hǎohē.'},
+ {j:'再见',r:'zàijiàn',p:'dzai-tchién',t:'adeus',n:''}]},
+
+{id:'casual', title:'Casual — o que se diz mesmo',
+ note:'O chinês de manual é rígido. Isto é o que se ouve entre amigos, num jantar, '+
+  'numa viagem de comboio. Repara que muita coisa é mais curta.',
+ items:[
+ {j:'怎么样？',r:'zěnmeyàng?',p:'dzen-me-iang',t:'então, que tal?',n:'Serve para "como estás", "o que achas" e "que tal isto".'},
+ {j:'还行',r:'hái xíng',p:'rai xing',t:'vai-se andando',n:'A resposta chinesa por excelência. Nunca se diz "óptimo".'},
+ {j:'还好',r:'hái hǎo',p:'rai rao',t:'não está mau',n:''},
+ {j:'行',r:'xíng',p:'xing',t:'ok / está bem',n:'Uma sílaba, resolve tudo.'},
+ {j:'没事',r:'méi shì',p:'mei xî',t:'não faz mal / não é nada',n:'Resposta a um pedido de desculpa.'},
+ {j:'没问题',r:'méi wèntí',p:'mei uen-ti',t:'sem problema',n:''},
+ {j:'差不多',r:'chàbuduō',p:'tcha-bu-duô',t:'mais ou menos / quase',n:'Talvez a palavra mais chinesa que existe. Usa-se para tudo.'},
+ {j:'真的假的？',r:'zhēn de jiǎ de?',p:'djen de tchia de',t:'a sério?!',n:'Literalmente "verdadeiro ou falso".'},
+ {j:'太棒了',r:'tài bàng le',p:'tai bang le',t:'que bom! / brutal',n:''},
+ {j:'厉害',r:'lìhai',p:'lî-rai',t:'és bom nisso / impressionante',n:'Elogio muito usado.'},
+ {j:'随便',r:'suíbiàn',p:'ssuei-bién',t:'tanto faz / como quiseres',n:'Cuidado: dito a um anfitrião sobre comida pode soar desinteressado.'},
+ {j:'算了',r:'suàn le',p:'ssuan le',t:'deixa lá / esquece',n:''},
+ {j:'有点儿累',r:'yǒudiǎnr lèi',p:'iou-diar lei',t:'estou um bocado cansado',n:'有点儿 = "um bocado", antes de qualquer adjectivo.'},
+ {j:'累死了',r:'lèi sǐ le',p:'lei ssü le',t:'estou morto de cansaço',n:'~死了 = "a morrer de ~". Serve para tudo.'},
+ {j:'饿死了',r:'è sǐ le',p:'ê ssü le',t:'estou a morrer de fome',n:''},
+ {j:'走吧',r:'zǒu ba',p:'dzou ba',t:'vamos',n:'吧 no fim suaviza e sugere.'},
+ {j:'来来来',r:'lái lái lái',p:'lai lai lai',t:'anda, anda',n:'Repetir é normalíssimo em chinês falado.'},
+ {j:'对对对',r:'duì duì duì',p:'duei duei duei',t:'sim, exacto',n:''},
+ {j:'加油',r:'jiāyóu',p:'tchia-iou',t:'força! / tu consegues',n:'Literalmente "deita combustível". Diz-se a toda a hora.'},
+ {j:'麻烦你了',r:'máfan nǐ le',p:'ma-fan ni le',t:'desculpa o incómodo',n:'Educado e casual ao mesmo tempo. Muito útil.'},
+ {j:'拜拜',r:'bàibài',p:'bai-bai',t:'adeus',n:'Mais usado que 再见 entre gente nova.'},
+ {j:'回头见',r:'huítóu jiàn',p:'ruei-tou tchién',t:'até logo',n:''},
+ {j:'哇',r:'wā',p:'uá',t:'uau',n:''},
+ {j:'好吧',r:'hǎo ba',p:'rao ba',t:'está bem, então…',n:'Com um resignado a acompanhar.'}]},
+
+{id:'eu', title:'Apresentares-te',
+ items:[
+ {j:'我叫卢卡斯',r:'wǒ jiào Lúkǎsī',p:'uô tchiao lu-ka-ssü',t:'chamo-me Lucas',n:'O teu nome em caracteres: 卢卡斯'},
+ {j:'我是巴西人',r:'wǒ shì Bāxī rén',p:'uô xî ba-xi jen',t:'sou brasileiro',n:'巴西 Bāxī = Brasil.'},
+ {j:'我是医生',r:'wǒ shì yīshēng',p:'uô xî i-xeng',t:'sou médico',n:''},
+ {j:'我是作家',r:'wǒ shì zuòjiā',p:'uô xî dzuô-tchia',t:'sou escritor',n:''},
+ {j:'我在旅行',r:'wǒ zài lǚxíng',p:'uô dzai lü-xing',t:'estou a viajar',n:''},
+ {j:'认识你很高兴',r:'rènshi nǐ hěn gāoxìng',p:'jen-xü ni ren gao-xing',t:'muito prazer',n:''},
+ {j:'我第一次来中国',r:'wǒ dì yī cì lái Zhōngguó',p:'uô dî i tssü lai djung-guó',t:'é a minha primeira vez na China',n:''},
+ {j:'我三十一岁',r:'wǒ sānshíyī suì',p:'uô san-xü-i ssuei',t:'tenho trinta e um anos',n:''},
+ {j:'我喜欢中国菜',r:'wǒ xǐhuan Zhōngguó cài',p:'uô xi-ruan djung-guó tssai',t:'gosto de comida chinesa',n:''}]},
+
+{id:'comer', title:'Comer e beber',
+ items:[
+ {j:'我要这个',r:'wǒ yào zhège',p:'uô iao djê-gue',t:'quero este',n:'Aponta para o menu ou para a mesa do lado.'},
+ {j:'菜单',r:'càidān',p:'tssai-dan',t:'menu',n:''},
+ {j:'有什么好吃的',r:'yǒu shénme hǎochī de?',p:'iou xen-me rao-tchi de',t:'o que é bom aqui?',n:''},
+ {j:'不要辣',r:'bú yào là',p:'bu-iao la',t:'sem picante',n:'Em Sichuan e Hunan vais precisar disto.'},
+ {j:'微辣',r:'wēi là',p:'uei la',t:'pouco picante',n:''},
+ {j:'我不吃肉',r:'wǒ bù chī ròu',p:'uô bu tchi jou',t:'não como carne',n:''},
+ {j:'一瓶啤酒',r:'yì píng píjiǔ',p:'i ping pi-tchiou',t:'uma garrafa de cerveja',n:''},
+ {j:'一杯水',r:'yì bēi shuǐ',p:'i bei xuei',t:'um copo de água',n:''},
+ {j:'买单',r:'mǎidān',p:'mai-dan',t:'a conta',n:'Levanta a mão e diz. Também se diz 结账 jiézhàng.'},
+ {j:'干杯',r:'gānbēi',p:'gan-bei',t:'saúde!',n:'Literalmente "copo seco". Costuma ser para beber tudo.'},
+ {j:'太好吃了',r:'tài hǎochī le',p:'tai rao-tchi le',t:'está mesmo bom',n:''},
+ {j:'打包',r:'dǎbāo',p:'da-bao',t:'embrulhar para levar',n:''},
+ {j:'可以用支付宝吗',r:'kěyǐ yòng Zhīfùbǎo ma?',p:'kê-i iung djü-fu-bao ma',t:'aceita Alipay?',n:'Na China quase ninguém usa dinheiro vivo. Instala Alipay antes de ir — aceita cartões estrangeiros.'}]},
+
+{id:'caminho', title:'Andar por aí',
+ items:[
+ {j:'厕所在哪里',r:'cèsuǒ zài nǎlǐ?',p:'tssê-ssuô dzai na-li',t:'onde é a casa de banho?',n:''},
+ {j:'地铁站在哪里',r:'dìtiězhàn zài nǎlǐ?',p:'dî-tié-djan dzai na-li',t:'onde é a estação de metro?',n:''},
+ {j:'我要去这里',r:'wǒ yào qù zhèlǐ',p:'uô iao tchü djê-li',t:'quero ir aqui',n:'Mostra o telemóvel com a morada em caracteres. Método infalível.'},
+ {j:'多远',r:'duō yuǎn?',p:'duô iuén',t:'é longe?',n:''},
+ {j:'要多久',r:'yào duō jiǔ?',p:'iao duô tchiou',t:'quanto tempo demora?',n:''},
+ {j:'左 右 直走',r:'zuǒ / yòu / zhí zǒu',p:'dzuô / iou / djü dzou',t:'esquerda / direita / em frente',n:''},
+ {j:'停这里',r:'tíng zhèlǐ',p:'ting djê-li',t:'pare aqui',n:''},
+ {j:'我迷路了',r:'wǒ mílù le',p:'uô mi-lu le',t:'perdi-me',n:''},
+ {j:'请帮我',r:'qǐng bāng wǒ',p:'tching bang uô',t:'ajude-me, por favor',n:''}]},
+
+{id:'compras', title:'Comprar e regatear',
+ note:'Ao contrário do Japão, na China regateia-se — nos mercados, não nas lojas.',
+ items:[
+ {j:'太贵了',r:'tài guì le',p:'tai guei le',t:'é caro demais',n:'A primeira coisa a dizer. Sempre.'},
+ {j:'便宜一点',r:'piányi yìdiǎn',p:'pién-i i-dién',t:'mais barato, por favor',n:''},
+ {j:'可以便宜吗',r:'kěyǐ piányi ma?',p:'kê-i pién-i ma',t:'pode fazer melhor preço?',n:''},
+ {j:'我看看',r:'wǒ kànkan',p:'uô kan-kan',t:'só estou a ver',n:'Para te livrares educadamente.'},
+ {j:'不用了',r:'bú yòng le',p:'bu-iung le',t:'não é preciso, obrigado',n:''},
+ {j:'有没有别的',r:'yǒu méiyǒu bié de?',p:'iou mei-iou bié de',t:'tem outro?',n:''},
+ {j:'我要两个',r:'wǒ yào liǎng ge',p:'uô iao liang gue',t:'quero dois',n:'Atenção: para contar usa-se 两 liǎng, não 二 èr.'}]},
+
+{id:'conversa', title:'Conversa a sério',
+ items:[
+ {j:'你是哪里人',r:'nǐ shì nǎlǐ rén?',p:'ni xî na-li jen',t:'de onde é?',n:'A pergunta que toda a gente te vai fazer.'},
+ {j:'你做什么工作',r:'nǐ zuò shénme gōngzuò?',p:'ni dzuô xen-me gung-dzuô',t:'o que faz?',n:''},
+ {j:'你觉得呢',r:'nǐ juéde ne?',p:'ni tchüé-de ne',t:'o que acha?',n:''},
+ {j:'真的吗',r:'zhēn de ma?',p:'djen de ma',t:'a sério?',n:''},
+ {j:'很有意思',r:'hěn yǒuyìsi',p:'ren iou-î-ssü',t:'é muito interessante',n:''},
+ {j:'我喜欢中国',r:'wǒ xǐhuan Zhōngguó',p:'uô xi-ruan djung-guó',t:'gosto da China',n:''},
+ {j:'可以拍照吗',r:'kěyǐ pāizhào ma?',p:'kê-i pai-djao ma',t:'posso tirar uma fotografia?',n:''},
+ {j:'加微信吗',r:'jiā Wēixìn ma?',p:'tchia uei-xin ma',t:'trocamos WeChat?',n:'Na China é assim que se trocam contactos. Instala o WeChat antes de ir.'},
+ {j:'一起喝一杯吗',r:'yìqǐ hē yì bēi ma?',p:'i-tchi rü i bei ma',t:'bebemos um copo?',n:''},
+ {j:'下次见',r:'xià cì jiàn',p:'xia tssü tchién',t:'até à próxima',n:''}]},
+
+{id:'chat', title:'Conversa de cinco minutos',
+ note:'A cola da conversa: reagir, ligar ideias, devolver a pergunta e pedir socorro. '+
+  'Sem isto não passas de trinta segundos, por muitas frases que saibas.',
+ items:[
+ {j:'是吗？',r:'shì ma?',p:'xî ma',t:'a sério?',n:''},
+ {j:'原来如此',r:'yuánlái rúcǐ',p:'iuén-lai ju-tssü',t:'ah, agora percebo',n:'Soa culto e usa-se imenso.'},
+ {j:'对啊',r:'duì a',p:'duei a',t:'pois é',n:''},
+ {j:'我也是',r:'wǒ yě shì',p:'uô iê xî',t:'eu também',n:''},
+ {j:'然后呢？',r:'ránhòu ne?',p:'jan-rou ne',t:'e depois?',n:'Mantém a história dele a andar sem tu falares.'},
+ {j:'但是',r:'dànshì',p:'dan-xî',t:'mas…',n:''},
+ {j:'因为',r:'yīnwèi',p:'in-uei',t:'porque',n:''},
+ {j:'所以',r:'suǒyǐ',p:'ssuô-i',t:'por isso',n:''},
+ {j:'为什么？',r:'wèishénme?',p:'uei-xen-me',t:'porquê?',n:''},
+ {j:'比如说',r:'bǐrú shuō',p:'bi-ju xuô',t:'por exemplo?',n:''},
+ {j:'你呢？',r:'nǐ ne?',p:'ni ne',t:'e tu?',n:'呢 colado a qualquer palavra devolve a pergunta. O truque mais útil do chinês.'},
+ {j:'从什么时候？',r:'cóng shénme shíhou?',p:'tsung xen-me xü-rou',t:'desde quando?',n:''},
+ {j:'那个...',r:'nàge / nèige...',p:'nâ-gue / nei-gue',t:'hmm… / aquilo…',n:'A muleta mais comum do chinês falado. Aviso: soa a um insulto racial em inglês — não é nada disso, vais ouvi-la mil vezes por dia.'},
+ {j:'怎么说呢',r:'zěnme shuō ne',p:'dzen-me xuô ne',t:'como é que hei-de dizer…',n:''},
+ {j:'中文怎么说？',r:'zhōngwén zěnme shuō?',p:'djung-uen dzen-me xuô',t:'como se diz isto em chinês?',n:'Pergunta de ouro. Os chineses adoram ensinar a língua.'},
+ {j:'等一下',r:'děng yíxià',p:'deng i-xia',t:'espera um bocado',n:''},
+ {j:'慢一点',r:'màn yìdiǎn',p:'man i-dién',t:'mais devagar',n:''},
+ {j:'可以写下来吗？',r:'kěyǐ xiě xiàlái ma?',p:'kê-i xiê xia-lai ma',t:'podes escrever?',n:'Resolve tudo o que o ouvido não apanha.'},
+ {j:'有什么推荐的吗？',r:'yǒu shénme tuījiàn de ma?',p:'iou xen-me tuei-tchién de ma',t:'tens alguma coisa a recomendar?',n:'A melhor pergunta que há. Comida, sítios, tudo.'},
+ {j:'我是巴西人，医生，也写书',r:'wǒ shì Bāxī rén, yīshēng, yě xiě shū',p:'uô xî ba-xi jen, i-xeng, iê xiê xu',t:'sou brasileiro, médico, e também escrevo livros',n:'Decora inteiro. Repara que não há verbo "ser" repetido nem conjugação.'},
+ {j:'聊得很开心',r:'liáo de hěn kāixīn',p:'liao de ren kai-xin',t:'gostei muito da conversa',n:''}]},
+
+{id:'sos', title:'Se algo correr mal',
+ items:[
+ {j:'救命',r:'jiùmìng!',p:'tchiou-ming',t:'socorro!',n:''},
+ {j:'我不舒服',r:'wǒ bù shūfu',p:'uô bu xu-fu',t:'sinto-me mal',n:''},
+ {j:'我要去医院',r:'wǒ yào qù yīyuàn',p:'uô iao tchü i-iuén',t:'preciso de ir ao hospital',n:''},
+ {j:'叫救护车',r:'jiào jiùhùchē',p:'tchiao tchiou-ru-tchê',t:'chamem uma ambulância',n:'Ambulância: 120. Polícia: 110.'},
+ {j:'药店在哪里',r:'yàodiàn zài nǎlǐ?',p:'iao-dién dzai na-li',t:'onde há farmácia?',n:''},
+ {j:'我过敏',r:'wǒ guòmǐn',p:'uô guô-min',t:'tenho alergia',n:''},
+ {j:'我的护照丢了',r:'wǒ de hùzhào diū le',p:'uô de ru-djao diou le',t:'perdi o passaporte',n:''}]},
+
+{id:'numeros', title:'Números e classificadores',
+ note:'Em chinês não se diz "dois cafés" — diz-se "dois [classificador] café". 个 ge serve para quase tudo.',
+ items:[
+ {j:'一 二 三 四 五',r:'yī èr sān sì wǔ',p:'i, ar, san, ssü, u',t:'1-5',n:''},
+ {j:'六 七 八 九 十',r:'liù qī bā jiǔ shí',p:'liou, tchi, ba, tchiou, xü',t:'6-10',n:''},
+ {j:'两个',r:'liǎng ge',p:'liang gue',t:'dois (de qualquer coisa)',n:'Para contar usa-se 两, não 二. Erro clássico.'},
+ {j:'一百 一千',r:'yì bǎi / yì qiān',p:'i bai / i tchién',t:'100 / 1000',n:''},
+ {j:'块',r:'kuài',p:'kuai',t:'yuan (na fala)',n:'Nas lojas dizem 块, não 元.'},
+ {j:'几点了',r:'jǐ diǎn le?',p:'tchi dién le',t:'que horas são?',n:''},
+ {j:'今天 明天 昨天',r:'jīntiān / míngtiān / zuótiān',p:'tchin-tién / ming-tién / dzuó-tién',t:'hoje / amanhã / ontem',n:''}]},
+
+{id:'padroes', title:'Seis moldes e já falas',
+ note:'Sem conjugação, sem género, sem plural. Enche estes moldes e produzes centenas de frases.',
+ items:[
+ {j:'我要 ~',r:'wǒ yào ~',p:'uô iao ~',t:'quero ~',n:'我要这个 / 我要啤酒 / 我要去北京'},
+ {j:'~ 在哪里',r:'~ zài nǎlǐ?',p:'~ dzai na-li',t:'onde é ~?',n:'厕所在哪里? / 地铁站在哪里?'},
+ {j:'有 ~ 吗',r:'yǒu ~ ma?',p:'iou ~ ma',t:'tem ~?',n:'有水吗? tem água?'},
+ {j:'可以 ~ 吗',r:'kěyǐ ~ ma?',p:'kê-i ~ ma',t:'posso ~?',n:'可以拍照吗? posso fotografar?'},
+ {j:'~ 多少钱',r:'~ duōshao qián?',p:'~ duô-xao tchién',t:'quanto custa ~?',n:''},
+ {j:'我不 ~',r:'wǒ bù ~',p:'uô bu ~',t:'eu não ~',n:'我不吃肉 / 我不懂 / 我不要'}]}
+],
+
+plan:[
+{w:1,t:'Semana 1 — só tons',d:[
+ 'Sons: os quatro tons. Vinte minutos por dia, só a ouvir e a imitar os pares mā má mǎ mà.',
+ 'Não avances enquanto não ouvires a diferença. Tudo o resto depende disto.',
+ 'Deck "As primeiras vinte" — ouvir, sem tentar produzir ainda.']},
+{w:2,t:'Semana 2 — tons em pares, e o sandhi',d:[
+ 'Sons: as três regras de mudança de tom.',
+ 'Deck "As primeiras vinte", agora a dizer em voz alta.',
+ 'Grava-te a dizer 你好 e 谢谢 e compara com o áudio.']},
+{w:3,t:'Semana 3 — j q x contra zh ch sh r',d:[
+ 'Sons: as duas filas de consoantes. Sorriso contra língua enrolada.',
+ 'Escrita: as placas e os números.',
+ 'Deck "Apresentares-te".']},
+{w:4,t:'Semana 4 — onde o pinyin mente',d:[
+ 'Sons: -ian, -ui, -iu, -ong, e.',
+ 'Deck "Comer e beber".',
+ 'Escrita: comida no menu.']},
+{w:5,t:'Semana 5 — mover-se e contar',d:[
+ 'Deck "Andar por aí" e "Números e classificadores".',
+ 'Instala o WeChat e o Alipay e põe-nos a funcionar antes de partires.']},
+{w:6,t:'Semana 6 — comprar',d:[
+ 'Deck "Comprar e regatear".',
+ 'Deck "Padrões" — dez frases novas por dia feitas por ti.']},
+{w:7,t:'Semana 7 — conversa',d:[
+ 'Deck "Conversa a sério".',
+ 'Deck "Emergência" — uma passagem.',
+ 'Revisão espaçada de tudo.']},
+{w:8,t:'Semana 8 — consolidar',d:[
+ 'Só revisão.',
+ 'Objectivo: pedir comida, perguntar um preço e regatear sem apontar para nada.']}
+]
+};
+
+</script>
+<script>
+/* Russo. Acento tónico marcado com ´ na transliteração e na pronúncia.
+   O cirílico fica limpo para a voz do telemóvel o ler bem. */
+window.LANG_RU={
+code:'ru', bcp:'ru-RU', name:'Russo', native:'Русский',
+voiceHint:'Milena ou Yuri', testWord:'Здравствуйте',
+
+sounds:[
+{id:'vantagem', title:'Já tens quase todas as consoantes difíceis',
+ body:'Os ingleses passam meses nestes sons. Tu tens todos de nascença:<br><br>'+
+  '<b>ж</b> é o <i>j</i> de "jeito". Exactamente.<br>'+
+  '<b>ш</b> é o <i>ch</i> de "chave".<br>'+
+  '<b>ч</b> é o <i>tch</i> de "tchau".<br>'+
+  '<b>х</b> é o <i>rr</i> carioca de "carro", ou o <i>j</i> espanhol de "jamón".<br>'+
+  '<b>р</b> é um r batido/rolado — o teu "r" de "caro" com mais vibração.<br><br>'+
+  'Não penses nisto. Só não o troques pelo inglês.',
+ drills:[{j:'жена',r:'zhená',p:'jiná (j de "jeito")',t:'esposa'},
+   {j:'хорошо',r:'khorashó',p:'rra-ra-xó (rr carioca)',t:'bem / está bem'},
+   {j:'что',r:'shto',p:'xto (ч lê-se ш nesta palavra)',t:'o quê'},
+   {j:'чай',r:'chai',p:'tchai',t:'chá'},
+   {j:'спасибо',r:'spasíba',p:'spa-ssí-ba',t:'obrigado'}]},
+
+{id:'acento', title:'O acento tónico muda as vogais — e não se escreve',
+ body:'Esta é a coisa mais importante do russo falado, e os livros não a marcam.<br><br>'+
+  'A sílaba tónica sai clara e longa. <b>Todas as outras encolhem.</b> O <b>о</b> sem acento '+
+  'vira <b>a</b>; o <b>е</b> e o <b>я</b> sem acento viram <b>i</b>.<br><br>'+
+  'молоко escreve-se m-o-l-o-k-o mas diz-se <b>ma-la-KÓ</b>. Se disseres "mo-lo-ko" com '+
+  'três ós claros, ninguém percebe.<br><br>Neste curso o acento vem sempre marcado com ´. '+
+  'Aprende a palavra já com ele, nunca sem.',
+ drills:[{j:'молоко',r:'malakó',p:'ma-la-kó (só o último o é claro)',t:'leite'},
+   {j:'хорошо',r:'kharashó',p:'rra-ra-xó',t:'bem'},
+   {j:'спасибо',r:'spasíba',p:'spa-ssí-ba (o final vira a)',t:'obrigado'},
+   {j:'вода',r:'vadá',p:'va-dá',t:'água'},
+   {j:'Москва',r:'Maskvá',p:'mask-vá',t:'Moscovo'}]},
+
+{id:'suave', title:'Consoantes duras e moles — o verdadeiro trabalho',
+ body:'Quase todas as consoantes russas têm duas versões: <b>dura</b> e <b>mole</b>. A mole '+
+  'faz-se encostando o meio da língua ao céu da boca, como se houvesse um <i>i</i> minúsculo '+
+  'colado à consoante.<br><br>É a diferença entre <b>брат</b> (irmão) e <b>брать</b> (pegar). '+
+  'O <b>ь</b> no fim é o sinal que amolece a consoante anterior — não se diz, só muda a letra '+
+  'que vem antes.<br><br>Pensa no <i>nh</i> de "banho" e no <i>lh</i> de "filho": é esse '+
+  'movimento, aplicado a qualquer consoante.',
+ drills:[{j:'брат',r:'brat',p:'brat (duro)',t:'irmão'},
+   {j:'брать',r:'brat\'',p:'brat + i minúsculo',t:'pegar'},
+   {j:'мать',r:'mat\'',p:'mat (molhado no fim)',t:'mãe'},
+   {j:'день',r:'den\'',p:'dién',t:'dia'},
+   {j:'нет',r:'niet',p:'niét (н mole antes de е)',t:'não'}]},
+
+{id:'y', title:'ы — a vogal que não existe em português',
+ body:'Esta é nova. Diz um <b>i</b> e, sem mexer os lábios, <b>puxa a língua para trás</b>, '+
+  'para o fundo da boca. Sai um som surdo, entre i e u.<br><br>'+
+  'É o mesmo som do <b>ㅡ coreano</b>, se já tiveres começado esse curso. Dois pelo preço de um.'+
+  '<br><br>Faz diferença: <b>бить</b> (bater) e <b>быть</b> (ser) são palavras diferentes.',
+ drills:[{j:'ты',r:'ty',p:'tü (língua atrás)',t:'tu'},
+   {j:'вы',r:'vy',p:'vü',t:'você / vocês'},
+   {j:'сын',r:'syn',p:'ssün',t:'filho'},
+   {j:'бить / быть',r:'bit\' / byt\'',p:'bit (i claro) · büt (língua atrás)',t:'bater / ser'}]},
+
+{id:'sh', title:'ш contra щ',
+ body:'<b>ш</b> é o teu <i>ch</i> de "chave", mas com a língua mais atrás e os lábios '+
+  'ligeiramente à frente. Som curto.<br><br>'+
+  '<b>щ</b> é mais longo, mais suave, mais à frente — como o <i>ch</i> de "chiar" esticado, '+
+  'quase "chtch". Em борщ ouve-se bem.',
+ drills:[{j:'шесть',r:'shest\'',p:'xest',t:'seis'},
+   {j:'щи',r:'shchi',p:'xtchi (longo, suave)',t:'sopa de couve'},
+   {j:'борщ',r:'borshch',p:'borxtch',t:'borscht'},
+   {j:'ещё',r:'yeshchó',p:'i-ixtchó',t:'mais / ainda'}]},
+
+{id:'facil', title:'O que é fácil no russo',
+ body:'<b>Escreve-se como se lê</b>, uma vez conhecido o alfabeto e a regra do acento. '+
+  'Nada de ortografia caótica como no inglês ou no francês.<br><br>'+
+  '<b>Não há artigos.</b> Nem "o", nem "um". Книга значa "livro", "o livro" e "um livro".'+
+  '<br><br><b>O verbo "ser" desaparece no presente.</b> "Eu sou médico" = Я врач — '+
+  'literalmente "eu médico".<br><br>O preço paga-se nos casos (seis terminações diferentes '+
+  'conforme a função da palavra). Para dois meses de viagem, ignora os casos e aprende as '+
+  'frases já feitas. Ninguém se importa.',
+ drills:[{j:'Я врач',r:'Ya vrach',p:'ia vratch',t:'sou médico (sem verbo "ser")'},
+   {j:'Это хорошо',r:'Éta kharashó',p:'é-ta rra-ra-xó',t:'isto é bom'},
+   {j:'Он здесь',r:'On zdes\'',p:'on zdiéss',t:'ele está aqui'}]}
+],
+
+kana:[
+{set:'Cirílico — as que já conheces', items:[
+ {c:'А а',r:'a',m:'igual ao nosso'},{c:'К к',r:'k',m:'igual'},{c:'М м',r:'m',m:'igual'},
+ {c:'О о',r:'o',m:'igual (mas vira "a" sem acento)'},{c:'Т т',r:'t',m:'igual'},
+ {c:'Е е',r:'ie',m:'lê-se "ié", não "e"'},{c:'С с',r:'s',m:'sempre como "ss"'}]},
+{set:'Cirílico — as armadilhas', items:[
+ {c:'В в',r:'v',m:'parece B mas é V'},{c:'Н н',r:'n',m:'parece H mas é N'},
+ {c:'Р р',r:'r',m:'parece P mas é R rolado'},{c:'С с',r:'s',m:'parece C mas é S'},
+ {c:'У у',r:'u',m:'parece Y mas é U'},{c:'Х х',r:'kh',m:'parece X mas é rr carioca'},
+ {c:'Ь ь',r:'(amolece)',m:'não se diz — amolece a letra anterior'},
+ {c:'Ъ ъ',r:'(separa)',m:'raro; separa sílabas'}]},
+{set:'Cirílico — as novas', items:[
+ {c:'Б б',r:'b',m:''},{c:'Г г',r:'g',m:'sempre duro, como "gato"'},
+ {c:'Д д',r:'d',m:''},{c:'Ж ж',r:'zh',m:'o "j" de "jeito"'},
+ {c:'З з',r:'z',m:'z de "casa"'},{c:'И и',r:'i',m:''},
+ {c:'Й й',r:'i breve',m:'como o i de "pai"'},{c:'Л л',r:'l',m:''},
+ {c:'П п',r:'p',m:''},{c:'Ф ф',r:'f',m:''},{c:'Ц ц',r:'ts',m:'como "tsé-tsé"'},
+ {c:'Ч ч',r:'tch',m:'o "tch" de "tchau"'},{c:'Ш ш',r:'sh',m:'o "ch" de "chave"'},
+ {c:'Щ щ',r:'shch',m:'mais longo e suave que ш'},{c:'Ы ы',r:'y',m:'a vogal nova'},
+ {c:'Э э',r:'e',m:'e aberto, sem o "i"'},{c:'Ю ю',r:'iu',m:''},{c:'Я я',r:'ia',m:''}]},
+{set:'Placas que vais ver', items:[
+ {c:'ВХОД',r:'vkhod',p:'f-RROD',m:'entrada'},
+ {c:'ВЫХОД',r:'výkhod',p:'VÜ-rrad',m:'saída'},
+ {c:'МЕТРО',r:'metró',p:'mi-TRÓ',m:'metro'},
+ {c:'ВОКЗАЛ',r:'vakzál',p:'vag-ZÁL',m:'estação de comboios'},
+ {c:'ТУАЛЕТ',r:'tualiét',p:'tu-a-LIÉT',m:'casa de banho'},
+ {c:'АПТЕКА',r:'aptiéka',p:'ap-TIÉ-ka',m:'farmácia'},
+ {c:'БОЛЬНИЦА',r:"bal'nítsa",p:'bal-NÍ-tsa',m:'hospital'},
+ {c:'КАФЕ',r:'kafé',p:'ka-FÉ',m:'café'},
+ {c:'РЕСТОРАН',r:'restarán',p:'ris-ta-RÁN',m:'restaurante'},
+ {c:'ОТКРЫТО',r:'atkrýta',p:'at-KRÜ-ta',m:'aberto'},
+ {c:'ЗАКРЫТО',r:'zakrýta',p:'za-KRÜ-ta',m:'fechado'},
+ {c:'ПОЛИЦИЯ',r:'palítsiya',p:'pa-LÍ-tsi-ia',m:'polícia'}]}
+],
+
+decks:[
+{id:'basico', title:'As primeiras vinte',
+ note:'Os russos não sorriem a desconhecidos. Não é frieza — sorrir sem motivo é considerado falso. Não leves a mal.',
+ items:[
+ {j:'Здравствуйте',r:'Zdrávstvuyte',p:'zdrást-vui-tie (o primeiro в não se diz)',t:'olá (formal)',n:'A palavra mais longa e a primeira que precisas. Com desconhecidos, sempre esta.'},
+ {j:'Привет',r:'Privét',p:'pri-viét',t:'olá (informal)',n:'Só com gente da tua idade que já conheces.'},
+ {j:'Спасибо',r:'Spasíba',p:'spa-ssí-ba',t:'obrigado',n:''},
+ {j:'Пожалуйста',r:'Pazhálusta',p:'pa-já-lus-ta',t:'por favor / de nada',n:'Serve para as duas coisas.'},
+ {j:'Да',r:'Da',p:'da',t:'sim',n:''},
+ {j:'Нет',r:'Niet',p:'niét',t:'não',n:''},
+ {j:'Извините',r:'Izviníte',p:'iz-vi-ní-tie',t:'desculpe / com licença',n:'Para chamar alguém ou pedir desculpa.'},
+ {j:'Я не понимаю',r:'Ya nie panimáyu',p:'ia nie pa-ni-má-iu',t:'não percebo',n:''},
+ {j:'Я понимаю',r:'Ya panimáyu',p:'ia pa-ni-má-iu',t:'percebo',n:''},
+ {j:'Я не знаю',r:'Ya nie znáyu',p:'ia nie zná-iu',t:'não sei',n:''},
+ {j:'Вы говорите по-английски?',r:'Vy gavaríte pa-anglíski?',p:'vü ga-va-rí-tie pa-an-glí-ski',t:'fala inglês?',n:'Fora de Moscovo e São Petersburgo, a resposta costuma ser não.'},
+ {j:'Я немного говорю по-русски',r:'Ya nimnóga gavaryú pa-rúski',p:'ia nim-nó-ga ga-va-riú pa-rús-ki',t:'falo um pouco de russo',n:'Diz isto cedo. Muda tudo.'},
+ {j:'Помедленнее, пожалуйста',r:'Pamiédlennieye, pazhálusta',p:'pa-mié-dlie-nie-ie pa-já-lus-ta',t:'mais devagar, por favor',n:''},
+ {j:'Повторите, пожалуйста',r:'Paftaríte, pazhálusta',p:'paf-ta-rí-tie pa-já-lus-ta',t:'repita, por favor',n:''},
+ {j:'Сколько стоит?',r:'Skól\'ka stóit?',p:'skól-ka stó-it',t:'quanto custa?',n:''},
+ {j:'Где туалет?',r:'Gdie tualiét?',p:'gdié tu-a-liét',t:'onde é a casa de banho?',n:'Gde + qualquer coisa resolve metade da viagem.'},
+ {j:'Это',r:'Éta',p:'é-ta',t:'isto / este',n:'Aponta e diz Я хочу это.'},
+ {j:'Хорошо',r:'Kharashó',p:'rra-ra-xó',t:'está bem / bom',n:''},
+ {j:'Конечно',r:'Kaniéshna',p:'ka-niéx-na (ч lê-se ш aqui)',t:'claro / com certeza',n:''},
+ {j:'До свидания',r:'Da svidániya',p:'da svi-dá-ni-ia',t:'adeus',n:''}]},
+
+{id:'eu', title:'Apresentares-te',
+ items:[
+ {j:'Меня зовут Лукас',r:'Minyá zavút Lúkas',p:'mi-niá za-vút lú-kas',t:'chamo-me Lucas',n:'Literalmente "a mim chamam Lucas".'},
+ {j:'Очень приятно',r:'Óchin priyátna',p:'ó-tchin pri-iát-na',t:'muito prazer',n:''},
+ {j:'Я из Бразилии',r:'Ya iz Brazílii',p:'ia iz bra-zí-li-i',t:'sou do Brasil',n:''},
+ {j:'Я врач',r:'Ya vrach',p:'ia vratch',t:'sou médico',n:'Sem verbo. "Eu médico".'},
+ {j:'Я писатель',r:'Ya pisátel\'',p:'ia pi-ssá-tiel',t:'sou escritor',n:''},
+ {j:'Я путешествую',r:'Ya putishéstvuyu',p:'ia pu-ti-xést-vu-iu',t:'estou a viajar',n:''},
+ {j:'Я здесь впервые',r:'Ya zdies\' fpirvýye',p:'ia zdiéss fpir-vü-ie',t:'é a minha primeira vez aqui',n:''},
+ {j:'Как вас зовут?',r:'Kak vas zavút?',p:'kak vas za-vút',t:'como se chama?',n:''},
+ {j:'Мне тридцать один год',r:'Mnie trídtsat\' adín got',p:'mnié trí-tsat a-dín got',t:'tenho trinta e um anos',n:''}]},
+
+{id:'comer', title:'Comer e beber',
+ items:[
+ {j:'Меню, пожалуйста',r:'Minyú, pazhálusta',p:'mi-niú pa-já-lus-ta',t:'o menu, por favor',n:''},
+ {j:'Я хочу это',r:'Ya khachú éta',p:'ia rra-tchú é-ta',t:'quero isto',n:'Aponta.'},
+ {j:'Что вы посоветуете?',r:'Shto vy pasaviétuyete?',p:'xto vü pa-sa-vié-tu-ie-tie',t:'o que recomenda?',n:''},
+ {j:'Воду, пожалуйста',r:'Vódu, pazhálusta',p:'vó-du pa-já-lus-ta',t:'água, por favor',n:''},
+ {j:'Пиво',r:'Píva',p:'pí-va',t:'cerveja',n:''},
+ {j:'Чай с лимоном',r:'Chai s limónam',p:'tchai s li-mó-nam',t:'chá com limão',n:'O chá russo bebe-se assim, e muito.'},
+ {j:'Вкусно!',r:'Vkúsna!',p:'fkús-na',t:'está delicioso!',n:''},
+ {j:'Счёт, пожалуйста',r:'Shchot, pazhálusta',p:'xtchot pa-já-lus-ta',t:'a conta, por favor',n:''},
+ {j:'Я не ем мясо',r:'Ya nie yem myása',p:'ia nie iem miá-ssa',t:'não como carne',n:''},
+ {j:'У меня аллергия',r:'U minyá alirgíya',p:'u mi-niá a-lir-guí-ia',t:'tenho alergia',n:''},
+ {j:'За здоровье!',r:'Za zdaróvye!',p:'za zda-ró-vie',t:'à saúde! (brinde)',n:'Na prática dizem mais "Давай!" ou um brinde inteiro. Nunca brindes com copo vazio.'},
+ {j:'Ещё один, пожалуйста',r:'Yeshchó adín, pazhálusta',p:'i-ixtchó a-dín pa-já-lus-ta',t:'mais um, por favor',n:''}]},
+
+{id:'caminho', title:'Andar por aí',
+ items:[
+ {j:'Где метро?',r:'Gdie metró?',p:'gdié mi-tró',t:'onde é o metro?',n:''},
+ {j:'Где вокзал?',r:'Gdie vakzál?',p:'gdié vak-zál',t:'onde é a estação?',n:''},
+ {j:'Как доехать до...?',r:'Kak dayékhat\' da...?',p:'kak da-ié-rrat da',t:'como se chega a...?',n:''},
+ {j:'Направо / налево',r:'Naprávo / nalévo',p:'na-prá-va / na-lié-va',t:'à direita / à esquerda',n:''},
+ {j:'Прямо',r:'Pryáma',p:'priá-ma',t:'em frente',n:''},
+ {j:'Далеко?',r:'Dalikó?',p:'da-li-kó',t:'é longe?',n:''},
+ {j:'Я заблудился',r:'Ya zabludílsya',p:'ia za-blu-díl-sia',t:'perdi-me',n:''},
+ {j:'Остановите здесь',r:'Astanavíte zdies\'',p:'as-ta-na-ví-tie zdiéss',t:'pare aqui',n:'No táxi.'},
+ {j:'Сколько времени?',r:'Skól\'ka vrémeni?',p:'skól-ka vré-mi-ni',t:'quanto tempo? / que horas são?',n:''},
+ {j:'Помогите, пожалуйста',r:'Pamaguíte, pazhálusta',p:'pa-ma-guí-tie pa-já-lus-ta',t:'ajude-me, por favor',n:''}]},
+
+{id:'conversa', title:'Conversa a sério',
+ note:'O russo abre-se devagar e depois abre-se todo. Vale a pena insistir.',
+ items:[
+ {j:'Как дела?',r:'Kak dilá?',p:'kak di-lá',t:'como vais?',n:'Não é fórmula vazia como em inglês. Vão responder a sério.'},
+ {j:'Кем вы работаете?',r:'Kem vy rabótayete?',p:'kiem vü ra-bó-ta-ie-tie',t:'o que faz?',n:''},
+ {j:'Что вы думаете?',r:'Shto vy dúmayete?',p:'xto vü dú-ma-ie-tie',t:'o que acha?',n:''},
+ {j:'Правда?',r:'Právda?',p:'práv-da',t:'a sério?',n:''},
+ {j:'Интересно',r:'Intirésna',p:'in-ti-rés-na',t:'é interessante',n:''},
+ {j:'Я согласен',r:'Ya saglásin',p:'ia sa-glá-ssin',t:'concordo',n:''},
+ {j:'Мне нравится Россия',r:'Mnie nrávitsa Rassíya',p:'mnié nrá-vi-tsa ra-ssí-ia',t:'gosto da Rússia',n:''},
+ {j:'Можно сфотографировать?',r:'Mózhna sfatagrafíravat\'?',p:'mój-na sfa-ta-gra-fí-ra-vat',t:'posso tirar uma fotografia?',n:''},
+ {j:'Давайте выпьем',r:'Davayte výpyem',p:'da-vai-tie vüp-iem',t:'vamos beber um copo',n:''},
+ {j:'До встречи',r:'Da vstriéchi',p:'da vstrié-tchi',t:'até à próxima',n:''}]},
+
+{id:'chat', title:'Conversa de cinco minutos',
+ note:'A cola: reagir, ligar, devolver a pergunta, pedir socorro. Os russos levam a conversa '+
+  'a sério — se fizeres uma pergunta, prepara-te para uma resposta longa. Isso é bom.',
+ items:[
+ {j:'Понятно',r:'Panyátna',p:'pa-NIÁT-na',t:'estou a ver',n:''},
+ {j:'Вот как',r:'Vot kak',p:'vot kak',t:'ah, é assim',n:''},
+ {j:'Правда?',r:'Právda?',p:'PRÁV-da',t:'a sério?',n:''},
+ {j:'Я тоже',r:'Ya tózhe',p:'ia TÓ-je',t:'eu também',n:''},
+ {j:'А потом?',r:'A patóm?',p:'a pa-TÓM',t:'e depois?',n:'Mantém a história a andar.'},
+ {j:'Но',r:'No',p:'no',t:'mas',n:''},
+ {j:'Потому что',r:'Patamú shto',p:'pa-ta-MÚ xto',t:'porque',n:''},
+ {j:'Поэтому',r:'Paétamu',p:'pa-É-ta-mu',t:'por isso',n:''},
+ {j:'Почему?',r:'Pachimú?',p:'pa-tchi-MÚ',t:'porquê?',n:''},
+ {j:'Например',r:'Naprimér',p:'na-pri-MIÉR',t:'por exemplo?',n:''},
+ {j:'А вы?',r:'A vy?',p:'a vü',t:'e você?',n:'Devolve a pergunta.'},
+ {j:'С каких пор?',r:"S kakíkh por?",p:'s ka-KÍRR por',t:'desde quando?',n:''},
+ {j:'Ну...',r:'Nu...',p:'nu…',t:'bem… / pois…',n:'A muleta russa. Enche qualquer pausa.'},
+ {j:'Как сказать...',r:"Kak skazát'...",p:'kak ska-ZÁT…',t:'como é que se diz…',n:''},
+ {j:'Как это по-русски?',r:'Kak éta pa-rúski?',p:'kak É-ta pa-RÚS-ki',t:'como se diz isto em russo?',n:'Transforma a conversa numa aula. Vão gostar.'},
+ {j:'Подождите',r:'Padazhdíte',p:'pa-daj-DÍ-tie',t:'espere',n:''},
+ {j:'Можете написать?',r:"Mózhete napisát'?",p:'MÓ-je-tie na-pi-SÁT',t:'pode escrever?',n:''},
+ {j:'Что посоветуете?',r:'Shto pasaviétuyete?',p:'xto pa-sa-VIÉ-tu-ie-tie',t:'o que recomenda?',n:'A melhor pergunta. Dá-te meia hora de conversa.'},
+ {j:'Очень интересно',r:'Óchin intirésna',p:'Ó-tchin in-ti-RÉS-na',t:'muito interessante',n:''},
+ {j:'Я из Бразилии, врач, и ещё пишу книги',r:'Ya iz Brazílii, vrach, i yeshchó pishú knígi',p:'ia iz bra-ZÍ-li-i, vratch, i i-ixtchó pi-XÚ KNÍ-gui',t:'sou do Brasil, médico, e também escrevo livros',n:'Decora inteiro. Sem verbo "ser", como em russo se faz.'},
+ {j:'Было приятно поговорить',r:'Býla priyátna pagavarít\'',p:'BÜ-la pri-IÁT-na pa-ga-va-RÍT',t:'foi um prazer falar consigo',n:''}]},
+
+{id:'sos', title:'Se algo correr mal',
+ items:[
+ {j:'Помогите!',r:'Pamaguíte!',p:'pa-ma-guí-tie',t:'socorro!',n:''},
+ {j:'Вызовите скорую',r:'Výzavite skóruyu',p:'vü-za-vi-tie skó-ru-iu',t:'chamem uma ambulância',n:'Emergência geral na Rússia: 112.'},
+ {j:'Мне плохо',r:'Mnie plókha',p:'mnié pló-rra',t:'sinto-me mal',n:''},
+ {j:'Где аптека?',r:'Gdie aptiéka?',p:'gdié ap-tié-ka',t:'onde há farmácia?',n:''},
+ {j:'Мне нужен врач',r:'Mnie núzhen vrach',p:'mnié nú-jin vratch',t:'preciso de um médico',n:''},
+ {j:'Вызовите полицию',r:'Výzavite palítsiyu',p:'vü-za-vi-tie pa-lí-tsi-iu',t:'chamem a polícia',n:''},
+ {j:'Я потерял паспорт',r:'Ya patiryál páspart',p:'ia pa-ti-riál pás-part',t:'perdi o passaporte',n:''}]},
+
+{id:'numeros', title:'Números e tempo',
+ items:[
+ {j:'один два три четыре пять',r:'adín dva tri chitýrye pyat\'',p:'a-dín, dva, tri, tchi-tü-rie, piat',t:'1-5',n:''},
+ {j:'шесть семь восемь девять десять',r:'shest\' sem\' vósem\' dévyat\' désyat\'',p:'xest, siem, vó-ssiem, dié-viat, dié-ssiat',t:'6-10',n:''},
+ {j:'сто тысяча',r:'sto týsyacha',p:'sto, tü-ssia-tcha',t:'100, 1000',n:''},
+ {j:'рубль',r:'rubl\'',p:'rubl',t:'rublo',n:''},
+ {j:'Сегодня завтра вчера',r:'Sivódnya závtra fchirá',p:'si-vód-nia, záv-tra, ftchi-rá',t:'hoje, amanhã, ontem',n:''},
+ {j:'Сейчас',r:'Sichás',p:'si-tchás',t:'agora',n:''}]},
+
+{id:'padroes', title:'Cinco moldes',
+ note:'Sem artigos, sem verbo "ser" no presente. Enche estes e já falas.',
+ items:[
+ {j:'Я хочу ~',r:'Ya khachú ~',p:'ia rra-tchú ~',t:'quero ~',n:'Я хочу это / Я хочу воду'},
+ {j:'Где ~?',r:'Gdie ~?',p:'gdié ~',t:'onde é ~?',n:'Где метро? / Где туалет?'},
+ {j:'Можно ~?',r:'Mózhna ~?',p:'mój-na ~',t:'posso ~? / é permitido ~?',n:'Можно войти? posso entrar?'},
+ {j:'У вас есть ~?',r:'U vas yest\' ~?',p:'u vas iest ~',t:'tem ~?',n:'У вас есть вода? tem água?'},
+ {j:'Сколько стоит ~?',r:'Skól\'ka stóit ~?',p:'skól-ka stó-it ~',t:'quanto custa ~?',n:''}]}
+],
+
+plan:[
+{w:1,t:'Semana 1 — o alfabeto e as armadilhas',d:[
+ 'Escrita: as letras que já conheces, depois as armadilhas (В Н Р С У Х).',
+ 'Sons: a tua vantagem — ж ш ч х р.',
+ 'Deck "As primeiras vinte" — só ouvir.']},
+{w:2,t:'Semana 2 — o resto do cirílico',d:[
+ 'Escrita: as letras novas e ы.',
+ 'Sons: o acento tónico e a redução das vogais. Este é o módulo decisivo.',
+ 'Deck "As primeiras vinte" a produzir.']},
+{w:3,t:'Semana 3 — duro contra mole',d:[
+ 'Sons: consoantes duras e moles, ь.',
+ 'Escrita: as placas de rua.',
+ 'Deck "Apresentares-te".']},
+{w:4,t:'Semana 4 — ы, ш, щ',d:[
+ 'Sons: ы e o par ш/щ.',
+ 'Deck "Comer e beber".',
+ 'Lê em voz alta os nomes das estações de metro de Moscovo.']},
+{w:5,t:'Semana 5 — mover-se',d:['Deck "Andar por aí" e "Números e tempo".','Revisão espaçada.']},
+{w:6,t:'Semana 6 — os moldes',d:['Deck "Padrões". Dez frases novas por dia.','Revisão.']},
+{w:7,t:'Semana 7 — conversa',d:['Deck "Conversa a sério".','Deck "Emergência" — uma passagem.']},
+{w:8,t:'Semana 8 — consolidar',d:['Só revisão espaçada.',
+ 'Objectivo: pedir, pagar e trocar três frases sem passar ao inglês.']}
+]
+};
+
+</script>
+<script>
+/* Turco. Escreve-se exactamente como se lê — por isso a linha de pronúncia
+   trata só das consoantes diferentes e do acento (quase sempre na última sílaba). */
+window.LANG_TR={
+code:'tr', bcp:'tr-TR', name:'Turco', native:'Türkçe',
+voiceHint:'Yelda ou uma voz Siri turca', testWord:'Merhaba',
+
+sounds:[
+{id:'letras', title:'Sete letras e já lês tudo',
+ body:'O turco é <b>perfeitamente fonético</b>: cada letra tem um som e um só, sempre. '+
+  'Aprende estas sete e lês qualquer palavra turca em voz alta, sem excepções:<br><br>'+
+  '<b>c</b> = o <i>dj</i> de "adjacente". <i>cami</i> = "djami".<br>'+
+  '<b>ç</b> = o <i>tch</i> de "tchau".<br>'+
+  '<b>ş</b> = o <i>ch</i> de "chave".<br>'+
+  '<b>j</b> = o <i>j</i> de "jeito" (raro, só em palavras estrangeiras).<br>'+
+  '<b>ğ</b> = <b>não se diz</b>. Só estica a vogal antes dela. <i>dağ</i> = "daa".<br>'+
+  '<b>ı</b> (sem pinta) = vogal nova, ver o módulo seguinte.<br>'+
+  '<b>ö ü</b> = lábios em bico a dizer "e" e "i".',
+ drills:[{j:'cami',r:'cami',p:'dja-mí',t:'mesquita'},
+   {j:'çay',r:'çay',p:'tchai',t:'chá'},
+   {j:'teşekkür',r:'teşekkür',p:'te-xe-kkür',t:'obrigado'},
+   {j:'dağ',r:'dağ',p:'daa (o ğ só estica)',t:'montanha'},
+   {j:'yoğurt',r:'yoğurt',p:'io-urt',t:'iogurte'}]},
+
+{id:'ı', title:'ı contra i — e ö, ü',
+ body:'<b>ı</b> (i sem pinta) não existe em português. Diz "i" e <b>puxa a língua para trás</b>, '+
+  'sem mexer os lábios. É o mesmo som do <b>ы russo</b> e do <b>ㅡ coreano</b>: aprende-o uma '+
+  'vez e serve-te em três línguas.<br><br>'+
+  '<b>ü</b> = põe os lábios em bico como para dizer "u", mas diz "i". (O u francês.)<br>'+
+  '<b>ö</b> = lábios em bico, mas diz "e".<br><br>'+
+  'Atenção: em turco <b>I</b> maiúsculo corresponde a <b>ı</b>, e <b>İ</b> com pinta '+
+  'corresponde a <b>i</b>. São letras diferentes.',
+ drills:[{j:'ılık',r:'ılık',p:'ı-lık (língua atrás)',t:'morno'},
+   {j:'kız',r:'kız',p:'kız',t:'rapariga'},
+   {j:'gün',r:'gün',p:'gün (bico + i)',t:'dia'},
+   {j:'göz',r:'göz',p:'göz (bico + e)',t:'olho'},
+   {j:'dört',r:'dört',p:'dört',t:'quatro'}]},
+
+{id:'harmonia', title:'Harmonia vocálica — a engrenagem do turco',
+ body:'Esta é a ideia central e é elegante. As vogais turcas dividem-se em duas famílias:<br><br>'+
+  '<b>De trás:</b> a ı o u<br><b>Da frente:</b> e i ö ü<br><br>'+
+  'Os sufixos <b>mudam de forma para combinar com a vogal da palavra</b>. O plural é -ler ou '+
+  '-lar conforme o que vem antes: <i>ev</i> (casa) → <b>evler</b>; <i>kitap</i> (livro) → '+
+  '<b>kitaplar</b>.<br><br>Não precisas de decorar tabelas. Precisas de <b>ouvir</b> que '+
+  'rima — e o teu ouvido apanha isso sozinho depois de umas semanas.',
+ drills:[{j:'evler',r:'evler',p:'ev-lér',t:'casas (vogal da frente)'},
+   {j:'kitaplar',r:'kitaplar',p:'ki-tap-lár',t:'livros (vogal de trás)'},
+   {j:'gözler',r:'gözler',p:'göz-lér',t:'olhos'},
+   {j:'okullar',r:'okullar',p:'o-kul-lár',t:'escolas'}]},
+
+{id:'sufixos', title:'As palavras crescem pelo fim',
+ body:'Onde o português usa preposições e verbos auxiliares, o turco <b>cola sufixos</b>. '+
+  'Uma palavra turca pode ser uma frase inteira.<br><br>'+
+  '<i>ev</i> casa → <i>evim</i> a minha casa → <i>evimde</i> na minha casa → '+
+  '<i>evimdeyim</i> <b>estou em minha casa</b>.<br><br>'+
+  'Parece assustador e não é: os sufixos são poucos e sempre os mesmos. Para a viagem, '+
+  'chegam três: <b>-im</b> (eu sou), <b>-de</b> (em), <b>-e</b> (para).',
+ drills:[{j:'doktorum',r:'doktorum',p:'dok-to-rúm',t:'sou médico'},
+   {j:'Brezilyalıyım',r:'Brezilyalıyım',p:'bre-zil-ia-lı-yím',t:'sou brasileiro'},
+   {j:'İstanbul\'dayım',r:'İstanbul\'dayım',p:'is-tan-bul-da-yím',t:'estou em Istambul'},
+   {j:'otele',r:'otele',p:'o-te-lé',t:'para o hotel'}]},
+
+{id:'r', title:'O r turco já é teu',
+ body:'O <b>r</b> turco é batido uma vez, como o <i>r</i> de "caro" — nunca o <i>rr</i> de '+
+  '"carro", nunca o r inglês. No fim da palavra sai quase sussurrado.<br><br>'+
+  'E o <b>acento</b> cai quase sempre na <b>última sílaba</b>: mer-ha-<b>BA</b>, '+
+  'te-şek-kür e-de-<b>RİM</b>. Há excepções (nomes de lugares: <b>İS</b>-tan-bul, '+
+  '<b>AN</b>-ka-ra), mas a regra apanha quase tudo.',
+ drills:[{j:'merhaba',r:'merhaba',p:'mer-ha-bá',t:'olá'},
+   {j:'bir',r:'bir',p:'bir (r leve)',t:'um'},
+   {j:'nerede',r:'nerede',p:'ne-re-dé',t:'onde'},
+   {j:'İstanbul',r:'İstanbul',p:'ÍS-tan-bul (excepção)',t:'Istambul'}]},
+
+{id:'facil', title:'O que te vai surpreender pela facilidade',
+ body:'<b>Não há género.</b> Nenhum. O mesmo pronome <i>o</i> serve para ele, ela e aquilo.'+
+  '<br><br><b>Não há artigos definidos.</b> <i>ev</i> = casa / a casa.'+
+  '<br><br><b>Não há verbos irregulares</b> — praticamente nenhum.'+
+  '<br><br><b>Escreve-se como se lê</b>, sem uma única excepção.<br><br>'+
+  'O preço é a ordem das palavras: o verbo vai sempre para o fim. '+
+  '<i>Ben Türkçe biliyorum</i> = "eu turco sei".',
+ drills:[{j:'Ben Türkçe biliyorum',r:'Ben Türkçe biliyorum',p:'ben türk-tché bi-li-io-rúm',t:'eu sei turco'},
+   {j:'O doktor',r:'O doktor',p:'o dok-tór',t:'ele/ela é médico(a)'},
+   {j:'Su var mı?',r:'Su var mı?',p:'su var mı',t:'há água?'}]}
+],
+
+kana:[
+{set:'As sete letras especiais', items:[
+ {c:'c',r:'dj',m:'como "adjacente" — cami = djami'},
+ {c:'ç',r:'tch',m:'como "tchau" — çay = tchai'},
+ {c:'ş',r:'x',m:'como "chave" — şey = xei'},
+ {c:'ğ',r:'(estica)',m:'não se diz, estica a vogal anterior'},
+ {c:'ı',r:'ı',m:'i com a língua atrás — igual ao ы russo'},
+ {c:'ö',r:'ö',m:'lábios em bico a dizer "e"'},
+ {c:'ü',r:'ü',m:'lábios em bico a dizer "i"'}]},
+{set:'Placas e palavras de rua', items:[
+ {c:'GİRİŞ',r:'giriş',p:'gui-RÍX',m:'entrada'},{c:'ÇIKIŞ',r:'çıkış',p:'tchı-KÍX',m:'saída'},
+ {c:'TUVALET',r:'tuvalet',p:'tu-va-LÉT',m:'casa de banho'},{c:'ECZANE',r:'eczane',p:'edj-za-NÉ',m:'farmácia'},
+ {c:'HASTANE',r:'hastane',p:'has-ta-NÉ',m:'hospital'},{c:'OTOGAR',r:'otogar',p:'o-to-GÁR',m:'terminal de autocarros'},
+ {c:'İSTASYON',r:'istasyon',p:'is-tas-IÓN',m:'estação'},{c:'AÇIK',r:'açık',p:'a-TCHÍK',m:'aberto'},
+ {c:'KAPALI',r:'kapalı',p:'ka-pa-LÍ',m:'fechado'},{c:'LOKANTA',r:'lokanta',p:'lo-kan-TÁ',m:'restaurante'},
+ {c:'PAZAR',r:'pazar',p:'pa-ZÁR',m:'mercado / domingo'},{c:'CAMİ',r:'cami',p:'dja-MÍ',m:'mesquita'}]},
+{set:'Palavras que resolvem metade das frases', items:[
+ {c:'var',r:'var',p:'var',m:'há / existe'},{c:'yok',r:'yok',p:'iok',m:'não há'},
+ {c:'bu',r:'bu',p:'bu',m:'isto'},{c:'ne',r:'ne',p:'ne',m:'o quê'},{c:'nerede',r:'nerede',p:'ne-re-DÉ',m:'onde'},
+ {c:'ne kadar',r:'ne kadar',p:'ne ka-DÁR',m:'quanto'},{c:'bir',r:'bir',p:'bir',m:'um'},
+ {c:'çok',r:'çok',p:'tchok',m:'muito'},{c:'biraz',r:'biraz',p:'bi-RÁZ',m:'um pouco'},
+ {c:'lütfen',r:'lütfen',p:'lüt-FÉN',m:'por favor'},{c:'tamam',r:'tamam',p:'ta-MÁM',m:'ok / está bem'},
+ {c:'hayır',r:'hayır',p:'ha-YÍR',m:'não'},{c:'evet',r:'evet',p:'e-VÉT',m:'sim'}]}
+],
+
+decks:[
+{id:'basico', title:'As primeiras vinte',
+ note:'A hospitalidade turca é agressiva no melhor sentido. Vão oferecer-te chá. Aceita sempre.',
+ items:[
+ {j:'Merhaba',r:'Merhaba',p:'mer-ha-bá',t:'olá',n:'Serve a qualquer hora.'},
+ {j:'Günaydın',r:'Günaydın',p:'gü-nai-dın',t:'bom dia',n:'Só de manhã.'},
+ {j:'İyi akşamlar',r:'İyi akşamlar',p:'i-i ak-xam-lár',t:'boa noite (ao chegar)',n:''},
+ {j:'Teşekkür ederim',r:'Teşekkür ederim',p:'te-xe-kkür e-de-rím',t:'obrigado (completo)',n:'Versão curta: Teşekkürler. Entre amigos: Sağ ol.'},
+ {j:'Rica ederim',r:'Rica ederim',p:'ri-dja e-de-rím',t:'de nada',n:''},
+ {j:'Evet',r:'Evet',p:'e-vét',t:'sim',n:''},
+ {j:'Hayır',r:'Hayır',p:'ha-yır',t:'não',n:'Atenção: um estalido de língua com a cabeça para trás também quer dizer não.'},
+ {j:'Lütfen',r:'Lütfen',p:'lüt-fén',t:'por favor',n:''},
+ {j:'Affedersiniz',r:'Affedersiniz',p:'a-ffe-der-si-níz',t:'desculpe / com licença',n:'Para chamar alguém.'},
+ {j:'Pardon',r:'Pardon',p:'par-dón',t:'desculpe (rápido)',n:'Na rua, ao passar por alguém.'},
+ {j:'Anlamıyorum',r:'Anlamıyorum',p:'an-la-mı-io-rúm',t:'não percebo',n:''},
+ {j:'Anladım',r:'Anladım',p:'an-la-dím',t:'percebi',n:''},
+ {j:'Bilmiyorum',r:'Bilmiyorum',p:'bil-mi-io-rúm',t:'não sei',n:''},
+ {j:'İngilizce biliyor musunuz?',r:'İngilizce biliyor musunuz?',p:'in-gui-liz-dje bi-li-ior mu-su-núz',t:'fala inglês?',n:''},
+ {j:'Biraz Türkçe biliyorum',r:'Biraz Türkçe biliyorum',p:'bi-ráz türk-tché bi-li-io-rúm',t:'sei um pouco de turco',n:'A reacção a isto na Turquia é desproporcionada. Usa.'},
+ {j:'Yavaş konuşun lütfen',r:'Yavaş konuşun lütfen',p:'ia-váx ko-nu-xún lüt-fén',t:'fale devagar, por favor',n:''},
+ {j:'Ne kadar?',r:'Ne kadar?',p:'ne ka-dár',t:'quanto custa?',n:''},
+ {j:'Nerede?',r:'Nerede?',p:'ne-re-dé',t:'onde?',n:'Tuvalet nerede? onde é a casa de banho?'},
+ {j:'Tamam',r:'Tamam',p:'ta-mám',t:'ok / está bem',n:'Vais usar isto cem vezes por dia.'},
+ {j:'Görüşürüz',r:'Görüşürüz',p:'gö-rü-xü-rüz',t:'até à vista',n:''}]},
+
+{id:'casual', title:'Casual — e como tratar as pessoas',
+ note:'O mais importante aqui não é a gíria: é o abi/abla. Na Turquia trata-se quase toda '+
+  'a gente por "irmão mais velho" ou "irmã mais velha". Usar isto muda como és recebido.',
+ items:[
+ {j:'Selam',r:'Selam',p:'se-LÁM',t:'olá (casual)',n:'Entre gente nova, em vez de Merhaba.'},
+ {j:'Naber?',r:'Naber?',p:'na-BÉR',t:'tudo bem?',n:'Contracção de "ne haber". Muito informal.'},
+ {j:'İyidir',r:'İyidir',p:'i-yi-DÍR',t:'tudo bem / vai-se andando',n:'A resposta normal.'},
+ {j:'abi',r:'abi',p:'a-BÍ',t:'irmão mais velho',n:'Trata assim qualquer homem um pouco mais velho: o taxista, o empregado, o vendedor. Não é familiaridade a mais — é o normal.'},
+ {j:'abla',r:'abla',p:'ab-LÁ',t:'irmã mais velha',n:'O mesmo, para mulheres.'},
+ {j:'kanka',r:'kanka',p:'kan-KÁ',t:'mano / chapa',n:'Só com amigos verdadeiros, e entre gente nova.'},
+ {j:'Tabii',r:'Tabii',p:'ta-BÍ',t:'claro',n:''},
+ {j:'Olur',r:'Olur',p:'o-LÚR',t:'pode ser / está bem',n:''},
+ {j:'Valla',r:'Valla',p:'va-LLÁ',t:'a sério / juro',n:''},
+ {j:'Cidden mi?',r:'Cidden mi?',p:'djid-DÉN mi',t:'a sério?',n:''},
+ {j:'Yok artık!',r:'Yok artık!',p:'iok ar-TÍK',t:'não pode ser!',n:'Surpresa genuína.'},
+ {j:'Boş ver',r:'Boş ver',p:'box VÉR',t:'deixa lá / esquece',n:''},
+ {j:'Sorun değil',r:'Sorun değil',p:'so-RÚN de-ÍL',t:'não há problema',n:''},
+ {j:'Hadi',r:'Hadi',p:'ha-DÍ',t:'anda / vamos lá',n:'O "yalla" turco.'},
+ {j:'Hadi görüşürüz',r:'Hadi görüşürüz',p:'ha-DÍ gö-rü-xü-RÜZ',t:'até à vista, então',n:''},
+ {j:'Harika',r:'Harika',p:'ha-ri-KÁ',t:'óptimo / espectacular',n:''},
+ {j:'Çok yoruldum',r:'Çok yoruldum',p:'tchok io-rul-DÚM',t:'estou morto de cansaço',n:''},
+ {j:'Acıktım',r:'Acıktım',p:'a-djık-TÍM',t:'tenho fome',n:''},
+ {j:'Eyvallah',r:'Eyvallah',p:'ei-va-LLÁ',t:'obrigado / fica bem',n:'Casual, mais entre homens. Serve também para despedida.'},
+ {j:'Sağ ol',r:'Sağ ol',p:'sa ÓL',t:'obrigado (casual)',n:'Literalmente "sê são". O obrigado do dia-a-dia.'},
+ {j:'Geçmiş olsun',r:'Geçmiş olsun',p:'guetch-MÍX ol-SÚN',t:'as melhoras',n:'Diz-se a quem está doente, teve um azar, ou acabou um dia difícil. Usa-se imenso.'},
+ {j:'Maşallah',r:'Maşallah',p:'ma-xa-LLÁ',t:'que maravilha / Deus te guarde',n:'Diz-se ao elogiar alguém ou alguma coisa, para afastar o mau-olhado. Mesmo por quem não é religioso.'},
+ {j:'Ne oldu?',r:'Ne oldu?',p:'ne ol-DÚ',t:'o que aconteceu?',n:''},
+ {j:'Çok güzel',r:'Çok güzel',p:'tchok gü-ZÉL',t:'muito bom / muito bonito',n:'Güzel serve para tudo o que presta.'}]},
+
+{id:'eu', title:'Apresentares-te',
+ items:[
+ {j:'Benim adım Lucas',r:'Benim adım Lucas',p:'be-ním a-dım lucas',t:'chamo-me Lucas',n:''},
+ {j:'Memnun oldum',r:'Memnun oldum',p:'mem-nún ol-dúm',t:'muito prazer',n:''},
+ {j:'Brezilyalıyım',r:'Brezilyalıyım',p:'bre-zil-ia-lı-yím',t:'sou brasileiro',n:'Uma palavra só. Repara no sufixo -yım = "eu sou".'},
+ {j:'Doktorum',r:'Doktorum',p:'dok-to-rúm',t:'sou médico',n:''},
+ {j:'Yazarım',r:'Yazarım',p:'ia-za-rím',t:'sou escritor',n:''},
+ {j:'Seyahat ediyorum',r:'Seyahat ediyorum',p:'se-ia-hát e-di-io-rúm',t:'estou a viajar',n:''},
+ {j:'İlk defa geliyorum',r:'İlk defa geliyorum',p:'ilk de-fá gue-li-io-rúm',t:'é a minha primeira vez',n:''},
+ {j:'Adınız ne?',r:'Adınız ne?',p:'a-dı-nız né',t:'como se chama?',n:''},
+ {j:'Türkiye çok güzel',r:'Türkiye çok güzel',p:'tür-ki-yé tchok gü-zél',t:'a Turquia é muito bonita',n:'Güzel serve para tudo o que é bom ou bonito.'}]},
+
+{id:'comer', title:'Comer, beber, chá',
+ note:'Çay bebe-se o dia todo, em copo de tulipa, com açúcar. Recusar é quase ofensivo.',
+ items:[
+ {j:'Bir çay lütfen',r:'Bir çay lütfen',p:'bir tchai lüt-fén',t:'um chá, por favor',n:''},
+ {j:'Menü lütfen',r:'Menü lütfen',p:'me-nü lüt-fén',t:'o menu, por favor',n:''},
+ {j:'Bunu istiyorum',r:'Bunu istiyorum',p:'bu-nú is-ti-io-rúm',t:'quero isto',n:'Aponta.'},
+ {j:'Ne tavsiye edersiniz?',r:'Ne tavsiye edersiniz?',p:'ne tav-si-yé e-der-si-níz',t:'o que recomenda?',n:''},
+ {j:'Su lütfen',r:'Su lütfen',p:'su lüt-fén',t:'água, por favor',n:''},
+ {j:'Bira',r:'Bira',p:'bi-rá',t:'cerveja',n:''},
+ {j:'Çok lezzetli',r:'Çok lezzetli',p:'tchok lez-zet-lí',t:'está muito bom',n:''},
+ {j:'Afiyet olsun',r:'Afiyet olsun',p:'a-fi-yét ol-sún',t:'bom apetite',n:'Dizem-te isto sempre. Responde com teşekkürler.'},
+ {j:'Şerefe!',r:'Şerefe!',p:'xe-re-fé',t:'saúde! (brinde)',n:'Com rakı, diz-se sempre.'},
+ {j:'Hesap lütfen',r:'Hesap lütfen',p:'he-sáp lüt-fén',t:'a conta, por favor',n:''},
+ {j:'Et yemiyorum',r:'Et yemiyorum',p:'et ie-mi-io-rúm',t:'não como carne',n:''},
+ {j:'Acı mı?',r:'Acı mı?',p:'a-djı mı',t:'é picante?',n:''},
+ {j:'Bir tane daha',r:'Bir tane daha',p:'bir ta-né da-há',t:'mais um',n:''},
+ {j:'Paket lütfen',r:'Paket lütfen',p:'pa-két lüt-fén',t:'para levar, por favor',n:''}]},
+
+{id:'caminho', title:'Andar por aí e regatear',
+ note:'No Grande Bazar regateia-se sempre. Fora dele, quase nunca.',
+ items:[
+ {j:'Tuvalet nerede?',r:'Tuvalet nerede?',p:'tu-va-lét ne-re-dé',t:'onde é a casa de banho?',n:''},
+ {j:'Metro nerede?',r:'Metro nerede?',p:'met-ró ne-re-dé',t:'onde é o metro?',n:''},
+ {j:'Ne kadar uzak?',r:'Ne kadar uzak?',p:'ne ka-dár u-zák',t:'é longe?',n:''},
+ {j:'Sağa / sola',r:'Sağa / sola',p:'sa-á / so-lá',t:'à direita / à esquerda',n:''},
+ {j:'Düz',r:'Düz',p:'düz',t:'em frente',n:''},
+ {j:'Kayboldum',r:'Kayboldum',p:'kai-bol-dúm',t:'perdi-me',n:''},
+ {j:'Burada inecegim',r:'Burada ineceğim',p:'bu-ra-dá i-ne-dje-ím',t:'saio aqui',n:''},
+ {j:'Çok pahalı',r:'Çok pahalı',p:'tchok pa-ha-lı',t:'é muito caro',n:'A primeira coisa a dizer no bazar. Sempre.'},
+ {j:'İndirim var mı?',r:'İndirim var mı?',p:'in-di-rím var mı',t:'há desconto?',n:''},
+ {j:'Sadece bakıyorum',r:'Sadece bakıyorum',p:'sa-de-djé ba-kı-io-rúm',t:'só estou a ver',n:'Para te livrares com educação.'},
+ {j:'Yardım edebilir misiniz?',r:'Yardım edebilir misiniz?',p:'iar-dím e-de-bi-lír mi-si-níz',t:'pode ajudar-me?',n:''}]},
+
+{id:'conversa', title:'Conversa a sério',
+ items:[
+ {j:'Nasılsın?',r:'Nasılsın?',p:'na-sıl-sín',t:'como estás?',n:'Formal: Nasılsınız?'},
+ {j:'İyiyim, sen?',r:'İyiyim, sen?',p:'i-yi-yím, sen',t:'estou bem, e tu?',n:''},
+ {j:'Ne iş yapıyorsunuz?',r:'Ne iş yapıyorsunuz?',p:'ne ix ia-pı-ior-su-núz',t:'o que faz?',n:''},
+ {j:'Ne düşünüyorsunuz?',r:'Ne düşünüyorsunuz?',p:'ne dü-xü-nü-ior-su-núz',t:'o que acha?',n:''},
+ {j:'Gerçekten mi?',r:'Gerçekten mi?',p:'guer-tchek-tén mi',t:'a sério?',n:''},
+ {j:'Çok ilginç',r:'Çok ilginç',p:'tchok il-guíntch',t:'é muito interessante',n:''},
+ {j:'Katılıyorum',r:'Katılıyorum',p:'ka-tı-lı-io-rúm',t:'concordo',n:''},
+ {j:'Beraber içelim mi?',r:'Beraber içelim mi?',p:'be-ra-bér i-tche-lím mi',t:'bebemos um copo juntos?',n:''},
+ {j:'Fotoğraf çekebilir miyim?',r:'Fotoğraf çekebilir miyim?',p:'fo-to-ráf tche-ke-bi-lír mi-yím',t:'posso tirar uma fotografia?',n:''},
+ {j:'İnşallah',r:'İnşallah',p:'in-xa-llá',t:'se Deus quiser / oxalá',n:'Usa-se o tempo todo, mesmo por quem não é religioso. Significa também "talvez".'},
+ {j:'Kolay gelsin',r:'Kolay gelsin',p:'ko-lái guel-sín',t:'que o trabalho te corra bem',n:'Diz-se a quem está a trabalhar. Não tem equivalente e é muito turco.'}]},
+
+{id:'chat', title:'Conversa de cinco minutos',
+ note:'A cola da conversa. Em turco há uma vantagem: as pessoas querem mesmo falar contigo, '+
+  'e perguntam tudo. Basta saberes reagir e devolver.',
+ items:[
+ {j:'Öyle mi?',r:'Öyle mi?',p:'ö-i-LÉ mi',t:'a sério?',n:''},
+ {j:'Haklısın',r:'Haklısın',p:'hak-lı-SÍN',t:'tens razão',n:''},
+ {j:'Ben de',r:'Ben de',p:'ben DÉ',t:'eu também',n:''},
+ {j:'Sonra?',r:'Sonra?',p:'son-RÁ',t:'e depois?',n:''},
+ {j:'Ama',r:'Ama',p:'a-MÁ',t:'mas',n:''},
+ {j:'Çünkü',r:'Çünkü',p:'tchün-KÜ',t:'porque',n:''},
+ {j:'Yani',r:'Yani',p:'ia-NÍ',t:'quer dizer… / tipo…',n:'A muleta turca por excelência. Igual ao يعني árabe — é a mesma palavra.'},
+ {j:'Neden?',r:'Neden?',p:'ne-DÉN',t:'porquê?',n:''},
+ {j:'Mesela',r:'Mesela',p:'me-se-LÁ',t:'por exemplo?',n:''},
+ {j:'Sen?',r:'Sen? / Siz?',p:'sen / siz',t:'e tu? / e você?',n:'Devolve a pergunta.'},
+ {j:'Ne zamandan beri?',r:'Ne zamandan beri?',p:'ne za-man-DÁN be-RÍ',t:'desde quando?',n:''},
+ {j:'Şey...',r:'Şey...',p:'xei…',t:'hmm… / aquilo…',n:'Enche a pausa em turco.'},
+ {j:'Nasıl desem',r:'Nasıl desem',p:'na-SÍL de-SÉM',t:'como é que hei-de dizer…',n:''},
+ {j:'Türkçe nasıl denir?',r:'Türkçe nasıl denir?',p:'türk-TCHÉ na-SÍL de-NÍR',t:'como se diz isto em turco?',n:'Pergunta isto e ganhas um professor para o resto da noite.'},
+ {j:'Bir saniye',r:'Bir saniye',p:'bir sa-ni-YÉ',t:'um segundo',n:''},
+ {j:'Biraz yavaş olur mu?',r:'Biraz yavaş olur mu?',p:'bi-RÁZ ia-VÁX o-LÚR mu',t:'pode ser um bocadinho mais devagar?',n:''},
+ {j:'Yazabilir misin?',r:'Yazabilir misin?',p:'ia-za-bi-LÍR mi-SÍN',t:'podes escrever?',n:''},
+ {j:'Ne tavsiye edersin?',r:'Ne tavsiye edersin?',p:'ne tav-si-YÉ e-der-SÍN',t:'o que recomendas?',n:'A melhor pergunta. Em dez minutos tens um itinerário.'},
+ {j:'Çok ilginç',r:'Çok ilginç',p:'tchok il-GUÍNTCH',t:'muito interessante',n:''},
+ {j:'Brezilyalıyım, doktorum, kitap da yazıyorum',r:'Brezilyalıyım, doktorum, kitap da yazıyorum',p:'bre-zil-ia-lı-YÍM, dok-to-RÚM, ki-TÁP da ia-zı-io-RÚM',t:'sou brasileiro, médico, e também escrevo livros',n:'Decora inteiro. Três sufixos -ım a fazerem o trabalho todo.'},
+ {j:'Sohbet çok güzeldi',r:'Sohbet çok güzeldi',p:'soh-BÉT tchok gü-zel-DÍ',t:'foi uma conversa muito boa',n:''}]},
+
+{id:'sos', title:'Se algo correr mal',
+ items:[
+ {j:'İmdat!',r:'İmdat!',p:'im-dát',t:'socorro!',n:''},
+ {j:'Yardım edin!',r:'Yardım edin!',p:'iar-dím e-dín',t:'ajudem-me!',n:''},
+ {j:'Hastayım',r:'Hastayım',p:'has-ta-yím',t:'estou doente',n:''},
+ {j:'Hastaneye gitmem lazım',r:'Hastaneye gitmem lazım',p:'has-ta-ne-yé guit-mém la-zím',t:'preciso de ir ao hospital',n:''},
+ {j:'Ambulans çağırın',r:'Ambulans çağırın',p:'am-bu-láns tcha-ı-rín',t:'chamem uma ambulância',n:'Emergência na Turquia: 112.'},
+ {j:'Eczane nerede?',r:'Eczane nerede?',p:'edj-za-né ne-re-dé',t:'onde há farmácia?',n:''},
+ {j:'Polis çağırın',r:'Polis çağırın',p:'po-lís tcha-ı-rín',t:'chamem a polícia',n:''},
+ {j:'Pasaportumu kaybettim',r:'Pasaportumu kaybettim',p:'pa-sa-por-tu-mú kai-be-ttím',t:'perdi o passaporte',n:''}]},
+
+{id:'numeros', title:'Números e tempo',
+ items:[
+ {j:'bir iki üç dört beş',r:'bir iki üç dört beş',p:'bir, i-kí, ütch, dört, bex',t:'1-5',n:''},
+ {j:'altı yedi sekiz dokuz on',r:'altı yedi sekiz dokuz on',p:'al-tı, ie-dí, se-kíz, do-kúz, on',t:'6-10',n:''},
+ {j:'yüz bin',r:'yüz / bin',p:'iüz / bin',t:'100 / 1000',n:''},
+ {j:'lira',r:'lira',p:'li-rá',t:'lira',n:''},
+ {j:'Saat kaç?',r:'Saat kaç?',p:'sa-át katch',t:'que horas são?',n:''},
+ {j:'bugün yarın dün',r:'bugün / yarın / dün',p:'bu-gün / ia-rın / dün',t:'hoje / amanhã / ontem',n:''}]},
+
+{id:'padroes', title:'Cinco moldes',
+ note:'O verbo vai no fim. Var e yok resolvem quase tudo.',
+ items:[
+ {j:'~ istiyorum',r:'~ istiyorum',p:'~ is-ti-io-rúm',t:'quero ~',n:'Çay istiyorum / Bunu istiyorum'},
+ {j:'~ nerede?',r:'~ nerede?',p:'~ ne-re-dé',t:'onde é ~?',n:'Tuvalet nerede? / Otel nerede?'},
+ {j:'~ var mı?',r:'~ var mı?',p:'~ var mı',t:'há ~? / tem ~?',n:'Su var mı? Resposta: var (há) ou yok (não há).'},
+ {j:'~ ne kadar?',r:'~ ne kadar?',p:'~ ne ka-dár',t:'quanto custa ~?',n:''},
+ {j:'~ -abilir miyim?',r:'~ -abilir miyim?',p:'~ a-bi-lír mi-yím',t:'posso ~?',n:'Girebilir miyim? posso entrar?'}]}
+],
+
+plan:[
+{w:1,t:'Semana 1 — as sete letras',d:[
+ 'Escrita: c ç ş ğ ı ö ü. Depois disto lês tudo em voz alta.',
+ 'Sons: o módulo das letras e o do r e do acento.',
+ 'Deck "As primeiras vinte" — ouvir e repetir.']},
+{w:2,t:'Semana 2 — ı, ö, ü',d:[
+ 'Sons: as vogais novas. O ı é o mesmo do russo e do coreano — treina-os juntos.',
+ 'Escrita: palavras de rua, var/yok.',
+ 'Deck "As primeiras vinte" a produzir.']},
+{w:3,t:'Semana 3 — harmonia vocálica',d:[
+ 'Sons: o módulo da harmonia. Ouve, não decores.',
+ 'Deck "Apresentares-te".']},
+{w:4,t:'Semana 4 — sufixos',d:['Sons: as palavras que crescem pelo fim.','Deck "Comer, beber, chá".']},
+{w:5,t:'Semana 5 — rua e bazar',d:['Deck "Andar por aí e regatear" e "Números".','Revisão espaçada.']},
+{w:6,t:'Semana 6 — os moldes',d:['Deck "Padrões". Dez frases novas por dia.','Revisão.']},
+{w:7,t:'Semana 7 — conversa',d:['Deck "Conversa a sério".','Deck "Emergência" — uma passagem.']},
+{w:8,t:'Semana 8 — consolidar',d:['Só revisão.',
+ 'Objectivo: pedir chá, perguntar um preço e regatear sem apontar.']}
+]
+};
+
+</script>
+<script>
+/* Árabe levantino falado (Síria, Líbano, Jordânia, Palestina).
+   A linha de pronúncia é o LEVANTINO real, não o árabe padrão.
+   ʾ = oclusão glotal (o corte de "a-a"). 3 = ع. 7 = ح. */
+window.LANG_AR={
+code:'ar', bcp:'ar-SA', name:'Árabe levantino', native:'شامي',
+voiceHint:'Maged, Tarik ou uma voz Siri árabe', testWord:'مرحبا',
+
+sounds:[
+{id:'aviso', title:'Primeiro: a voz do teu telemóvel lê isto mais formal do que a rua',
+ body:'O iPhone só traz vozes de <b>árabe padrão</b> (o da televisão e dos jornais). '+
+  'Ela vai ler estas frases com pronúncia formal, que não é como se fala em Beirute ou '+
+  'em Amã.<br><br>A diferença maior está no <b>ق</b>: a voz vai dizer um "q" de garganta, '+
+  'mas na rua levantina é <b>uma oclusão glotal</b> — o corte que fazes entre as duas '+
+  'vogais de "a-a". قديش lê-se <b>"addēsh"</b>, não "qaddēsh".<br><br>'+
+  'Por isso, neste curso, <b>a linha azul manda sobre o áudio</b>. Usa o som para o ritmo '+
+  'e para as consoantes de garganta; usa a escrita para a pronúncia real.',
+ drills:[{j:'قديش',r:'ʾaddēsh',p:'a-DDÊXE (ق = corte na garganta)',t:'quanto custa'},
+   {j:'قلبي',r:'ʾalbi',p:'AL-bi (não "qalbi")',t:'meu coração'},
+   {j:'وقت',r:'waʾt',p:'uá-at',t:'tempo'},
+   {j:'قهوة',r:'ʾahwe',p:'AH-ué',t:'café'}]},
+
+{id:'garganta', title:'ع e ح — os dois sons que não tens',
+ body:'Estes dois não existem em nenhuma língua europeia e são a marca de quem fala a sério.'+
+  '<br><br><b>ح (ḥ)</b> — um <i>h</i> soprado <b>do fundo da garganta</b>, como se embaciasses '+
+  'um vidro gelado com força. Aperta a garganta e sopra. Não é o nosso r.<br><br>'+
+  '<b>ع (ʿ)</b> — o difícil. <b>Aperta a garganta</b> como no início de um bocejo contido, '+
+  'e diz a vogal através desse aperto. Não é uma consoante que se solta: é a vogal '+
+  '"estrangulada".<br><br>Se não conseguires o ع, faz uma pausa curta no lugar dele. '+
+  'Vão perceber na mesma — mas ouve-o muitas vezes antes de desistir.',
+ drills:[{j:'حبيبي',r:'ḥabībi',p:'7a-BII-bi (h de garganta)',t:'meu querido — ouve-se o dia todo'},
+   {j:'صحتين',r:'ṣaḥtēn',p:'sa7-TÊN',t:'bom apetite'},
+   {j:'عربي',r:'ʿarabi',p:'3A-ra-bi (garganta apertada)',t:'árabe'},
+   {j:'معليش',r:'maʿlēsh',p:'ma3-LÊXE',t:'não faz mal / deixa estar'},
+   {j:'بعرف',r:'baʿref',p:'BA3-ref',t:'eu sei'}]},
+
+{id:'vantagem', title:'Três sons que já tens',
+ body:'<b>خ (kh)</b> = o <i>rr</i> carioca de "carro", ou o <i>j</i> espanhol de "jamón". '+
+  'Idêntico.<br><br>'+
+  '<b>غ (gh)</b> = o mesmo, mas com voz — é o <b>r de Paris</b>. Se falas algum francês, '+
+  'já o fazes.<br><br>'+
+  '<b>ج (j)</b> = na Síria e no Líbano é exactamente o <i>j</i> de "jeito". '+
+  '(Na Jordânia e na Palestina sai mais como "dj".)<br><br>'+
+  'Três consoantes que custam meses a um inglês e que tu já tens na boca.',
+ drills:[{j:'خبز',r:'khubz',p:'RRUBZ (rr carioca)',t:'pão'},
+   {j:'أخي',r:'akhi',p:'a-RRÍ',t:'meu irmão'},
+   {j:'غالي',r:'ghāli',p:'ĞÁ-li (r de Paris)',t:'caro'},
+   {j:'جميل',r:'jamīl',p:'ja-MÍL (j de "jeito")',t:'bonito'},
+   {j:'جبنة',r:'jibne',p:'JIB-né',t:'queijo'}]},
+
+{id:'enfaticas', title:'As consoantes escuras',
+ body:'ص ض ط ظ são versões "pesadas" de س د ت ز. Fazem-se com a <b>língua achatada e '+
+  'puxada para trás</b>, e — isto é o importante — <b>escurecem as vogais à volta</b>.'+
+  '<br><br>Compara: <b>سيف</b> sēf (espada) tem um "e" claro; <b>صيف</b> ṣēf (verão) tem '+
+  'um "e" abafado, quase "ó". A consoante é só metade do sinal; a cor da vogal é a outra metade.',
+ drills:[{j:'صيف',r:'ṣēf',p:'SSÊF (vogal escura)',t:'verão'},
+   {j:'طيب',r:'ṭayyeb',p:'TÁ-ieb (t pesado)',t:'bom / está bem'},
+   {j:'ضهر',r:'ḍahr',p:'DAHR',t:'costas / meio-dia'},
+   {j:'صباح',r:'ṣabāḥ',p:'ssa-BÁ7',t:'manhã'}]},
+
+{id:'levantino', title:'O que faz isto levantino e não egípcio',
+ body:'Três marcas que te situam logo:<br><br>'+
+  '<b>1.</b> O <b>ق</b> vira oclusão glotal (já visto). Os egípcios fazem o mesmo; os do '+
+  'Golfo dizem "g".<br><br>'+
+  '<b>2.</b> <b>بدي (baddi) = "eu quero".</b> É a palavra mais levantina que existe e não '+
+  'se usa no Egipto. baddi, baddak, baddik — quero, queres (a um homem), queres (a uma mulher).'+
+  '<br><br><b>3.</b> O <b>ة</b> no fim das palavras sai <b>-e</b> ou <b>-i</b>, não "-a". '+
+  'مدرسة = madrase, não "madrasa".',
+ drills:[{j:'بدي',r:'baddi',p:'BA-ddi',t:'eu quero'},
+   {j:'شو بدك؟',r:'shū baddak?',p:'xu BA-ddak',t:'o que queres?'},
+   {j:'بدي هاد',r:'baddi hād',p:'BA-ddi had',t:'quero isto'},
+   {j:'مدرسة',r:'madrase',p:'MAD-ra-sé',t:'escola'},
+   {j:'كتير',r:'ktīr',p:'k-TÍR',t:'muito'}]},
+
+{id:'escrita', title:'Ler árabe: o que precisas de saber',
+ body:'Escreve-se <b>da direita para a esquerda</b>, e as letras <b>ligam-se umas às outras</b>, '+
+  'mudando de forma conforme a posição. Parecem muitas; na verdade são 28, e vários grupos '+
+  'só diferem nos pontos: ب ت ث ن são a mesma curva com pontos diferentes.<br><br>'+
+  'O mais estranho para nós: <b>as vogais curtas não se escrevem</b>. كتب pode ser kataba, '+
+  'kutub ou kutiba — o contexto decide. Por isso só se lê bem o que já se sabe dizer.'+
+  '<br><br>Para dois meses de viagem: aprende a <b>reconhecer</b> as letras e as placas. '+
+  'Não tentes escrever.',
+ drills:[{j:'ا ب ت ث',r:'alif bā tā thā',p:'a, b, t, th',t:'as quatro primeiras'},
+   {j:'م ن ه و ي',r:'mīm nūn hā wāw yā',p:'m, n, h, u/w, i/y',t:'as mais frequentes'},
+   {j:'مطار',r:'maṭār',p:'ma-TÁR',t:'aeroporto'},
+   {j:'مستشفى',r:'mustashfa',p:'mus-TAX-fa',t:'hospital'}]}
+],
+
+kana:[
+{set:'Letras — os grupos com pontos', items:[
+ {c:'ب',r:'b',m:'um ponto por baixo'},{c:'ت',r:'t',m:'dois pontos por cima'},
+ {c:'ث',r:'th / t',m:'três pontos por cima'},{c:'ن',r:'n',m:'taça com um ponto'},
+ {c:'ج',r:'j',m:'o "j" de "jeito"'},{c:'ح',r:'ḥ',m:'h de garganta'},
+ {c:'خ',r:'kh',m:'rr carioca — ponto em cima'},
+ {c:'د',r:'d',m:''},{c:'ذ',r:'dh / d',m:''},{c:'ر',r:'r',m:'r batido, como "caro"'},
+ {c:'ز',r:'z',m:''}]},
+{set:'Letras — o resto', items:[
+ {c:'ا',r:'a / â',m:'alif — a primeira'},{c:'س',r:'s',m:''},{c:'ش',r:'sh',m:'o "ch" de "chave"'},
+ {c:'ص',r:'ṣ',m:'s pesado'},{c:'ض',r:'ḍ',m:'d pesado'},{c:'ط',r:'ṭ',m:'t pesado'},
+ {c:'ظ',r:'ẓ',m:'z pesado'},{c:'ع',r:'ʿ',m:'o som de garganta'},
+ {c:'غ',r:'gh',m:'r de Paris'},{c:'ف',r:'f',m:''},{c:'ق',r:'ʾ',m:'no levantino: corte na garganta'},
+ {c:'ك',r:'k',m:''},{c:'ل',r:'l',m:''},{c:'م',r:'m',m:''},{c:'ه',r:'h',m:'h suave'},
+ {c:'و',r:'w / u',m:''},{c:'ي',r:'y / i',m:''},{c:'ة',r:'-e',m:'no fim: sai "-e"'}]},
+{set:'Placas e palavras de rua', items:[
+ {c:'مطار',r:'maṭār',p:'ma-TÁR',m:'aeroporto'},{c:'محطة',r:'maḥaṭṭa',p:'ma-7A-tta',m:'estação'},
+ {c:'مستشفى',r:'mustashfa',p:'mus-TAX-fa',m:'hospital'},{c:'صيدلية',r:'ṣaydaliyye',p:'sai-da-LÍ-ié',m:'farmácia'},
+ {c:'حمام',r:'ḥammām',p:'7a-MMÁM',m:'casa de banho'},{c:'مطعم',r:'maṭʿam',p:'MAT-3am',m:'restaurante'},
+ {c:'سوق',r:'sūʾ',p:'suk',m:'mercado / souk'},{c:'رجال',r:'rijāl',p:'ri-JÁL',m:'homens'},
+ {c:'نساء',r:'nisāʾ',p:'ni-SÁ',m:'mulheres'},{c:'مفتوح',r:'maftūḥ',p:'maf-TÚ7',m:'aberto'},
+ {c:'مسكر',r:'msakkar',p:'m-SA-kkar',m:'fechado'},{c:'شرطة',r:'shurṭa',p:'XUR-ta',m:'polícia'}]},
+{set:'Números em algarismos árabes', items:[
+ {c:'١',r:'1',p:'UÁ-7ad',m:'wāḥad'},{c:'٢',r:'2',p:'t-NÊN',m:'tnēn'},{c:'٣',r:'3',p:'t-LÁ-té',m:'tlāte'},
+ {c:'٤',r:'4',p:'AR-ba-3a',m:'arbaʿa'},{c:'٥',r:'5',p:'RRAM-sé',m:'khamse'},{c:'٦',r:'6',p:'SI-tté',m:'sitte'},
+ {c:'٧',r:'7',p:'SAB-3a',m:'sabʿa'},{c:'٨',r:'8',p:'t-MÁ-né',m:'tmāne'},{c:'٩',r:'9',p:'TIS-3a',m:'tisʿa'},
+ {c:'١٠',r:'10',p:'3A-xa-ra',m:'ʿashara'}]}
+],
+
+decks:[
+{id:'basico', title:'As primeiras vinte',
+ note:'A hospitalidade levantina é enorme. Vão convidar-te para casa a sério, não por educação.',
+ items:[
+ {j:'مرحبا',r:'marḥaba',p:'MAR-7a-ba',t:'olá',n:'O cumprimento neutro, para qualquer hora e qualquer pessoa.'},
+ {j:'أهلا وسهلا',r:'ahlan w sahlan',p:'AH-lan u SAH-lan',t:'bem-vindo',n:'Vais ouvir isto sempre que entrares em algum lado. Responde: أهلا فيك ahlan fīk.'},
+ {j:'كيفك؟',r:'kīfak? / kīfik?',p:'KII-fak (a um homem) · KII-fik (a uma mulher)',t:'como estás?',n:'A terminação muda com quem ouves, não com quem fala.'},
+ {j:'منيح',r:'mnīḥ',p:'m-NÍ7',t:'bem / bom',n:'A palavra levantina por excelência. منيحة mnīḥa no feminino.'},
+ {j:'الحمد لله',r:'il-ḥamdulillah',p:'il-7AM-du-lil-la',t:'graças a Deus / vou indo',n:'A resposta normal a "como estás", mesmo de quem não é religioso.'},
+ {j:'شكرا',r:'shukran',p:'XUK-ran',t:'obrigado',n:''},
+ {j:'عفوا',r:'ʿafwan',p:'3AF-uan',t:'de nada',n:''},
+ {j:'من فضلك',r:'min faḍlak',p:'min FAD-lak',t:'por favor',n:'A uma mulher: min faḍlik.'},
+ {j:'أيوا',r:'aywa',p:'ÁI-ua',t:'sim',n:'Mais usado que نعم naʿam, que é formal.'},
+ {j:'لا',r:'laʾ',p:'lá',t:'não',n:''},
+ {j:'بدي هاد',r:'baddi hād',p:'BA-ddi had',t:'quero isto',n:'بدي é a palavra mais útil do levantino. Aponta e diz.'},
+ {j:'ما بفهم',r:'mā bifham',p:'ma BIF-ham',t:'não percebo',n:''},
+ {j:'فهمت',r:'fhimt',p:'FHIMT',t:'percebi',n:''},
+ {j:'بتحكي إنجليزي؟',r:'btiḥki inglīzi?',p:'BTI7-ki in-GLÍ-zi',t:'falas inglês?',n:''},
+ {j:'بحكي عربي شوي',r:'baḥki ʿarabi shwayy',p:'BA7-ki 3A-ra-bi xuái',t:'falo um pouco de árabe',n:'Diz isto e vê a reacção. Vale a viagem toda.'},
+ {j:'شوي شوي',r:'shwayy shwayy',p:'xuái xuái',t:'devagar / pouco a pouco',n:'Serve para pedir que falem devagar e para "mais ou menos".'},
+ {j:'كمان مرة',r:'kamān marra',p:'ka-MÁN MA-rra',t:'outra vez',n:''},
+ {j:'قديش؟',r:'ʾaddēsh?',p:'a-DDÊXE',t:'quanto custa?',n:'Repara: o ق não se diz como "q".'},
+ {j:'وين؟',r:'wēn?',p:'uên',t:'onde?',n:'وين الحمام؟ wēn il-ḥammām? onde é a casa de banho?'},
+ {j:'يلا',r:'yalla',p:'IÁ-lla',t:'vamos / anda lá',n:'A palavra mais usada do mundo árabe. Serve para tudo.'}]},
+
+{id:'casual', title:'Casual — o que se diz na rua',
+ note:'O levantino já é a língua falada, mas isto é outro nível: o enchimento, as muletas e '+
+  'as respostas automáticas. É o que separa quem estudou de quem anda por lá.',
+ items:[
+ {j:'شو في ما في؟',r:'shū fī mā fī?',p:'xu fi ma fi',t:'então, que se passa?',n:'Literalmente "o que há, o que não há". O "tudo bem?" levantino.'},
+ {j:'شو الأخبار؟',r:'shū l-akhbār?',p:'xu l-ar-BÁR',t:'novidades?',n:''},
+ {j:'يعني',r:'yaʿni',p:'IÁ3-ni',t:'quer dizer… / tipo…',n:'A muleta mais usada do árabe inteiro. Enche qualquer pausa.'},
+ {j:'والله',r:'wallah',p:'UÁ-lla',t:'a sério / juro',n:'Usa-se a cada três frases. Não é religioso no uso corrente.'},
+ {j:'عن جد؟',r:'ʿan jadd?',p:'3an jad',t:'a sério mesmo?',n:''},
+ {j:'خلص',r:'khalaṣ',p:'RRA-las',t:'pronto / acabou / chega',n:'Palavra-canivete. Fecha qualquer assunto.'},
+ {j:'ماشي',r:'māshi',p:'MÁ-xi',t:'está bem / combinado',n:'Literalmente "a andar".'},
+ {j:'تمام',r:'tamām',p:'ta-MÁM',t:'perfeito / ok',n:''},
+ {j:'طيب',r:'ṭayyeb',p:'TÁ-ieb',t:'ok, então…',n:'Também serve para mudar de assunto.'},
+ {j:'أكيد',r:'akīd',p:'a-KÍD',t:'claro / de certeza',n:''},
+ {j:'عادي',r:'ʿādi',p:'3Á-di',t:'normal / não faz diferença',n:'Resposta a quase tudo.'},
+ {j:'بسيطة',r:'basīṭa',p:'ba-SÍ-ta',t:'é simples / não há problema',n:''},
+ {j:'ولا يهمك',r:'wala yhimmak',p:'ua-la I-HIM-mak',t:'não te preocupes',n:''},
+ {j:'مش عارف',r:'mish ʿāref',p:'mix 3Á-ref',t:'não sei / nem ideia',n:'مش mish é o "não" do levantino falado.'},
+ {j:'يسلمو',r:'yislamo',p:'IS-la-mo',t:'obrigado (casual)',n:'Muito mais usado entre amigos que شكرا.'},
+ {j:'تسلم',r:'tislam',p:'TIS-lam',t:'obrigado, és um amigo',n:'A uma mulher: تسلمي tislami.'},
+ {j:'على راسي',r:'ʿala rāsi',p:'3A-la RÁ-ssi',t:'com todo o gosto',n:'Literalmente "sobre a minha cabeça". Responde-se assim a um pedido.'},
+ {j:'يا زلمة',r:'ya zalame',p:'ia ZA-la-mé',t:'ó homem / pá',n:'Entre homens. Muito levantino.'},
+ {j:'حلو',r:'ḥilu',p:'7I-lu',t:'fixe / bonito / bom',n:'Serve para pessoas, comida e ideias.'},
+ {j:'كتير حلو',r:'ktīr ḥilu',p:'k-TÍR 7I-lu',t:'muito fixe',n:''},
+ {j:'يلا بينا',r:'yalla bīna',p:'IÁ-lla BÍ-na',t:'vamos lá',n:''},
+ {j:'منشوف بعدين',r:'mnshūf baʿdēn',p:'m-n-XÚF ba3-DÊN',t:'depois vê-se / até logo',n:''},
+ {j:'زهقان',r:'zahʾān',p:'za-ÁN',t:'farto / aborrecido',n:''},
+ {j:'مبسوط',r:'mabsūṭ',p:'mab-SÚT',t:'contente / estou bem',n:''}]},
+
+{id:'eu', title:'Apresentares-te',
+ items:[
+ {j:'اسمي لوكاس',r:'ismi Lūkas',p:'IS-mi LÚ-kas',t:'chamo-me Lucas',n:''},
+ {j:'تشرفنا',r:'tsharrafna',p:'t-XA-rraf-na',t:'muito prazer',n:'Literalmente "fomos honrados".'},
+ {j:'أنا من البرازيل',r:'ana min il-brāzīl',p:'A-na min il-bra-ZÍL',t:'sou do Brasil',n:'O Brasil tem a maior diáspora libanesa do mundo. Isto abre portas imediatamente.'},
+ {j:'أنا دكتور',r:'ana doktōr',p:'A-na dok-TÔR',t:'sou médico',n:''},
+ {j:'أنا كاتب',r:'ana kāteb',p:'A-na KÁ-teb',t:'sou escritor',n:''},
+ {j:'عم سافر',r:'ʿam sāfer',p:'3am SÁ-fer',t:'estou a viajar',n:''},
+ {j:'أول مرة هون',r:'awwal marra hōn',p:'Á-ual MA-rra hôn',t:'é a minha primeira vez aqui',n:''},
+ {j:'شو اسمك؟',r:'shū ismak?',p:'xu IS-mak',t:'como te chamas?',n:''},
+ {j:'عمري واحد وتلاتين',r:'ʿumri wāḥad w tlātīn',p:'3UM-ri UÁ-7ad u tla-TÍN',t:'tenho trinta e um anos',n:''}]},
+
+{id:'comer', title:'Comer e beber',
+ note:'Vão insistir que comas mais. Recusar uma vez é educação; eles contam com isso.',
+ items:[
+ {j:'بدي قهوة',r:'baddi ʾahwe',p:'BA-ddi AH-ué',t:'quero um café',n:'Café árabe, com cardamomo. Pede بدون سكر bidūn sukkar se o quiseres sem açúcar.'},
+ {j:'شاي',r:'shāy',p:'xái',t:'chá',n:''},
+ {j:'المنيو من فضلك',r:'il-menyu min faḍlak',p:'il-MEN-iu min FAD-lak',t:'o menu, por favor',n:''},
+ {j:'شو بتنصح؟',r:'shū btinṣaḥ?',p:'xu BTIN-sa7',t:'o que recomendas?',n:''},
+ {j:'مي من فضلك',r:'mayy min faḍlak',p:'mái min FAD-lak',t:'água, por favor',n:''},
+ {j:'بيرة',r:'bīra',p:'BÍ-ra',t:'cerveja',n:'Fácil de encontrar no Líbano e na Jordânia; menos noutros sítios.'},
+ {j:'صحتين',r:'ṣaḥtēn',p:'sa7-TÊN',t:'bom apetite',n:'Literalmente "duas saúdes". Responde: عا قلبك ʿa albak.'},
+ {j:'كتير طيب',r:'ktīr ṭayyeb',p:'k-TÍR TÁ-ieb',t:'está muito bom',n:''},
+ {j:'شبعت',r:'shbiʿet',p:'XBI-3et',t:'estou cheio',n:'Vais precisar desta. Muito.'},
+ {j:'ما باكل لحمة',r:'mā bākul laḥme',p:'ma BÁ-kul LA7-mé',t:'não como carne',n:''},
+ {j:'في عندي حساسية',r:'fī ʿindi ḥasāsiyye',p:'fi 3IN-di 7a-sa-SÍ-ié',t:'tenho alergia',n:''},
+ {j:'الحساب من فضلك',r:'il-ḥsāb min faḍlak',p:'il-7-SÁB min FAD-lak',t:'a conta, por favor',n:''},
+ {j:'كمان واحد',r:'kamān wāḥad',p:'ka-MÁN UÁ-7ad',t:'mais um',n:''},
+ {j:'كاسك',r:'kaʾsak!',p:'KÁ-ssak',t:'à tua saúde! (brinde)',n:'Com arak, no Líbano.'}]},
+
+{id:'caminho', title:'Andar por aí e no souk',
+ note:'No souk regateia-se sempre. Começa por metade do que pedirem e sorri.',
+ items:[
+ {j:'وين الحمام؟',r:'wēn il-ḥammām?',p:'uên il-7a-MMÁM',t:'onde é a casa de banho?',n:''},
+ {j:'وين المحطة؟',r:'wēn il-maḥaṭṭa?',p:'uên il-ma-7A-tta',t:'onde é a estação?',n:''},
+ {j:'بدي روح عـ...',r:'baddi rūḥ ʿa...',p:'BA-ddi ru7 3a...',t:'quero ir a...',n:''},
+ {j:'بعيد؟',r:'baʿīd?',p:'ba-3ÍD',t:'é longe?',n:''},
+ {j:'يمين / شمال',r:'yamīn / shmāl',p:'ia-MÍN / x-MÁL',t:'direita / esquerda',n:''},
+ {j:'دغري',r:'dughri',p:'DUĞ-ri',t:'em frente',n:'Palavra turca que o levantino adoptou.'},
+ {j:'وقف هون',r:'waʾʾif hōn',p:'UÁ-ef hôn',t:'pare aqui',n:'No táxi.'},
+ {j:'ضعت',r:'ḍiʿet',p:'DI-3et',t:'perdi-me',n:''},
+ {j:'غالي كتير',r:'ghāli ktīr',p:'ĞÁ-li k-TÍR',t:'é muito caro',n:'A primeira coisa a dizer no souk.'},
+ {j:'رخص شوي',r:'rakhkhiṣ shwayy',p:'RA-rris xuái',t:'baixa um pouco o preço',n:''},
+ {j:'عم تفرج بس',r:'ʿam tfarraj bas',p:'3am t-FA-rraj bas',t:'só estou a ver',n:''},
+ {j:'ساعدني من فضلك',r:'sāʿidni min faḍlak',p:'SÁ-3id-ni min FAD-lak',t:'ajuda-me, por favor',n:''}]},
+
+{id:'conversa', title:'Conversa a sério',
+ note:'Pergunta pela família. Não é intrusivo — é o contrário, é o sinal de que te importas.',
+ items:[
+ {j:'كيف العائلة؟',r:'kīf il-ʿēle?',p:'kif il-3Ê-lé',t:'como está a família?',n:'Pergunta central. Faz sempre.'},
+ {j:'شو بتشتغل؟',r:'shū btishtighel?',p:'xu BTIX-ti-ğel',t:'o que fazes?',n:''},
+ {j:'شو رأيك؟',r:'shū raʾyak?',p:'xu RÁ-iak',t:'o que achas?',n:''},
+ {j:'عنجد؟',r:'ʿanjad?',p:'3AN-jad',t:'a sério?',n:''},
+ {j:'كتير حلو',r:'ktīr ḥilu',p:'k-TÍR 7I-lu',t:'é muito bonito / muito bom',n:''},
+ {j:'معك حق',r:'maʿak ḥaʾʾ',p:'MA-3ak 7ak',t:'tens razão',n:''},
+ {j:'إن شاء الله',r:'inshallah',p:'in-XA-lla',t:'se Deus quiser',n:'Usa-se para futuro, para promessas e para "talvez". Dizem-no todos.'},
+ {j:'معليش',r:'maʿlēsh',p:'ma3-LÊXE',t:'não faz mal / deixa estar',n:'A palavra que resolve qualquer incidente pequeno.'},
+ {j:'حبيبي',r:'ḥabībi',p:'7a-BÍ-bi',t:'meu querido / meu amigo',n:'Entre homens também. Não tem conotação romântica no uso corrente.'},
+ {j:'بحب لبنان',r:'bḥibb Lubnān',p:'b-7IB lub-NÁN',t:'adoro o Líbano',n:'Troca pelo país onde estiveres: سوريا Sūriya, الأردن il-Urdun.'},
+ {j:'بقدر صور؟',r:'baʾdar ṣawwir?',p:'BÁ-dar SA-uir',t:'posso tirar uma fotografia?',n:'Pergunta sempre, sobretudo a pessoas.'},
+ {j:'منشوفك',r:'mnshūfak',p:'m-n-XÚ-fak',t:'até à próxima',n:''}]},
+
+{id:'chat', title:'Conversa de cinco minutos',
+ note:'No Levante uma conversa de cinco minutos vira facilmente um convite para jantar. '+
+  'Isto é a cola que a mantém de pé.',
+ items:[
+ {j:'آه هيك',r:'aa hēk',p:'aa hêk',t:'ah, é assim',n:''},
+ {j:'صح',r:'ṣaḥḥ',p:'sa7',t:'certo / exacto',n:''},
+ {j:'أنا كمان',r:'ana kamān',p:'A-na ka-MÁN',t:'eu também',n:''},
+ {j:'وبعدين؟',r:'w baʿdēn?',p:'u ba3-DÊN',t:'e depois?',n:'Mantém a história a andar.'},
+ {j:'بس',r:'bas',p:'bas',t:'mas / só',n:'Palavra pequena, usadíssima.'},
+ {j:'لأن',r:'laʾinn',p:'la-ÍN',t:'porque',n:''},
+ {j:'عشان هيك',r:'ʿashān hēk',p:'3a-XÁN hêk',t:'por isso',n:''},
+ {j:'ليش؟',r:'lēsh?',p:'lêxe',t:'porquê?',n:'Uma sílaba. Faz a outra pessoa falar dois minutos.'},
+ {j:'مثلاً',r:'masalan',p:'MA-sa-lan',t:'por exemplo?',n:''},
+ {j:'وإنت؟',r:'w inte? / w inti?',p:'u IN-te (a ele) · u IN-ti (a ela)',t:'e tu?',n:'Devolve a pergunta.'},
+ {j:'من إيمتى؟',r:'min ēmta?',p:'min ÊM-ta',t:'desde quando?',n:''},
+ {j:'كيف بقول...',r:'kīf baʾūl...',p:'kif ba-ÚL…',t:'como é que se diz…',n:''},
+ {j:'شو بتقولوا بالعربي؟',r:'shū bitʾūlu bil-ʿarabi?',p:'xu bit-Ú-lu bil-3A-ra-bi',t:'como se diz isto em árabe?',n:'Pergunta de ouro. Ganhas um professor e um amigo.'},
+ {j:'لحظة',r:'laḥẓa',p:'LA7-za',t:'um momento',n:''},
+ {j:'عالمهل',r:'ʿa-l-mahl',p:'3al-MAHL',t:'devagar',n:'Literalmente "com calma".'},
+ {j:'فيك تكتبها؟',r:'fīk tiktibha?',p:'fik TIK-tib-ha',t:'podes escrevê-la?',n:''},
+ {j:'شو بتنصحني؟',r:'shū btinṣaḥni?',p:'xu BTIN-sa7-ni',t:'o que me recomendas?',n:'A melhor pergunta. Comida, sítios, tudo.'},
+ {j:'كتير مهم',r:'ktīr muhimm',p:'k-TÍR mu-HÍM',t:'isso é muito importante',n:''},
+ {j:'والله؟',r:'wallah?',p:'UÁ-lla',t:'a sério?',n:'Com entoação de pergunta. Usa-se constantemente.'},
+ {j:'أنا من البرازيل، دكتور، وبكتب كتب كمان',r:'ana min il-brāzīl, doktōr, w biktub kutub kamān',p:'A-na min il-bra-ZÍL, dok-TÔR, u BIK-tub KU-tub ka-MÁN',t:'sou do Brasil, médico, e também escrevo livros',n:'Decora inteiro. O Brasil tem a maior diáspora libanesa do mundo — esta frase abre portas.'},
+ {j:'انبسطت بالحكي معك',r:'inbasaṭt bil-ḥaki maʿak',p:'in-ba-SATT bil-7A-ki MA-3ak',t:'gostei muito de falar contigo',n:''}]},
+
+{id:'sos', title:'Se algo correr mal',
+ items:[
+ {j:'ساعدوني!',r:'sāʿidūni!',p:'sa-3i-DÚ-ni',t:'ajudem-me!',n:''},
+ {j:'بدي دكتور',r:'baddi doktōr',p:'BA-ddi dok-TÔR',t:'preciso de um médico',n:''},
+ {j:'أنا تعبان',r:'ana taʿbān',p:'A-na ta3-BÁN',t:'sinto-me mal / estou doente',n:''},
+ {j:'عم يوجعني',r:'ʿam yūjaʿni',p:'3am IÚ-ja3-ni',t:'dói-me',n:''},
+ {j:'اتصل بالإسعاف',r:'ittiṣil bil-isʿāf',p:'I-tti-sil bil-is-3ÁF',t:'chamem uma ambulância',n:'Líbano 140, Jordânia 911, Síria 110.'},
+ {j:'وين الصيدلية؟',r:'wēn iṣ-ṣaydaliyye?',p:'uên is-sai-da-LÍ-ié',t:'onde há farmácia?',n:''},
+ {j:'ضاع جوازي',r:'ḍāʿ jawāzi',p:'da3 ja-UÁ-zi',t:'perdi o passaporte',n:''},
+ {j:'اتصل بالشرطة',r:'ittiṣil bish-shurṭa',p:'I-tti-sil bix-XUR-ta',t:'chamem a polícia',n:''}]},
+
+{id:'numeros', title:'Números e tempo',
+ items:[
+ {j:'واحد تنين تلاتة',r:'wāḥad tnēn tlāte',p:'UÁ-7ad, t-NÊN, t-LÁ-té',t:'1, 2, 3',n:''},
+ {j:'أربعة خمسة ستة',r:'arbaʿa khamse sitte',p:'AR-ba-3a, RRAM-sé, SI-tté',t:'4, 5, 6',n:''},
+ {j:'سبعة تمانة تسعة عشرة',r:'sabʿa tmāne tisʿa ʿashara',p:'SAB-3a, t-MÁ-né, TIS-3a, 3A-xa-ra',t:'7, 8, 9, 10',n:''},
+ {j:'مية',r:'miyye',p:'MI-ié',t:'cem',n:''},
+ {j:'ألف',r:'alf',p:'alf',t:'mil',n:''},
+ {j:'أديش الساعة؟',r:'ʾaddēsh is-sāʿa?',p:'a-DDÊXE is-SÁ-3a',t:'que horas são?',n:''},
+ {j:'اليوم بكرا مبارح',r:'il-yōm / bukra / mbāreḥ',p:'il-IÔM / BUK-ra / m-BÁ-re7',t:'hoje / amanhã / ontem',n:''}]},
+
+{id:'padroes', title:'Cinco moldes',
+ note:'بدي e في são metade do levantino falado.',
+ items:[
+ {j:'بدي ~',r:'baddi ~',p:'BA-ddi ~',t:'quero ~',n:'بدي مي / بدي روح / بدي هاد'},
+ {j:'وين ~؟',r:'wēn ~?',p:'uên ~',t:'onde é ~?',n:'وين الحمام؟ / وين المحطة؟'},
+ {j:'في ~؟',r:'fī ~?',p:'fi ~',t:'há ~?',n:'في مي؟ há água? Resposta: في (há) ou ما في (não há).'},
+ {j:'قديش ~؟',r:'ʾaddēsh ~?',p:'a-DDÊXE ~',t:'quanto custa ~?',n:''},
+ {j:'بقدر ~؟',r:'baʾdar ~?',p:'BÁ-dar ~',t:'posso ~?',n:'بقدر ادخل؟ posso entrar?'}]}
+],
+
+plan:[
+{w:1,t:'Semana 1 — a garganta',d:[
+ 'Sons: começa pelo aviso sobre a voz do telemóvel, depois ع e ح. Vinte minutos por dia.',
+ 'Sons: as três consoantes que já tens (خ غ ج).',
+ 'Deck "As primeiras vinte" — só ouvir.']},
+{w:2,t:'Semana 2 — o que faz isto levantino',d:[
+ 'Sons: o ق que vira corte de garganta, e بدي.',
+ 'Deck "As primeiras vinte" a produzir.',
+ 'Escrita: as letras com pontos.']},
+{w:3,t:'Semana 3 — consoantes escuras e letras',d:[
+ 'Sons: ص ض ط ظ e como escurecem as vogais.',
+ 'Escrita: o resto das letras e as placas.',
+ 'Deck "Apresentares-te".']},
+{w:4,t:'Semana 4 — comer',d:['Deck "Comer e beber".','Escrita: algarismos árabes.']},
+{w:5,t:'Semana 5 — rua e souk',d:['Deck "Andar por aí e no souk" e "Números".','Revisão espaçada.']},
+{w:6,t:'Semana 6 — os moldes',d:['Deck "Padrões" — بدي, وين, في, قديش, بقدر.','Revisão.']},
+{w:7,t:'Semana 7 — conversa',d:[
+ 'Deck "Conversa a sério". Pergunta pela família — é a chave de tudo.',
+ 'Deck "Emergência" — uma passagem.']},
+{w:8,t:'Semana 8 — consolidar',d:['Só revisão.',
+ 'Objectivo: pedir um café, regatear no souk e perguntar pela família de alguém.']}
+]
+};
+
+</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>
+  ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ===================== áudio ===================== */
+const TTS={
+  voices:[], unlocked:false, started:false, retried:false, last:'—', api:('speechSynthesis' in window),
+  refresh(){
+    if(!TTS.api) return [];
+    try{ TTS.voices=speechSynthesis.getVoices()||[]; }catch(e){ TTS.voices=[]; }
+    return TTS.voices;
+  },
+  init(){
+    if(!TTS.api){ TTS.last='este navegador não lê texto em voz alta'; return; }
+    TTS.refresh();
+    try{ speechSynthesis.onvoiceschanged=()=>{ const n=TTS.voices.length;
+      TTS.refresh(); if(TTS.voices.length!==n && tab==='hoje') paint(); }; }catch(e){}
+    [400,1400,3000].forEach(ms=>setTimeout(()=>{ const n=TTS.voices.length;
+      TTS.refresh(); if(TTS.voices.length!==n && tab==='hoje') paint(); },ms));
+  },
+  /* O iOS só deixa falar a partir de um toque real, e o toque tem de chegar aqui
+     ANTES do botão — por isso isto corre na fase de captura. */
+  unlock(){
+    if(TTS.unlocked||!TTS.api) return;
+    TTS.unlocked=true;
+    TTS.refresh();   /* NÃO falar aqui: um speak() seguido de cancel() mata a fila no iOS */
+  },
+  norm(v){ return (v.lang||'').replace('_','-').toLowerCase(); },
+  matches(bcp){
+    const base=bcp.split('-')[0].toLowerCase();
+    return TTS.voices.filter(v=>TTS.norm(v).split('-')[0]===base);
+  },
+  pick(bcp){
+    const c=TTS.matches(bcp);
+    if(!c.length) return null;
+    return c.find(v=>TTS.norm(v)===bcp.toLowerCase()) || c.find(v=>v.localService) || c[0];
+  },
+  has(bcp){ return TTS.matches(bcp).length>0; },
+  say(text,bcp,rate){
+    if(!TTS.api){ TTS.last='sem leitura de voz neste navegador'; diag(); return false; }
+    TTS.unlock();
+    try{
+      if(TTS.started && (speechSynthesis.speaking||speechSynthesis.pending))
+        speechSynthesis.cancel();
+      TTS.started=true;
+      const u=new SpeechSynthesisUtterance(text);
+      u.lang=bcp; u.rate=rate||0.8; u.pitch=1; u.volume=1;
+      const v=TTS.pick(bcp);
+      if(v) u.voice=v;              /* sem voz própria, o sistema escolhe pela língua */
+      TTS.last='a enviar…'; diag();
+      const tag = v? v.name : 'voz do sistema';
+      u.onstart=()=>{ TTS.last='a falar — '+tag; diag(); };
+      u.onend  =()=>{ TTS.last='terminou — '+tag; diag(); };
+      u.onerror=e=>{ TTS.last='ERRO: '+((e&&e.error)||'desconhecido')+' — '+tag; diag(); };
+      speechSynthesis.speak(u);
+      setTimeout(()=>{
+        if(TTS.last!=='a enviar…') return;
+        if(!TTS.retried){
+          TTS.retried=true;
+          try{ speechSynthesis.resume(); speechSynthesis.speak(u); }catch(e){}
+          setTimeout(()=>{ if(TTS.last==='a enviar…'){
+            TTS.last='o telemóvel não respondeu — ver o aviso vermelho em cima'; diag(); } },1500);
+        } else {
+          TTS.last='o telemóvel não respondeu — ver o aviso vermelho em cima'; diag();
+        }
+      },1500);
+      return true;
+    }catch(e){ TTS.last='ERRO: '+((e&&e.message)||e); diag(); return false; }
+  }
+};
+function diag(){ const el=document.getElementById('diagline'); if(el) el.textContent=TTS.last; }
+function tentarFalar(text,bcp){
+  return new Promise(res=>{
+    if(!TTS.api) return res('sem API de voz');
+    let done=false; const fim=v=>{ if(!done){ done=true; res(v); } };
+    try{
+      const u=new SpeechSynthesisUtterance(text);
+      u.lang=bcp; u.rate=.9; u.volume=1;
+      const v=TTS.pick(bcp); if(v) u.voice=v;
+      u.onstart=()=>fim('OUVE-SE'+(v?' · '+v.name:' · voz por omissão'));
+      u.onerror=e=>fim('ERRO: '+((e&&e.error)||'?'));
+      u.onend=()=>fim(v?'acabou · '+v.name:'acabou · voz por omissão');
+      speechSynthesis.speak(u);
+      setTimeout(()=>fim('SILÊNCIO — nem começou nem deu erro'),2600);
+    }catch(e){ fim('EXCEPÇÃO: '+((e&&e.message)||e)); }
+  });
+}
+async function diagnostico(){
+  const el=document.getElementById('diagfull');
+  if(el) el.innerHTML='<p class="muted">A testar… deixa correr seis segundos.</p>';
+  const alvo=L().testWord||L().decks[0].items[0].j;
+  const provas=[[L().name,L().bcp,alvo],['Português','pt-PT','Teste de som.'],['Inglês','en-US','Sound test.']];
+  const res=[];
+  for(const [nome,bcp,txt] of provas){
+    res.push([nome, await tentarFalar(txt,bcp)]);
+    if(el) el.innerHTML=res.map(r=>'<p class="muted"><b>'+esc(r[0])+':</b> '+esc(r[1])+'</p>').join('');
+  }
+  const bons=res.filter(r=>/OUVE-SE|acabou/.test(r[1])).length;
+  let veredicto;
+  if(!bons) veredicto='<div class="alert"><b>Nenhuma língua arrancou.</b> Não é falta de vozes — '
+    +'é o som do telemóvel ou esta janela. Verifica o interruptor de silêncio na lateral e sobe '
+    +'o volume da <b>campainha</b> (não o dos media). Se já estiver assim, diz-me e resolvo de outra maneira.</div>';
+  else if(!/OUVE-SE|acabou/.test(res[0][1])) veredicto='<div class="alert"><b>O som funciona, '
+    +'falta a voz de '+esc(L().name)+'.</b> Settings → Accessibility → Spoken Content → Voices → '
+    +esc(L().name)+' → descarregar. Depois fecha e reabre esta página.</div>';
+  else veredicto='<div class="ok-box"><b>Está a funcionar.</b> Se não ouviste nada, é volume.</div>';
+  if(el) el.innerHTML = veredicto + res.map(r=>'<p class="muted"><b>'+esc(r[0])+':</b> '+esc(r[1])+'</p>').join('');
+}
+function say(text,rate){ TTS.say(text,L().bcp,rate); }
+
+/* ===================== estado ===================== */
+const LANGS=[window.LANG_JA,window.LANG_KO,window.LANG_ZH,
+             window.LANG_RU,window.LANG_TR,window.LANG_AR].filter(Boolean);
+let cur=0, tab='hoje';
+const L=()=>LANGS[cur];
+
+const KEY='falar.v1';
+let DB={lang:0, srs:{}, seen:{}, started:null, alfabeto:false, novos:25};
+function load(){
+  try{ const r=JSON.parse(localStorage.getItem(KEY)||'null');
+    if(r&&typeof r==='object'){ DB=Object.assign(DB,r); } }catch(e){}
+  if(!DB.started) DB.started=Date.now();
+  cur=Math.min(DB.lang||0, LANGS.length-1);
+}
+function save(){ try{ DB.lang=cur; localStorage.setItem(KEY,JSON.stringify(DB)); }catch(e){} }
+
+/* ===================== itens e repetição espaçada ===================== */
+/* Caixas de Leitner: intervalo em dias. */
+const BOX=[0,1,2,4,9,21];
+const DAY=86400000;
+const isAlfabeto=name=>/^(hiragana|katakana|hangul|cir[íi]lico|letras|as sete letras)/i.test(name);
+function allItems(l){
+  const out=[];
+  l.sounds.forEach((s,si)=>s.drills.forEach((d,i)=>
+    out.push({id:l.code+':s'+si+':'+i, kind:'som', a:d.j, r:d.r, p:d.p, t:d.t, n:'', grp:s.title})));
+  l.kana.forEach((k,ki)=>k.items.forEach((d,i)=>
+    out.push({id:l.code+':k'+ki+':'+i, kind:isAlfabeto(k.set)?'letra':'placa',
+      a:d.c, r:d.r, p:d.p||d.r, t:d.m||d.r, n:'', grp:k.set})));
+  l.decks.forEach((d,di)=>d.items.forEach((it,i)=>
+    out.push({id:l.code+':d'+di+':'+i, kind:'frase', a:it.j, r:it.r, p:it.p, t:it.t, n:it.n||'', grp:d.title})));
+  return out;
+}
+const ORDEM={frase:0, som:1, placa:2, letra:3};
+let ITEMS=[];
+const now=()=>Date.now();
+const dueList=()=>ITEMS.filter(x=>{const s=DB.srs[x.id]; return s&&s.due<=now();});
+const newList=()=>ITEMS.filter(x=>!DB.srs[x.id] && (DB.alfabeto || x.kind!=='letra'))
+  .sort((a,b)=>ORDEM[a.kind]-ORDEM[b.kind]);
+const learned=()=>ITEMS.filter(x=>DB.srs[x.id]).length;
+function grade(id,g){
+  const s=DB.srs[id]||{box:0};
+  s.box = g===0 ? 0 : g===1 ? Math.max(0,s.box-1) : Math.min(BOX.length-1,s.box+1);
+  s.due = now() + BOX[s.box]*DAY + (s.box===0? 60000:0);
+  DB.srs[id]=s; save();
+}
+const weekNo=()=>Math.min(8, Math.floor((now()-DB.started)/(7*DAY))+1);
+function buildPlan(L){
+  const d=id=>{const x=L.decks.find(y=>y.id===id); return x? '\u201c'+x.title+'\u201d':null;};
+  const S=L.sounds.map(x=>x.title);
+  const keep=a=>a.filter(Boolean);
+  return [
+   {w:1,t:'Semana 1 — como soa',d:keep([
+     'Sons: '+S.slice(0,2).join(' · ')+'.',
+     'Deck '+d('basico')+' — ouvir e repetir em voz alta. Não decores, imita.',
+     'Vinte e cinco itens novos por dia, numa hora, é um ritmo real.'])},
+   {w:2,t:'Semana 2 — as primeiras vinte na boca',d:keep([
+     S.length>2? 'Sons: '+S.slice(2,4).join(' · ')+'.':null,
+     'Deck '+d('basico')+' outra vez, agora a dizer sem olhar para a tradução.',
+     d('casual')? 'Deck '+d('casual')+' — é este que te faz soar a pessoa.':null,
+     'Placas: passa os olhos pelas mais comuns, sem esforço.'])},
+   {w:3,t:'Semana 3 — dizer quem és',d:keep([
+     S.length>4? 'Sons: '+S.slice(4).join(' · ')+'.' : 'Sons: revisão de todos os módulos.',
+     'Deck '+d('eu')+' completo.'])},
+   {w:4,t:'Semana 4 — comer e beber',d:keep([
+     'Deck '+d('comer')+'. É onde vais passar metade do tempo.',
+     'Placas: o resto delas.'])},
+   {w:5,t:'Semana 5 — mover-se',d:keep([
+     'Deck '+d('caminho')+'.', d('numeros')? 'Deck '+d('numeros')+'.':null])},
+   {w:6,t:'Semana 6 — os moldes',d:keep([
+     'Deck '+d('padroes')+'. Constrói dez frases novas por dia com eles — é isto que multiplica tudo o resto.',
+     d('compras')? 'Deck '+d('compras')+'.':null])},
+   {w:7,t:'Semana 7 — manter a conversa de pé',d:keep([
+     'Deck '+d('chat')+'. É este que te leva dos trinta segundos aos cinco minutos: '
+      +'reagir, ligar ideias, devolver a pergunta, pedir socorro sem passar ao inglês.',
+     'Deck '+d('conversa')+'. Em voz alta, sozinho: pergunta e responde.',
+     'Deck '+d('sos')+' — uma passagem, por segurança.'])},
+   {w:8,t:'Semana 8 — consolidar',d:keep([
+     'Só revisão espaçada: o que o app marcar como devido.',
+     'Objectivo: dois minutos de conversa num balcão sem passar ao inglês.'])}
+  ];
+}
+
+/* ===================== topo e navegação ===================== */
+function paintLangs(){
+  $('langs').innerHTML=LANGS.map((l,i)=>
+    `<button data-i="${i}" class="${i===cur?'on':''}">${esc(l.native)}</button>`).join('')
+    + (LANGS.length<3? '<button disabled>em breve</button>':'');
+  for(const b of $('langs').querySelectorAll('button[data-i]'))
+    b.onclick=()=>{ cur=+b.dataset.i; ITEMS=allItems(L()); save(); paint(); };
+}
+const TABS=[['hoje','Hoje','◉'],['sons','Sons','♪'],['escrita','Placas','字'],
+            ['frases','Frases','💬'],['plano','Plano','▦']];
+function paintNav(){
+  $('nav').innerHTML=TABS.map(([k,n,i])=>
+    `<button data-t="${k}" class="${tab===k?'on':''}"><span class="ic">${i}</span>${n}</button>`).join('');
+  for(const b of $('nav').querySelectorAll('button'))
+    b.onclick=()=>{ tab=b.dataset.t; paint(); window.scrollTo(0,0); };
+}
+
+/* ===================== aviso de voz em falta ===================== */
+function voiceBox(){
+  if(!TTS.api) return `<div class="alert"><b>Este navegador não lê texto em voz alta</b>
+    Abre a página no Safari ou no Chrome. A pronúncia escrita funciona à mesma.</div>`;
+  if(!TTS.voices.length) return `<div class="alert">
+    <b>Sem som? É quase certo que estás dentro da app do Claude.</b>
+    A app abre as páginas numa janela própria que muitas vezes não deixa o telemóvel falar.
+    <br><br><b>Faz isto:</b> abre este link no <b>Safari</b> (não na app do Claude).
+    No Safari, carrega no botão azul aqui em baixo. Se ouvires, está resolvido —
+    e aí usa Partilhar → Adicionar ao Ecrã Principal para ficares com ele como app.
+    <details><summary>E se no Safari também não ouvires</summary>
+    <p style="color:inherit;margin:7px 0 0">Então faltam-te as vozes. Definições →
+    Acessibilidade → Conteúdo Falado → Vozes → ${esc(L().name)} → descarregar.
+    O botão <b>teste pt</b> resolve a dúvida: se o português falar e esta língua não,
+    é só a voz que falta.</p></details></div>`;
+  if(TTS.has(L().bcp)) return '';
+  const noApi=false;
+  return `<div class="alert"><b>Sem voz de ${esc(L().name)} neste aparelho</b>
+    ${noApi? 'Este navegador não lê texto em voz alta — experimenta no Safari ou no Chrome.'
+    : `O curso funciona à mesma: a pronúncia está escrita em cada item.
+       <details><summary style="color:inherit">Como ligar o som</summary>
+       <p style="color:inherit;margin:7px 0 0"><b>iPhone:</b> Definições → Acessibilidade →
+       Conteúdo Falado → Vozes → ${esc(L().name)} → descarrega ${esc(L().voiceHint)}.
+       Depois fecha e reabre esta página.</p>
+       <p style="color:inherit;margin:5px 0 0"><b>Android:</b> Definições → Sistema → Idiomas →
+       Texto para voz → instalar ${esc(L().name.toLowerCase())}.</p></details>`}</div>`;
+}
+
+/* ===================== ecrãs ===================== */
+function viewHoje(){
+  const d=dueList().length, nw=newList().length, lr=learned(), tot=ITEMS.length;
+  const w=weekNo(), plan=buildPlan(L())[w-1];
+  return voiceBox()+
+  `<div class="card">
+     <h2>Hoje</h2>
+     <h3>${esc(L().name)} — semana ${w} de 8</h3>
+     <div class="bar"><i style="width:${tot?Math.round(lr/tot*100):0}%"></i></div>
+     <p class="muted">${lr} de ${tot} itens já vistos</p>
+     <p style="margin-top:9px">
+       <span class="pill ${d?'due':'ok'}">${d} para rever</span>
+       <span class="pill">${nw} novos</span></p>
+     <p class="muted" style="margin-top:11px;font-size:.75rem">Novos por dia:
+       ${[15,25,40].map(k=>`<button class="qt ${k===(DB.novos||25)?'on':''}" data-q="${k}"
+         >${k}</button>`).join('')}</p>
+     <div class="row" style="margin-top:9px">
+       <button class="primary" id="go" ${d+nw?'':'disabled'}>
+         ${d? 'Rever '+d : 'Aprender '+Math.min(nw,DB.novos||25)+' novos'}</button>
+       ${d&&nw? '<button id="gonew">Novos</button>':''}
+     </div>
+   </div>
+   ${plan? `<div class="card"><h2>O plano desta semana</h2><h3>${esc(plan.t)}</h3>
+     <ul>${plan.d.map(x=>'<li>'+esc(x)+'</li>').join('')}</ul></div>`:''}
+   <div class="card"><h2>Som</h2>
+     <p class="muted">${esc(somEstado())}</p>
+     <div class="saybar">
+       <button class="say primary" id="t1">▶ ${esc(L().testWord||L().decks[0].items[0].j)}</button>
+       <button class="say round" id="t2" title="devagar">🐢</button>
+       <button class="say" id="t3" title="teste em português">teste pt</button></div>
+     <div class="row" style="margin-top:9px"><button id="tfull">Testar tudo e dizer-me o que falha</button></div>
+     <p class="muted" style="margin-top:8px;font-size:.76rem">No iPhone a fala sai pelo canal
+       da <b>campainha</b>: com o interruptor de silêncio ligado não se ouve nada e não dá erro.</p>
+     <div id="diagfull"></div>
+     <p class="muted" id="diagline" style="margin-top:9px;font-family:ui-monospace,monospace;
+        font-size:.74rem">${esc(TTS.last)}</p>
+     <details style="margin-top:6px"><summary>Vozes que o telemóvel me dá (${TTS.voices.length})</summary>
+       <p class="muted" style="font-size:.73rem;line-height:1.6">${
+         TTS.voices.length? TTS.voices.map(v=>esc(v.name+' · '+v.lang)).join('<br>')
+                          : 'nenhuma — ver o texto acima'}</p></details>
+   </div>`;
+}
+function somEstado(){
+  if(!TTS.api) return 'Este navegador não lê texto em voz alta.';
+  if(!TTS.voices.length) return 'O telemóvel ainda não me deu a lista de vozes. '
+    +'Toca no botão azul — em iPhone a lista só aparece depois do primeiro toque.';
+  const m=TTS.matches(L().bcp).length;
+  if(!m) return 'Tenho '+TTS.voices.length+' vozes, mas nenhuma de '+L().name
+    +'. O botão "teste pt" diz-te se o som em si funciona.';
+  return m+(m===1?' voz':' vozes')+' de '+L().name+', de '+TTS.voices.length+' no total.';
+}
+function wireHoje(){
+  const g=$('go'); if(g) g.onclick=()=>startSession(dueList().length? 'due':'new');
+  const n=$('gonew'); if(n) n.onclick=()=>startSession('new');
+  const w=L().testWord||L().decks[0].items[0].j;
+  const a=$('t1'); if(a) a.onclick=()=>say(w,.8);
+  const b=$('t2'); if(b) b.onclick=()=>say(w,.5);
+  const c=$('t3'); if(c) c.onclick=()=>TTS.say('Isto é um teste de som.','pt-PT',.9);
+  const tf=$('tfull'); if(tf) tf.onclick=()=>diagnostico();
+  for(const q of document.querySelectorAll('button.qt'))
+    q.onclick=()=>{ DB.novos=+q.dataset.q; save(); paint(); };
+}
+
+function itemRow(a,r,p,t,n){
+  const orig=[r&&r!==p?r:null, a&&a!==r?a:null].filter(Boolean).join('  ·  ');
+  return `<div class="item">
+    <button class="dosay" data-s="${esc(a)}">▶</button>
+    <div class="txt">
+      <div class="prbig">${esc(p||r||a)}</div>
+      ${t?`<div class="trbig">${esc(t)}</div>`:''}
+      ${orig?`<div class="orig" dir="auto">${esc(orig)}</div>`:''}
+      ${n?`<div class="nt">${esc(n)}</div>`:''}</div></div>`;
+}
+function viewSons(){
+  return voiceBox()+L().sounds.map(s=>
+    `<div class="card"><h2>${esc(s.id)}</h2><h3>${esc(s.title)}</h3>
+      <p>${s.body}</p>
+      <details open><summary>Ouvir e repetir</summary>
+      ${s.drills.map(d=>itemRow(d.j,d.r,d.p,d.t,'')).join('')}</details></div>`).join('');
+}
+function placaCard(k){
+  return `<div class="card"><h2>${esc(k.set)}</h2>
+    ${k.items.map(i=>`<div class="item">
+      <button class="dosay" data-s="${esc(i.c)}">▶</button>
+      <div class="txt">
+        <div class="sign" dir="auto">${esc(i.c)}</div>
+        <div class="prbig">${esc(i.p||i.r)}</div>
+        <div class="trbig">${esc(i.m||'')}</div>
+        ${i.p&&i.r&&i.r!==i.p?`<div class="orig">${esc(i.r)}</div>`:''}
+      </div></div>`).join('')}</div>`;
+}
+function kanaCard(k){
+  return `<div class="card"><h2>${esc(k.set)}</h2>
+      <div class="grid">${k.items.map(i=>
+        `<button class="kana dosay" data-s="${esc(i.c)}" dir="auto">
+           <span class="c" dir="auto">${esc(i.c)}</span><span class="r">${esc(i.r)}</span></button>`).join('')}</div>
+      ${k.items.some(i=>i.m)? `<details><summary>O que quer dizer cada uma</summary>
+        ${k.items.filter(i=>i.m).map(i=>
+          `<p class="muted"><b style="font-size:1.1rem" dir="auto">${esc(i.c)}</b> ${esc(i.r)} — ${esc(i.m)}</p>`
+        ).join('')}</details>`:''}</div>`;
+}
+function viewEscrita(){
+  const placas=L().kana.filter(k=>!isAlfabeto(k.set));
+  const letras=L().kana.filter(k=>isAlfabeto(k.set));
+  let h=voiceBox();
+  h+=`<div class="card"><h2>Ler placas</h2><p class="muted">Isto é reconhecer, não escrever.
+     Entram nas revisões diárias junto com as frases.</p></div>`;
+  h+=placas.map(placaCard).join('');
+  if(letras.length){
+    h+=`<div class="card"><h2>O alfabeto — opcional</h2>
+      <p class="muted">Não precisas disto para falar nem para apanhar um comboio. Está aqui
+      se quiseres, e por omissão fica <b>fora</b> das revisões diárias.</p>
+      <div class="row" style="margin-top:10px">
+        <button id="alfa" class="${DB.alfabeto?'primary':''}">${DB.alfabeto
+          ? 'Nas revisões — tocar para tirar' : 'Incluir nas revisões diárias'}</button></div></div>`;
+    h+=`<details class="card"><summary>Mostrar o alfabeto (${
+      letras.reduce((a,k)=>a+k.items.length,0)} símbolos)</summary>
+      <div style="padding:0 0 4px">${letras.map(kanaCard).join('')}</div></details>`;
+  }
+  return h;
+}
+function viewFrases(){
+  return voiceBox()+L().decks.map(d=>
+    `<div class="card"><h2>${esc(d.title)}</h2>
+      ${d.note? `<p class="muted" style="margin-bottom:10px">${esc(d.note)}</p>`:''}
+      ${d.items.map(i=>itemRow(i.j,i.r,i.p,i.t,i.n)).join('')}</div>`).join('');
+}
+function viewPlano(){
+  const w=weekNo(), plano=buildPlan(L());
+  return `<div class="card"><h2>Plano de 8 semanas</h2>
+    <p class="muted" style="margin-bottom:12px">Uma hora por dia, a falar em voz alta.
+      A semana avança sozinha — se saltares dias, a repetição espaçada trata disso.
+      O alfabeto não entra: é opcional e vive no separador Placas.</p>
+    ${plano.map(p=>`<div class="week ${p.w===w?'now':''}">
+      <h3>${p.w===w?'▸ ':''}${esc(p.t)}</h3>
+      <ul>${p.d.map(x=>'<li>'+esc(x)+'</li>').join('')}</ul></div>`).join('')}</div>`;
+}
+
+function paint(){
+  paintLangs(); paintNav();
+  const v=$('view');
+  v.innerHTML = tab==='hoje'? viewHoje() : tab==='sons'? viewSons()
+    : tab==='escrita'? viewEscrita() : tab==='frases'? viewFrases() : viewPlano();
+  if(tab==='hoje') wireHoje();
+  const alfa=$('alfa');
+  if(alfa) alfa.onclick=()=>{ DB.alfabeto=!DB.alfabeto; save(); paint(); };
+  for(const b of v.querySelectorAll('.dosay'))
+    b.onclick=()=>say(b.dataset.s,.8);
+}
+
+/* ===================== sessão de estudo ===================== */
+let queue=[], qi=0, shown=false;
+function startSession(kind){
+  const porDia = DB.novos||25;
+  const pool = kind==='due' ? dueList() : newList().slice(0,porDia);
+  if(!pool.length) return;
+  queue=pool.slice(0,kind==='due'?60:porDia); qi=0; shown=false;
+  $('study').classList.add('open');
+  paintStudy(true);
+}
+function endSession(){ $('study').classList.remove('open'); queue=[]; paint(); }
+$('squit').onclick=endSession;
+function paintStudy(sayNow){
+  if(qi>=queue.length){
+    $('sprog').textContent='feito';
+    $('scard').innerHTML=`<div class="ok-box" style="text-align:left">
+      <b>Sessão feita.</b> ${queue.length} ${queue.length===1?'item':'itens'}.
+      Volta amanhã — o que erraste aparece mais cedo.</div>`;
+    $('sactions').innerHTML='<button class="primary" id="sdone">Fechar</button>';
+    $('sdone').onclick=endSession;
+    return;
+  }
+  const it=queue[qi];
+  $('sprog').textContent=(qi+1)+' / '+queue.length;
+  const reconhecer = (it.kind==='placa'||it.kind==='letra') || !it.t;
+  const orig=[it.r&&it.r!==it.p?it.r:null, it.a&&it.a!==it.r?it.a:null].filter(Boolean).join('  ·  ');
+  $('scard').innerHTML = shown
+    ? `<div class="pron" style="text-align:left;width:100%">
+         <small>como soa</small>${esc(it.p||it.r)}</div>
+       <div class="trad">${esc(it.t||it.r)}</div>
+       ${orig?`<div class="origbig" dir="auto">${esc(orig)}</div>`:''}
+       ${it.n?`<div class="nota">${esc(it.n)}</div>`:''}
+       <div class="muted" style="margin-top:8px">${esc(it.grp)}</div>`
+    : reconhecer
+      ? `<div class="huge" dir="auto">${esc(it.a)}</div>
+         <div class="muted" style="margin-top:12px">o que quer dizer?</div>`
+      : `<div class="ask">${esc(it.t)}</div>
+         <div class="muted" style="margin-top:12px">como é que dizes isto?</div>`;
+  $('sactions').innerHTML = shown
+    ? `<div class="saybar"><button class="say" id="sp1">▶ ouvir</button>
+         <button class="say round" id="sp2">🐢</button></div>
+       <div class="sgrade">
+         <button class="g0" data-g="0">Não sabia</button>
+         <button class="g1" data-g="1">Quase</button>
+         <button class="g2" data-g="2">Sabia</button></div>`
+    : `<div class="saybar"><button class="say" id="sp1">▶ ouvir</button>
+         <button class="say round" id="sp2">🐢</button></div>
+       <div class="row" style="margin-top:8px">
+         <button class="primary" id="sreveal">Mostrar</button></div>`;
+  const p1=$('sp1'), p2=$('sp2');
+  if(p1) p1.onclick=()=>say(it.a,.8);
+  if(p2) p2.onclick=()=>say(it.a,.5);
+  const rv=$('sreveal'); if(rv) rv.onclick=()=>{ shown=true; paintStudy(false); };
+  for(const b of $('sactions').querySelectorAll('[data-g]'))
+    b.onclick=()=>{ grade(it.id,+b.dataset.g); qi++; shown=false; paintStudy(true); };
+  /* síncrono, dentro do toque: o iOS recusa falar a partir de um setTimeout */
+  if(sayNow && !shown) say(it.a,.8);
+}
+
+/* ===================== arranque ===================== */
+if(!LANGS.length){
+  document.getElementById('view').innerHTML='<div class="alert"><b>Os dados não carregaram.</b> Fecha e reabre a página.</div>';
+  throw new Error('sem dados');
+}
+load();
+ITEMS=allItems(L());
+TTS.init();
+paint();
+for(const ev of ['pointerdown','touchend','click'])
+  document.addEventListener(ev,()=>TTS.unlock(),{capture:true,once:true});
+if('serviceWorker' in navigator){
+  try{ navigator.serviceWorker.register('sw.js').catch(()=>{}); }catch(e){}
+}
+</script>
