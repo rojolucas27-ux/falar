@@ -121,7 +121,35 @@
   button.lv.on{background:var(--gold);color:#fff;border-color:var(--gold)}
   .bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:8px 0 4px}
   .bar i{display:block;height:100%;background:var(--gold)}
-  .dispensar{display:block;width:100%;margin:12px 0 0;padding:10px;border-radius:9px;
+  button.txt{display:block;width:100%;text-align:left;margin:0 0 9px;padding:13px 14px;
+ border-radius:12px;border:1px solid var(--line);background:var(--panel2);font:inherit;cursor:pointer}
+button.txt b{display:block;font-size:1.04em;margin-bottom:3px}
+button.txt span{display:block;font-size:.9em;opacity:.75;line-height:1.45}
+button.txt i{display:block;font-size:.8em;opacity:.55;margin-top:5px;font-style:normal;
+ letter-spacing:.04em;text-transform:uppercase}
+button.txt .ok{color:#3f7d3f}
+.voltar{background:none;border:0;font:inherit;color:inherit;opacity:.65;cursor:pointer;
+ padding:0;margin:0 0 10px;font-size:.92em}
+.leitor .intro{opacity:.75;font-size:.95em;margin:0 0 12px}
+.lv2{display:block;width:100%;margin:10px 0 0;padding:9px;border-radius:9px;
+ border:1px solid var(--line);background:transparent;font:inherit;font-size:.9em;
+ opacity:.8;cursor:pointer;color:inherit}
+.frases{margin-top:14px}
+.fr{padding:11px 0;border-top:1px solid var(--line);cursor:pointer}
+.fr .orig{font-size:1.1em;line-height:1.6}
+.fr .pron{font-size:.86em;opacity:.6;margin-top:3px}
+.fr .trad{font-size:.95em;opacity:0;max-height:0;overflow:hidden;
+ transition:opacity .18s;color:var(--gold);margin-top:0}
+.fr.aberta .trad{opacity:.95;max-height:none;margin-top:6px}
+.nota{margin-top:16px;padding:12px 14px;border-radius:10px;background:var(--panel2);
+ font-size:.92em;line-height:1.55}
+.gl{margin-top:4px}
+.gi{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;
+ padding:8px 0;border-top:1px solid var(--line)}
+.gi b{font-size:1.02em}
+.gi span{font-size:.84em;opacity:.55}
+.gi i{font-size:.93em;opacity:.85;font-style:normal;flex:1 1 100%}
+.dispensar{display:block;width:100%;margin:12px 0 0;padding:10px;border-radius:9px;
  border:1px solid currentColor;background:transparent;color:inherit;font:inherit;
  font-size:.92em;opacity:.75;cursor:pointer}
 .alert{background:var(--warn-bg);border-left:3px solid var(--warn);color:var(--warn);
@@ -2563,6 +2591,218 @@ S('C1 · Kanji de nível e as suas famílias',[
 
 </script>
 <script>
+/* Leitura graduada em japonês. */
+(function(){
+function Tx(id,lvl,titulo,intro,frases,gloss,nota){
+ return {id:id,lvl:lvl,titulo:titulo,intro:intro,
+  frases:frases.map(function(r){var a=r.split('|');return{j:a[0],p:a[1],t:a[2]};}),
+  gloss:gloss.map(function(r){var a=r.split('|');return{w:a[0],p:a[1],t:a[2]};}),
+  nota:nota||''};
+}
+window.LANG_JA.textos=[
+
+Tx('ja-konbini','A2','コンビニ — a loja que nunca fecha',
+ 'O teu primeiro contacto real com o Japão vai ser este. Lê em voz alta.',
+ ['日本のコンビニは、二十四時間開いています。|ni-rron no kom-bi-ni ua, ni-jú-io-ji-kan a-í-te i-mass|As lojas de conveniência do Japão estão abertas 24 horas.',
+  'セブンイレブン、ローソン、ファミリーマート。|se-bun i-re-bun, rô-son, fa-mi-rí-má-to|Seven-Eleven, Lawson, FamilyMart.',
+  'どこにでもあります。|dó-ko ni de-mo a-ri-mass|Há em todo o lado.',
+  'おにぎりやお弁当が買えます。|o-ni-gui-ri ia o-ben-tô ga ka-e-mass|Pode comprar onigiri e marmitas.',
+  'コーヒーもおいしいです。|kô-rrí mo oi-xíi dess|O café também é bom.',
+  'ATMもあります。外国のカードも使えます。|ê-tí-é-mu mo a-ri-mass. gai-ko-ku no ká-do mo tsu-ka-e-mass|Também há multibanco. Até cartões estrangeiros funcionam.',
+  '店員さんが「いらっしゃいませ」と言います。|ten-in-san ga i-ra-xái-ma-se to ii-mass|O empregado diz "irasshaimase".',
+  '返事はいりません。|rren-ji ua i-ri-ma-sen|Não é preciso responder.',
+  '「袋はご利用ですか」と聞かれます。|fu-ku-ro ua go-ri-iô dess ká to ki-ka-re-mass|Vão perguntar-lhe se quer saco.',
+  '「はい」か「いいえ」で大丈夫です。|rrai ka íi-e de dai-jô-bu dess|Um "sim" ou "não" chega.',
+  'お弁当は温めてくれます。|o-ben-tô ua a-ta-ta-me-te ku-re-mass|Aquecem-lhe a marmita.',
+  '「温めますか」と聞かれたら、「お願いします」と答えてください。|a-ta-ta-me-mass ká to ki-ka-re-ta-ra, o-ne-gai xi-mass to ko-ta-e-te ku-da-sái|Se lhe perguntarem se quer aquecido, responda "onegai shimasu".'],
+ ['開く|a-ku|abrir, estar aberto','お弁当|o-ben-tô|marmita, refeição pronta',
+  '店員|ten-in|empregado de loja','返事|rren-ji|resposta','袋|fu-ku-ro|saco',
+  '利用|ri-iô|uso, utilização','温める|a-ta-ta-me-ru|aquecer',
+  '聞かれる|ki-ka-re-ru|ser perguntado (passiva)','答える|ko-ta-e-ru|responder',
+  '使える|tsu-ka-e-ru|poder usar (potencial)'],
+ 'O <b>konbini</b> japonês não é o nosso minimercado. Paga-se contas, levanta-se encomendas, imprime-se documentos, e a comida é genuinamente boa. Em viagem, vai ser a tua base. E repara na passiva <i>聞かれます</i> — o japonês usa-a muito mais do que nós, para não nomear quem faz.'),
+
+Tx('ja-onsen','A2','温泉 — as regras que ninguém te diz',
+ 'Se fores ao Japão no inverno, vais a umas termas. E há regras.',
+ ['温泉に入る前に、体を洗います。|on-sen ni rrai-ru má-e ni, ka-ra-da o a-rai-mass|Antes de entrar nas termas, lava-se o corpo.',
+  'これは一番大切なルールです。|ko-re ua i-txi-ban tai-se-tsu na rú-ru dess|Esta é a regra mais importante.',
+  'お湯の中で石鹸を使ってはいけません。|o-iu no na-ka de sé-ken o tsu-ka-te ua i-ke-ma-sen|Não se pode usar sabão dentro da água.',
+  '水着も着ません。みんな裸です。|mi-zu-gui mo ki-ma-sen. mín-na rra-da-ka dess|Também não se usa fato de banho. Todos nus.',
+  '小さいタオルを持って入ります。|txí-sai ta-o-ru o mó-te rrai-ri-mass|Entra-se com uma toalha pequena.',
+  'でも、タオルをお湯に入れないでください。|de-mo, ta-o-ru o o-iu ni i-re-nai-de ku-da-sái|Mas não ponha a toalha dentro da água.',
+  '頭の上に置く人が多いです。|a-ta-ma no u-e ni o-ku rri-to ga ôi dess|Muita gente põe-na em cima da cabeça.',
+  'お湯はとても熱いです。四十二度ぐらいです。|o-iu ua to-te-mo a-tsúi dess. ion-jú-ni-do gu-rai dess|A água é muito quente. Cerca de 42 graus.',
+  'ゆっくり入ってください。|iú-ku-ri rrai-te ku-da-sái|Entre devagar.',
+  '長く入りすぎると、めまいがします。|na-ga-ku rrai-ri-su-gui-ru to, me-mai ga xi-mass|Se ficar tempo demais, fica tonto.',
+  '入れ墨がある人は、断られることがあります。|i-re-zu-mi ga a-ru rri-to ua, ko-to-ua-ra-re-ru ko-to ga a-ri-mass|Quem tem tatuagens pode ser recusado.',
+  '最近は、大丈夫な温泉も増えています。|sai-kin ua, dai-jô-bu na on-sen mo fu-e-te i-mass|Ultimamente há cada vez mais termas que aceitam.'],
+ ['入る|rrai-ru|entrar','洗う|a-ra-u|lavar','お湯|o-iu|água quente',
+  '石鹸|sé-ken|sabão','水着|mi-zu-gui|fato de banho','裸|rra-da-ka|nu',
+  '置く|o-ku|pousar','熱い|a-tsúi|quente (ao toque)','めまい|me-mai|tontura',
+  '入れ墨|i-re-zu-mi|tatuagem','断る|ko-to-ua-ru|recusar','増える|fu-e-ru|aumentar'],
+ 'A regra das tatuagens vem da associação histórica com a <b>yakuza</b>. Está a mudar — muitos sítios já aceitam, sobretudo em zonas turísticas — mas confirma antes, ou leva um penso para tapar. E repara em <i>断られる</i> e <i>入りすぎる</i>: passiva e o sufixo <b>-sugiru</b> (fazer demais). Dois mecanismos que vais usar sempre.'),
+
+Tx('ja-taxi','B1','タクシーの運転手さん',
+ 'Uma conversa real. Repara em como ele muda de registo a meio.',
+ ['「どちらまでですか。」|do-txi-ra ma-de dess ká|"Para onde?"',
+  '「浅草までお願いします。」|a-sa-ku-sa ma-de o-ne-gai xi-mass|"Para Asakusa, por favor."',
+  '「かしこまりました。」|ka-xi-ko-ma-ri-má-xi-ta|"Com certeza."',
+  'ドアが自動で閉まりました。|dó-a ga ji-dô de xi-ma-ri-má-xi-ta|A porta fechou-se automaticamente.',
+  '「お客さん、日本語お上手ですね。」|o-kia-ku-san, ni-rron-go o-jô-zu dess nê|"O senhor fala bem japonês."',
+  '「いえいえ、まだまだです。」|i-e i-e, ma-da-ma-da dess|"Não, não, ainda estou longe disso."',
+  '「どちらから。」|do-txi-ra ka-ra|"De onde é?"',
+  '「ブラジルです。医者をしています。」|bu-ra-ji-ru dess. i-xá o xi-te i-mass|"Do Brasil. Sou médico."',
+  '「へえ、お医者さんですか。すごいですね。」|rrê, o-i-xa-san dess ká. su-gói dess nê|"Ah, é médico? Que bom."',
+  '「日本は初めてですか。」|ni-rron ua rra-ji-me-te dess ká|"É a primeira vez no Japão?"',
+  '「はい、初めてです。でも、ずっと来たかったんです。」|rrai, rra-ji-me-te dess. de-mo, zú-to ki-ta-ká-tan dess|"Sim, é a primeira. Mas sempre quis vir."',
+  '「そうですか。いい時期に来ましたよ。桜がもうすぐです。」|sô dess ká. ii ji-ki ni ki-má-xi-ta iô. sa-ku-ra ga mô-su-gu dess|"Ah sim? Veio numa boa altura. As cerejeiras estão quase."',
+  '「楽しみです。」|ta-no-xi-mi dess|"Estou ansioso."',
+  '「着きましたよ。千八百円です。」|tsu-ki-má-xi-ta iô. sen-rrá-pia-ku-en dess|"Chegámos. São 1800 ienes."',
+  '「ありがとうございました。」|a-ri-ga-tô go-zai-má-xi-ta|"Muito obrigado."'],
+ ['どちら|do-txi-ra|onde (educado)','かしこまりました|ka-xi-ko-ma-ri-má-xi-ta|com certeza (serviço)',
+  '自動|ji-dô|automático','お上手|o-jô-zu|hábil (elogio)','まだまだ|ma-da-ma-da|ainda longe',
+  '初めて|rra-ji-me-te|pela primeira vez','ずっと|zú-to|desde sempre, continuamente',
+  '時期|ji-ki|época, altura','楽しみ|ta-no-xi-mi|antecipação prazerosa',
+  '〜たかった|ta-ká-ta|tinha vontade de (passado de ~tai)'],
+ 'Três coisas a reter. <b>A porta do táxi abre e fecha sozinha</b> — não lhe toques, ofende o motorista. <b>いえいえ、まだまだです</b> é a resposta obrigatória a um elogio: recusar o elogio é a forma educada de o aceitar. E repara que ele te trata por <i>お客さん</i>, nunca por あなた — o japonês evita o "tu" a todo o custo.'),
+
+Tx('ja-izakaya','B1','居酒屋 — como se come com japoneses',
+ 'O sítio onde as relações japonesas realmente acontecem.',
+ ['会社の飲み会は、ただの食事ではありません。|kai-xa no no-mi-kai ua, ta-da no xo-ku-ji de ua a-ri-ma-sen|Um jantar de empresa não é só uma refeição.',
+  '仕事の続きのようなものです。|xi-go-to no tsu-zu-ki no iô na mo-no dess|É como uma continuação do trabalho.',
+  'でも、本音が出る場所でもあります。|de-mo, rron-ne ga de-ru ba-xo de mo a-ri-mass|Mas é também onde sai o que se pensa de verdade.',
+  'まず、全員の飲み物が来るまで待ちます。|ma-zu, zen-in no no-mi-mo-no ga ku-ru ma-de ma-txi-mass|Primeiro, espera-se até todos terem bebida.',
+  'そして「乾杯」と言って、始めます。|so-xi-te kam-pai to i-te, rra-ji-me-mass|Depois diz-se "kanpai" e começa-se.',
+  '自分でお酒を注いではいけません。|ji-bun de o-sa-ke o tsu-i-de ua i-ke-ma-sen|Não se serve bebida a si próprio.',
+  '隣の人に注ぎます。隣の人が自分に注いでくれます。|to-na-ri no rri-to ni tsu-gui-mass. to-na-ri no rri-to ga ji-bun ni tsu-i-de ku-re-mass|Serve-se ao vizinho. O vizinho serve-nos a nós.',
+  'これは小さいことですが、大切なことです。|ko-re ua txí-sai ko-to dess ga, tai-se-tsu na ko-to dess|É uma coisa pequena, mas importante.',
+  '料理はみんなで分けます。|rió-ri ua mín-na de ua-ke-mass|A comida partilha-se.',
+  '自分の皿だけ見ている人は、少し冷たく見えます。|ji-bun no sa-ra da-ke mi-te i-ru rri-to ua, su-ko-xi tsu-me-ta-ku mi-e-mass|Quem só olha para o próprio prato parece um pouco frio.',
+  '最後に、お会計は割り勘が普通です。|sai-go ni, o-kai-kê ua ua-ri-kan ga fu-tsú dess|No fim, costuma rachar-se a conta.',
+  'でも、上司がいる場合は、上司が払うことが多いです。|de-mo, jô-xi ga i-ru ba-ai ua, jô-xi ga rra-ra-u ko-to ga ôi dess|Mas se houver um chefe, é ele que paga, na maioria das vezes.',
+  '帰るとき、「お疲れ様でした」と言います。|ka-e-ru to-ki, o-tsu-ka-re-sa-ma de-xi-ta to ii-mass|Ao sair, diz-se "otsukaresama deshita".',
+  'これは「ありがとう」より大事な言葉です。|ko-re ua a-ri-ga-tô io-ri dai-ji na ko-to-ba dess|É uma palavra mais importante do que "obrigado".'],
+ ['飲み会|no-mi-kai|jantar de copos','ただの|ta-da no|mero, simples','続き|tsu-zu-ki|continuação',
+  '本音|rron-ne|o que se pensa de verdade','全員|zen-in|toda a gente','乾杯|kam-pai|saúde (brinde)',
+  '注ぐ|tsu-gu|servir (bebida)','隣|to-na-ri|do lado','分ける|ua-ke-ru|repartir',
+  '冷たい|tsu-me-tai|frio (de pessoa)','割り勘|ua-ri-kan|rachar a conta','上司|jô-xi|superior hierárquico',
+  'お疲れ様|o-tsu-ka-re-sa-ma|bom trabalho (fórmula)'],
+ 'O par <b>本音 / 建前</b> é a chave da sociedade japonesa: o que se pensa e o que se diz. O izakaya é o sítio socialmente autorizado para o <i>honne</i> sair — inclusive para um subordinado dizer ao chefe o que pensa, e no dia seguinte ninguém fala nisso. Não é hipocrisia; é uma válvula com regras.'),
+
+Tx('ja-clinica','B2','診察室にて — do outro lado da secretária',
+ 'Escrito para ti. A consulta em japonês, com o vocabulário dos dois lados.',
+ ['「どうされましたか。」|dô sa-re-má-xi-ta ká|"O que o traz cá?"',
+  '「三日前から、お腹が痛くて……。」|mi-ka má-e ka-ra, o-na-ka ga i-ta-ku-te|"Há três dias que me dói a barriga..."',
+  '「どのあたりが痛みますか。」|do-no a-ta-ri ga i-ta-mi-mass ká|"Em que zona dói?"',
+  '「このへんです。しくしくする感じです。」|ko-no rren dess. xi-ku-xi-ku su-ru kan-ji dess|"Por aqui. É uma dor surda e constante."',
+  '「食事とは関係ありますか。」|xo-ku-ji to ua kan-kê a-ri-mass ká|"Tem relação com as refeições?"',
+  '「食べた後のほうがひどいです。」|ta-be-ta a-to no rrô ga rri-dói dess|"É pior depois de comer."',
+  '「熱はありますか。」|ne-tsu ua a-ri-mass ká|"Tem febre?"',
+  '「昨日は三十七度五分ありました。」|ki-nô ua san-jú-xi-txi-do go-bu a-ri-má-xi-ta|"Ontem tinha 37,5."',
+  '「吐き気は。」|rra-ki-ke ua|"E náuseas?"',
+  '「少しあります。食欲もありません。」|su-ko-xi a-ri-mass. xo-ku-io-ku mo a-ri-ma-sen|"Um pouco. Também não tenho apetite."',
+  '「お薬は何か飲んでいますか。」|o-ku-su-ri ua na-ni ka non-de i-mass ká|"Está a tomar algum medicamento?"',
+  '「市販の胃薬を飲みました。」|xi-rran no i-ia-ku o no-mi-má-xi-ta|"Tomei um remédio de estômago de farmácia."',
+  '「アレルギーはありますか。」|a-re-ru-guí ua a-ri-mass ká|"Tem alergias?"',
+  '「特にありません。」|to-ku ni a-ri-ma-sen|"Nada de especial."',
+  '「では、お腹を診せてください。横になってください。」|de-ua, o-na-ka o mi-se-te ku-da-sái. io-ko ni ná-te ku-da-sái|"Então mostre-me a barriga. Deite-se, por favor."',
+  '「血液検査をしましょう。結果は三十分ほどで出ます。」|ke-tsu-é-ki ken-sa o xi-ma-xô. ké-ka ua san-jú-pun rro-do de de-mass|"Vamos fazer análises. O resultado sai em cerca de 30 minutos."',
+  '「大したことないと思いますが、念のため。」|tai-xi-ta ko-to nai to o-moi-mass ga, nen no ta-me|"Acho que não é nada de grave, mas por precaução."'],
+ ['どうされましたか|dô sa-re-má-xi-ta ká|o que aconteceu (honorífico)',
+  'あたり|a-ta-ri|zona, por volta de','痛む|i-ta-mu|doer','しくしく|xi-ku-xi-ku|dor surda contínua',
+  '関係|kan-kê|relação','食欲|xo-ku-io-ku|apetite','市販|xi-rran|de venda livre',
+  '胃薬|i-ia-ku|remédio para o estômago','診る|mi-ru|examinar (médico)',
+  '横になる|io-ko ni na-ru|deitar-se','血液検査|ke-tsu-é-ki ken-sa|análise ao sangue',
+  '結果|ké-ka|resultado','大したこと|tai-xi-ta ko-to|coisa de monta',
+  '念のため|nen no ta-me|por precaução'],
+ 'Repara no <b>しくしく</b>. O japonês descreve a dor com onomatopeias e <i>é assim que o doente fala</i>: <b>ズキズキ</b> latejante, <b>チクチク</b> picadas, <b>キリキリ</b> em cólica, <b>ガンガン</b> martelada. Saber estas quatro vale mais, numa anamnese, do que todo o vocabulário técnico. E nota o <i>診る</i> — kanji diferente de 見る, exclusivo do exame médico.'),
+
+Tx('ja-jikan','B2','時間について — por que razão os comboios chegam a horas',
+ 'Um texto sobre o tempo, o trabalho e o preço de ambos.',
+ ['日本の電車が正確なのは、有名な話です。|ni-rron no den-xa ga sê-ka-ku na no ua, iú-mê na rra-na-xi dess|É sabido que os comboios japoneses são pontuais.',
+  '平均の遅れは、一分以下だと言われています。|rrê-kin no o-ku-re ua, i-pun i-ka da to i-ua-re-te i-mass|Diz-se que o atraso médio é inferior a um minuto.',
+  '二〇一七年、ある列車が二十秒早く出発しました。|ni-sen-jú-na-na-nen, a-ru ré-xa ga ni-jú-bió rra-ia-ku xu-pa-tsu xi-má-xi-ta|Em 2017, um comboio partiu 20 segundos mais cedo.',
+  '鉄道会社は、正式に謝罪しました。|te-tsu-dô gai-xa ua, sê-xi-ki ni xa-zai xi-má-xi-ta|A empresa pediu desculpa formalmente.',
+  '外国では、このニュースは冗談のように扱われました。|gai-ko-ku de ua, ko-no niú-su ua jô-dan no iô ni a-tsu-ka-ua-re-má-xi-ta|No estrangeiro, a notícia foi tratada como piada.',
+  'しかし、日本ではそうではありません。|xi-ka-xi, ni-rron de ua sô de ua a-ri-ma-sen|No Japão, porém, não é assim.',
+  '時間を守ることは、相手への敬意だと考えられています。|ji-kan o ma-mo-ru ko-to ua, ai-te e no kê-i da to kan-ga-e-ra-re-te i-mass|Cumprir o horário é visto como respeito pelo outro.',
+  '遅れることは、相手の時間を奪うことです。|o-ku-re-ru ko-to ua, ai-te no ji-kan o u-ba-u ko-to dess|Atrasar-se é roubar o tempo do outro.',
+  'ただし、この考え方には代償もあります。|ta-da-xi, ko-no kan-ga-e-ka-ta ni ua dai-xô mo a-ri-mass|No entanto, esta forma de pensar tem um preço.',
+  '運転士の負担は非常に大きいです。|un-ten-xi no fu-tan ua rri-jô ni ô-kii dess|A pressão sobre os maquinistas é enorme.',
+  '過労死という言葉が生まれたのも、日本です。|ka-rô-xi to iu ko-to-ba ga u-ma-re-ta no mo, ni-rron dess|Foi também no Japão que nasceu a palavra "karoshi".',
+  '働きすぎで亡くなる人が、今でも年に数百人います。|rra-ta-ra-ki-su-gui de na-ku-na-ru rri-to ga, i-ma de mo to-xi ni sú-ria-ku-nin i-mass|Ainda hoje morrem centenas de pessoas por ano de excesso de trabalho.',
+  '正確さと人間らしさ。|sê-ka-ku-sa to nin-guen-ra-xi-sa|Precisão e humanidade.',
+  'その間のどこかに、答えがあるのかもしれません。|so-no ai-da no dó-ko ka ni, ko-ta-e ga a-ru no ka-mo xi-re-ma-sen|Talvez a resposta esteja algures entre as duas.'],
+ ['正確|sê-ka-ku|exato, pontual','平均|rrê-kin|média','以下|i-ka|abaixo de',
+  '列車|ré-xa|comboio (formal)','正式に|sê-xi-ki ni|formalmente','謝罪|xa-zai|pedido de desculpa',
+  '冗談|jô-dan|piada','扱う|a-tsu-ka-u|tratar, lidar com','守る|ma-mo-ru|cumprir, proteger',
+  '敬意|kê-i|respeito','奪う|u-ba-u|roubar, tirar','代償|dai-xô|preço a pagar',
+  '負担|fu-tan|carga, ónus','過労死|ka-rô-xi|morte por excesso de trabalho',
+  '亡くなる|na-ku-na-ru|falecer (eufemismo)'],
+ 'Gramaticalmente, este texto é um curso de B2 inteiro: <b>passivas</b> (言われています, 考えられています, 扱われました), <b>nominalização com の e こと</b>, <b>〜という</b> para definir, e <b>かもしれません</b> para não afirmar. É assim que se escreve japonês formal. E 亡くなる em vez de 死ぬ — a língua evita a palavra directa para a morte, como nós.'),
+
+Tx('ja-aware','C1','もののあはれ — a melancolia das coisas',
+ 'Prosa de ensaio. Denso, lento, e o mais japonês que há.',
+ ['春、桜が咲きます。|rra-ru, sa-ku-ra ga sa-ki-mass|Na primavera, as cerejeiras florescem.',
+  '一週間ほどで、散ってしまいます。|i-xú-kan rro-do de, txí-te xi-mai-mass|Em cerca de uma semana, caem.',
+  '日本人がこの花を愛するのは、美しいからだけではありません。|ni-rron-jin ga ko-no rra-na o ai-su-ru no ua, u-tsu-ku-xíi ka-ra da-ke de ua a-ri-ma-sen|Os japoneses não amam esta flor só por ser bela.',
+  '短いからです。|mi-ji-kai ka-ra dess|É por ser breve.',
+  '咲いた瞬間から、終わりが始まっています。|sai-ta xun-kan ka-ra, o-ua-ri ga rra-ji-má-te i-mass|Desde o instante em que abre, o fim já começou.',
+  'それを知りながら見るとき、心が動きます。|so-re o xi-ri-na-ga-ra mi-ru to-ki, ko-ko-ro ga u-go-ki-mass|Vê-la sabendo disso é o que move o coração.',
+  'この感覚を、本居宣長は「もののあはれ」と呼びました。|ko-no kan-ka-ku o, mo-to-ó-ri no-ri-na-ga ua mo-no no a-ua-re to io-bi-má-xi-ta|Motoori Norinaga chamou a esta sensação "mono no aware".',
+  '訳すのは難しい言葉です。|ia-ku-su no ua mu-zu-ka-xíi ko-to-ba dess|É uma palavra difícil de traduzir.',
+  '「物事の哀しみ」でもあり、「しみじみとした感動」でもあります。|mo-no-go-to no ka-na-xi-mi de mo a-ri, xi-mi-ji-mi to xi-ta kan-dô de mo a-ri-mass|É "a tristeza das coisas", e é também "a emoção funda e calma".',
+  '悲しみではなく、むしろ、受け入れることに近いでしょう。|ka-na-xi-mi de ua na-ku, mu-xi-ro, u-ke-i-re-ru ko-to ni txi-kai de-xô|Não é mágoa; está mais perto da aceitação.',
+  '西洋の美は、永遠を目指してきました。|sê-iô no bi ua, ê-en o me-za-xi-te ki-má-xi-ta|A beleza ocidental procurou sempre o eterno.',
+  '大理石、青銅、残るもの。|dai-ri-sé-ki, sê-dô, no-ko-ru mo-no|Mármore, bronze, aquilo que fica.',
+  '日本の美は、消えるものの側に立ちました。|ni-rron no bi ua, ki-e-ru mo-no no ga-ua ni ta-txi-má-xi-ta|A beleza japonesa pôs-se do lado do que desaparece.',
+  '木、紙、季節。|ki, ka-mi, ki-se-tsu|Madeira, papel, as estações.',
+  '伊勢神宮は、二十年ごとに建て替えられます。|i-se jin-gú ua, ni-jú-nen go-to ni ta-te-ka-e-ra-re-mass|O santuário de Ise é reconstruído de vinte em vinte anos.',
+  '千三百年、そうしてきました。|sen-sam-bia-ku-nen, sô xi-te ki-má-xi-ta|Há mil e trezentos anos que é assim.',
+  '建物は新しく、伝統は古い。|ta-te-mo-no ua a-ta-ra-xi-ku, den-tô ua fu-rui|O edifício é novo; a tradição é antiga.',
+  '永遠とは、残ることではなく、繰り返すことなのかもしれません。|ê-en to ua, no-ko-ru ko-to de ua na-ku, ku-ri-ka-e-su ko-to na no ka-mo xi-re-ma-sen|Talvez a eternidade não seja permanecer, mas repetir-se.'],
+ ['咲く|sa-ku|florescer','散る|txi-ru|cair (pétalas)','瞬間|xun-kan|instante',
+  '〜ながら|na-ga-ra|enquanto, ao mesmo tempo que','感覚|kan-ka-ku|sensação',
+  '訳す|ia-ku-su|traduzir','哀しみ|ka-na-xi-mi|tristeza (grafia literária)',
+  'しみじみ|xi-mi-ji-mi|funda e calmamente','むしろ|mu-xi-ro|antes pelo contrário',
+  '受け入れる|u-ke-i-re-ru|aceitar','西洋|sê-iô|Ocidente','永遠|ê-en|eternidade',
+  '目指す|me-za-su|visar','大理石|dai-ri-sé-ki|mármore','青銅|sê-dô|bronze',
+  '消える|ki-e-ru|desaparecer','建て替える|ta-te-ka-e-ru|reconstruir',
+  '繰り返す|ku-ri-ka-e-su|repetir'],
+ 'Para escreveres, isto é o mais útil do curso todo. Repara na construção das frases: curtas, nominais, muitas sem verbo — <i>木、紙、季節。</i> O japonês literário vive de justaposição, não de conjunções. E <b>〜のではなく、〜</b> (não é X, mas Y) é a figura central do ensaio japonês. Rouba-a.'),
+
+Tx('ja-tatemae','C1','建前と本音 — a arquitectura do não dito',
+ 'O texto que explica por que razão nunca vais ouvir um "não" directo.',
+ ['日本語には、断るための言葉がほとんどありません。|ni-rron-go ni ua, ko-to-ua-ru ta-me no ko-to-ba ga rro-ton-do a-ri-ma-sen|Em japonês quase não há palavras para recusar.',
+  '正確に言えば、あるのですが、使われません。|sê-ka-ku ni i-e-ba, a-ru no dess ga, tsu-ka-ua-re-ma-sen|Para ser exato, existem, mas não se usam.',
+  '「いいえ」は、文法の中にしか住んでいないような言葉です。|íi-e ua, bun-pô no na-ka ni xi-ka sun-de i-nai iô na ko-to-ba dess|"Iie" é uma palavra que parece viver apenas dentro da gramática.',
+  'かわりに、文を途中でやめます。|ka-ua-ri ni, bun o to-txú de ia-me-mass|Em vez disso, deixa-se a frase a meio.',
+  '「ちょっと……」|tchó-to|"É que..."',
+  'この三文字で、すべてが伝わります。|ko-no san-mo-ji de, su-be-te ga tsu-ta-ua-ri-mass|Com estas três sílabas, transmite-se tudo.',
+  '外国人は、これを曖昧だと言います。|gai-ko-ku-jin ua, ko-re o ai-mai da to ii-mass|Os estrangeiros chamam a isto ambiguidade.',
+  'しかし、曖昧なのは言葉だけで、意味は明確です。|xi-ka-xi, ai-mai na no ua ko-to-ba da-ke de, i-mi ua mê-ka-ku dess|Mas o ambíguo é só a palavra; o sentido é claríssimo.',
+  '聞き手が意味を完成させる、という仕組みです。|ki-ki-te ga i-mi o kan-sê sa-se-ru, to iu xi-ku-mi dess|O mecanismo é este: quem ouve é que completa o sentido.',
+  'これを「空気を読む」と言います。|ko-re o kú-ki o io-mu to ii-mass|A isto chama-se "ler o ar".',
+  '読めない人は、「KY」と呼ばれます。|io-me-nai rri-to ua, kê-uai to io-ba-re-mass|Quem não consegue é chamado "KY".',
+  '建前は嘘ではありません。|ta-te-ma-e ua u-so de ua a-ri-ma-sen|O tatemae não é mentira.',
+  '相手を傷つけないための、共同の作業です。|ai-te o ki-zu-tsu-ke-nai ta-me no, kió-dô no sa-guiô dess|É um trabalho conjunto para não ferir o outro.',
+  '西洋では、正直さが思いやりより上に置かれます。|sê-iô de ua, xô-ji-ki-sa ga o-moi-ia-ri io-ri u-e ni o-ka-re-mass|No Ocidente, a franqueza é posta acima da consideração.',
+  '日本では、逆のことが多いのです。|ni-rron de ua, guia-ku no ko-to ga ôi no dess|No Japão, muitas vezes é o contrário.',
+  'どちらが正しいかという問題ではありません。|do-txi-ra ga ta-da-xíi ka to iu mon-dai de ua a-ri-ma-sen|Não é uma questão de qual está certo.',
+  '何を守ろうとしているか、の違いです。|na-ni o ma-mo-rô to xi-te i-ru ka, no txi-gai dess|É uma diferença no que cada um tenta proteger.'],
+ ['断る|ko-to-ua-ru|recusar','正確に言えば|sê-ka-ku ni i-e-ba|a ser exato',
+  '文法|bun-pô|gramática','〜しか〜ない|xi-ka nai|apenas, só (com negativa)',
+  'かわりに|ka-ua-ri ni|em vez disso','途中|to-txú|a meio','伝わる|tsu-tsa-ua-ru|ser transmitido',
+  '曖昧|ai-mai|ambíguo','明確|mê-ka-ku|inequívoco','聞き手|ki-ki-te|o ouvinte',
+  '完成|kan-sê|completar','仕組み|xi-ku-mi|mecanismo','空気を読む|kú-ki o io-mu|ler o ambiente',
+  '傷つける|ki-zu-tsu-ke-ru|ferir','共同|kió-dô|conjunto','思いやり|o-moi-ia-ri|consideração pelo outro',
+  '逆|guia-ku|o inverso'],
+ '<b>KY</b> é abreviatura de <i>kūki yomenai</i> — "não lê o ar". É um insulto real e moderno. E repara na última frase: <i>何を守ろうとしているか、の違いです</i> — uma pergunta inteira nominalizada e usada como sujeito, com uma vírgula a segurar a pausa. É um recurso muito japonês e muito elegante; se o souberes usar, escreves ao nível de um nativo culto.')
+];
+})();
+
+</script>
+<script>
 /* Coreano. Pronúncia para ouvido português.
    ó = ㅓ (aberto, lábios relaxados); ô = ㅗ (fechado, redondo); ü = ㅡ (sorriso + u). */
 window.LANG_KO={
@@ -4911,6 +5151,217 @@ S('A2 · Lazer e cultura',[
 
 </script>
 <script>
+/* Leitura graduada em russo. */
+(function(){
+function Tx(id,lvl,titulo,intro,frases,gloss,nota){
+ return {id:id,lvl:lvl,titulo:titulo,intro:intro,
+  frases:frases.map(function(r){var a=r.split('|');return{j:a[0],p:a[1],t:a[2]};}),
+  gloss:gloss.map(function(r){var a=r.split('|');return{w:a[0],p:a[1],t:a[2]};}),
+  nota:nota||''};
+}
+window.LANG_RU.textos=[
+
+Tx('ru-metro','A2','Московское метро',
+ 'Começa por aqui. Frases curtas, presente, e vocabulário que usas no primeiro dia.',
+ ['Московское метро — очень красивое.|mas-KÓF-ska-ie mi-TRÔ ótchin kra-SÍ-va-ie|O metro de Moscovo é muito bonito.',
+  'Станции похожи на дворцы.|STÁN-tsi-i pa-RRÓ-ji na dvar-TSÝ|As estações parecem palácios.',
+  'Там есть мрамор, мозаика и люстры.|tam iest MRÁ-mar, ma-ZÁ-i-ka i LIÚS-try|Há mármore, mosaicos e lustres.',
+  'Метро открыли в тысяча девятьсот тридцать пятом году.|mi-TRÔ at-KRÝ-li f TÝ-si-tcha di-vit-SÓT TRÍ-tsat PIÁ-tam ga-DÚ|O metro foi inaugurado em 1935.',
+  'Поезда ходят очень часто.|pa-iez-DÁ RRÓ-dit ótchin TCHÁS-ta|Os comboios passam com muita frequência.',
+  'Обычно надо ждать меньше двух минут.|a-BÝTCH-na NÁ-da jdat MIÉN-xi dvurr mi-NÚT|Normalmente espera-se menos de dois minutos.',
+  'Нужно купить карту «Тройка».|NÚJ-na ku-PÍT KÁR-tu TRÓI-ka|É preciso comprar o cartão "Troika".',
+  'Эскалаторы очень длинные и быстрые.|es-ka-LÁ-ta-ry ótchin DLÍN-ny-ie i BÝS-try-ie|As escadas rolantes são muito longas e rápidas.',
+  'Стойте справа, проходите слева.|STÓI-tchi SPRÁ-va, pra-rra-DÍ-tchi SLIÉ-va|Fique à direita, passe pela esquerda.',
+  'В вагоне голос говорит название станции.|v va-GÓ-ni GÓ-las ga-va-RÍT naz-VÁ-ni-ie STÁN-tsi-i|Na carruagem, uma voz diz o nome da estação.',
+  'Мужской голос — в центр, женский — из центра.|mux-KÓI GÓ-las f tsentr, JÉNS-kii is TSÉN-tra|Voz masculina para o centro, feminina para fora.',
+  'Это помогает, если вы не читаете по-русски.|É-ta pa-ma-GÁ-it, IÉS-li vy ni tchi-TÁ-i-tchi pa-RÚS-ki|Isto ajuda, se não lê russo.'],
+ ['станция|STÁN-tsi-ia|estação','похожий на|pa-RRÓ-jii na|parecido com','дворец|dva-RIÉTS|palácio',
+  'мрамор|MRÁ-mar|mármore','открыть|at-KRÝT|abrir, inaugurar','ходить|rra-DÍT|andar, circular',
+  'ждать|jdat|esperar','нужно|NÚJ-na|é preciso','справа|SPRÁ-va|à direita',
+  'слева|SLIÉ-va|à esquerda','вагон|va-GÓN|carruagem','название|naz-VÁ-ni-ie|nome, designação'],
+ 'O truque das vozes é real e é a melhor ajuda que um estrangeiro tem: <b>voz de homem</b> significa que vais em direção ao centro, <b>voz de mulher</b> que vais para fora. Nas linhas circulares, homem = sentido horário. E repara em <i>в тысяча девятьсот тридцать пятом году</i> — as datas em russo vão no prepositivo e são sempre um bocado de ginástica.'),
+
+Tx('ru-banya','A2','Баня',
+ 'O equivalente russo do onsen. E a instituição social mais importante do país.',
+ ['Баня — это не просто душ.|BÁ-nia É-ta ni PRÓS-ta dux|A banya não é um simples duche.',
+  'Это место, где люди разговаривают.|É-ta MIÉS-ta, gdie LIÚ-di raz-ga-VÁ-ri-va-iut|É um lugar onde as pessoas conversam.',
+  'Сначала вы сидите в парилке.|sna-TCHÁ-la vy si-DÍ-tchi f pa-RÍL-ki|Primeiro fica-se na sala de vapor.',
+  'Там очень жарко, около восьмидесяти градусов.|tam ótchin JÁR-ka, Ó-ka-la vas-mi-DIÉ-si-tchi GRÁ-du-saf|Está muito quente, cerca de 80 graus.',
+  'Потом вас бьют веником.|pa-TÓM vas biut VIÉ-ni-kam|Depois batem-lhe com um molho de ramos.',
+  'Это звучит странно, но это приятно.|É-ta zvu-TCHÍT STRÁN-na, no É-ta pri-IÁT-na|Soa estranho, mas é agradável.',
+  'Веник — это берёзовые ветки.|VIÉ-nik É-ta bi-RIÔ-za-vy-ie VIÉT-ki|O "venik" são ramos de bétula.',
+  'Он улучшает кровообращение.|on u-lu-TCHÁ-it kra-va-ab-ra-XÉ-ni-ie|Melhora a circulação.',
+  'После парилки — в холодную воду.|PÓS-li pa-RÍL-ki f rra-LÓD-nu-iu VÓ-du|Depois da sala de vapor, para a água fria.',
+  'Зимой некоторые прыгают в снег.|zi-MÓI NIÉ-ka-ta-ry-ie PRÝ-ga-iut f snek|No inverno, alguns saltam para a neve.',
+  'Потом пьют чай и отдыхают.|pa-TÓM piut tchai i ad-dy-RRÁ-iut|Depois bebem chá e descansam.',
+  'И повторяют всё три или четыре раза.|i paf-ta-RIÁ-iut fsio tri Í-li tchi-TÝ-ri RÁ-za|E repetem tudo três ou quatro vezes.',
+  'Говорят: «С лёгким паром!»|ga-va-RIÁT s LIÔRR-kim PÁ-ram|Diz-se: "Com vapor leve!"',
+  'Это пожелание после бани.|É-ta pa-ji-LÁ-ni-ie PÓS-li BÁ-ni|É o que se deseja a alguém depois da banya.'],
+ ['просто|PRÓS-ta|simplesmente','разговаривать|raz-ga-VÁ-ri-vat|conversar',
+  'парилка|pa-RÍL-ka|sala de vapor','жарко|JÁR-ka|está calor','градус|GRÁ-dus|grau',
+  'бить|bit|bater','веник|VIÉ-nik|molho de ramos','звучать|zvu-TCHÁT|soar',
+  'приятно|pri-IÁT-na|agradável','берёза|bi-RIÔ-za|bétula','улучшать|u-lu-TCHÁT|melhorar',
+  'кровообращение|kra-va-ab-ra-XÉ-ni-ie|circulação sanguínea','прыгать|PRÝ-gat|saltar',
+  'повторять|paf-ta-RIÁT|repetir','пожелание|pa-ji-LÁ-ni-ie|voto, desejo'],
+ '<b>С лёгким паром!</b> é intraduzível e obrigatório. Diz-se a quem acabou de sair do banho — na banya, mas também a quem saiu do duche em casa. Se o disseres a um russo, ele vai olhar para ti de outra maneira. E repara em <i>вас бьют</i>: terceira pessoa do plural sem sujeito é como o russo faz o impessoal — "batem-lhe", sem dizer quem.'),
+
+Tx('ru-taxi','B1','Разговор в такси',
+ 'Conversa real, com o registo coloquial que vais mesmo ouvir.',
+ ['— Куда едем?|ku-DÁ IÉ-dim|— Para onde vamos?',
+  '— На Невский, пожалуйста.|na NIÉFS-kii pa-JÁ-lus-ta|— Para a Nevsky, por favor.',
+  '— Откуда вы? Акцент интересный.|at-KÚ-da vy? ak-TSÉNT in-tchi-RIÉS-nyi|— De onde é? Tem um sotaque interessante.',
+  '— Из Бразилии.|iz bra-ZÍ-li-i|— Do Brasil.',
+  '— Серьёзно? Далеко вас занесло.|si-RIÔZ-na? da-li-KÓ vas za-nis-LÓ|— A sério? Veio parar longe.',
+  '— Да, давно хотел приехать.|da, dav-NÓ rra-TCHÉL pri-IÉ-rrat|— Sim, há muito que queria vir.',
+  '— И как вам Питер?|i kak vam PÍ-tchir|— E que tal Petersburgo?',
+  '— Очень красиво. Но холодно.|ótchin kra-SÍ-va. no RRÓ-lad-na|— Muito bonito. Mas frio.',
+  '— Это ещё не холодно. Вот в январе — холодно.|É-ta i-XIÔ ni RRÓ-lad-na. vot v yn-va-RIÉ RRÓ-lad-na|— Isto ainda não é frio. Em janeiro, sim.',
+  '— Вы здесь родились?|vy zdies ra-DÍ-lis|— Nasceu aqui?',
+  '— Всю жизнь. Сорок два года.|fsiu jyzn. SÓ-rak dva GÓ-da|— A vida toda. Quarenta e dois anos.',
+  '— А чем занимаетесь, кроме такси?|a tchem za-ni-MÁ-i-tchis, KRÓ-mi tak-SÍ|— E faz o quê, além de táxi?',
+  '— Инженер я. Был инженером.|in-ji-NIÉR ia. byl in-ji-NIÉ-ram|— Sou engenheiro. Era engenheiro.',
+  '— А почему перестали?|a pa-tchi-MÚ pi-ris-TÁ-li|— E porque deixou?',
+  '— Долгая история. Приехали.|DÓL-ga-ia is-TÓ-ri-ia. pri-IÉ-rra-li|— É uma longa história. Chegámos.'],
+ ['куда|ku-DÁ|para onde','акцент|ak-TSÉNT|sotaque','серьёзно|si-RIÔZ-na|a sério',
+  'занести|za-nis-TCHÍ|levar, atirar para','давно|dav-NÓ|há muito tempo',
+  'приехать|pri-IÉ-rrat|chegar, vir','Питер|PÍ-tchir|Petersburgo (coloquial)',
+  'родиться|ra-DÍT-sia|nascer','всю жизнь|fsiu jyzn|a vida toda',
+  'заниматься|za-ni-MÁT-sia|ocupar-se de','кроме|KRÓ-mi|além de',
+  'перестать|pi-ris-TÁT|deixar de'],
+ 'Três marcas de russo falado a reter. <b>Питер</b> é como toda a gente chama São Petersburgo. <b>Инженер я</b> — o sujeito atirado para o fim, para dar ênfase; faz-se constantemente e nunca vem nos manuais. E <b>Долгая история</b> dito a fechar a conversa: é o equivalente russo de "deixa lá". Repara também que ele passa de <i>был инженером</i> (instrumental) — a profissão no passado leva sempre instrumental.'),
+
+Tx('ru-gost','B1','В гостях',
+ 'Se um russo te convidar para casa, isto é o que vai acontecer.',
+ ['Если вас пригласили в гости, не приходите с пустыми руками.|IÉS-li vas pri-gla-SÍ-li v GÓS-tchi, ni pri-rra-DÍ-tchi s pus-TÝ-mi ru-KÁ-mi|Se o convidaram para ir a casa, não chegue de mãos vazias.',
+  'Торт, конфеты или вино — этого достаточно.|tort, kan-FIÉ-ty Í-li vi-NÓ É-ta-va das-TÁ-tatch-na|Um bolo, bombons ou vinho chegam.',
+  'Цветы тоже можно, но только нечётное количество.|tsvi-TÝ TÓ-ji MÓJ-na, no TÓL-ka ni-TCHÔT-na-ie ka-LÍ-tchist-va|Flores também, mas só em número ímpar.',
+  'Чётное число цветов несут на похороны.|TCHÔT-na-ie tchis-LÓ tsvi-TÓF ni-SÚT na PÓ-rra-ra-ny|Número par de flores leva-se a funerais.',
+  'У двери снимите обувь.|u DVIÉ-ri sni-MÍ-tchi Ó-buf|À porta, tire os sapatos.',
+  'Вам дадут тапочки.|vam da-DÚT TÁ-patch-ki|Vão dar-lhe chinelos.',
+  'Это не предложение, это правило.|É-ta ni prid-la-JÉ-ni-ie, É-ta PRÁ-vi-la|Não é uma sugestão, é uma regra.',
+  'Стол будет полный. Очень полный.|stol BÚ-dit PÓL-nyi. ótchin PÓL-nyi|A mesa vai estar cheia. Muito cheia.',
+  'Вас будут уговаривать есть ещё.|vas BÚ-dut u-ga-VÁ-ri-vat iest i-XIÔ|Vão insistir para comer mais.',
+  'Отказаться один раз — нормально.|at-ka-ZÁT-sia a-DÍN ras nar-MÁL-na|Recusar uma vez é normal.',
+  'Отказаться три раза — тоже нормально, но будут обижаться.|at-ka-ZÁT-sia tri RÁ-za TÓ-ji nar-MÁL-na, no BÚ-dut a-bi-JÁT-sia|Recusar três vezes também, mas vão ficar magoados.',
+  'Если наливают — не отказывайтесь сразу.|IÉS-li na-li-VÁ-iut ni at-KÁ-zy-vai-tchis SRÁ-zu|Se lhe servirem bebida, não recuse logo.',
+  'Будет тост. Потом ещё один.|BÚ-dit tost. pa-TÓM i-XIÔ a-DÍN|Haverá um brinde. Depois outro.',
+  'Третий тост пьют молча, стоя.|TRIÉ-tchii tost piut MÓL-tcha, STÓ-ia|O terceiro brinde bebe-se em silêncio, de pé.',
+  'Он за тех, кого нет.|on za tchiérr, ka-VÓ niet|É pelos que já não estão.'],
+ ['пригласить|pri-gla-SÍT|convidar','в гости|v GÓS-tchi|a casa de alguém',
+  'пустой|pus-TÓI|vazio','достаточно|das-TÁ-tatch-na|basta','нечётный|ni-TCHÔT-nyi|ímpar',
+  'чётный|TCHÔT-nyi|par','похороны|PÓ-rra-ra-ny|funeral','снять|sniat|tirar',
+  'тапочки|TÁ-patch-ki|chinelos de casa','уговаривать|u-ga-VÁ-ri-vat|insistir, persuadir',
+  'отказаться|at-ka-ZÁT-sia|recusar','обижаться|a-bi-JÁT-sia|ficar magoado',
+  'наливать|na-li-VÁT|servir (bebida)','молча|MÓL-tcha|em silêncio','стоя|STÓ-ia|de pé'],
+ 'A regra das flores é levada muito a sério — <b>número par é para mortos</b>. Compra 3, 5 ou 7, nunca 2 ou 6. E o <b>terceiro brinde</b>: em qualquer mesa russa, bebe-se de pé e em silêncio pelos ausentes e pelos mortos. Não é folclore; é o momento mais sério da noite. Fica de pé e não digas nada.'),
+
+Tx('ru-priyom','B2','На приёме у врача',
+ 'Escrito para o teu lado da secretária. Os dois registos, técnico e de doente.',
+ ['— Проходите, садитесь. На что жалуетесь?|pra-rra-DÍ-tchi, sa-DÍ-tchis. na xto JÁ-lu-i-tchis|— Entre, sente-se. De que se queixa?',
+  '— Доктор, сердце давит. Уже неделю.|DÓK-tar, SIÉR-tsi DÁ-vit. u-JÉ ni-DIÉ-liu|— Doutor, sinto um aperto no peito. Já há uma semana.',
+  '— Давит или колет?|DÁ-vit Í-li KÓ-lit|— Aperta ou pica?',
+  '— Давит. Как будто камень положили.|DÁ-vit. kak BÚT-ta KÁ-min pa-la-JÝ-li|— Aperta. Como se me tivessem posto uma pedra.',
+  '— При нагрузке или в покое?|pri na-GRÚS-ki Í-li f pa-KÓ-ie|— Com esforço ou em repouso?',
+  '— Когда поднимаюсь по лестнице.|kag-DÁ pad-ni-MÁ-ius pa LIÉST-ni-tsi|— Quando subo escadas.',
+  '— А проходит, если остановиться?|a pra-RRÓ-dit, IÉS-li as-ta-na-VÍT-sia|— E passa, se parar?',
+  '— Да, минут через пять.|da, mi-NÚT TCHÉ-ris piat|— Sim, ao fim de uns cinco minutos.',
+  '— Одышка есть?|a-DÝX-ka iest|— Tem falta de ar?',
+  '— Есть немного. И потею.|iest ni-MNÓ-ga. i pa-TCHÉ-iu|— Um pouco. E transpiro.',
+  '— Курите?|KÚ-ri-tchi|— Fuma?',
+  '— Бросил. Три года назад.|BRÓ-sil. tri GÓ-da na-ZÁT|— Deixei. Há três anos.',
+  '— А до этого сколько?|a da É-ta-va SKÓL-ka|— E antes disso, quanto?',
+  '— Пачка в день. Лет двадцать.|PÁTCH-ka v dien. liet DVÁ-tsat|— Um maço por dia. Uns vinte anos.',
+  '— Давление меряли?|dav-LIÉ-ni-ie MIÉ-ri-li|— Já mediu a tensão?',
+  '— Говорили, высокое. Но я таблетки не пью.|ga-va-RÍ-li, vy-SÓ-ka-ie. no ia tab-LIÉT-ki ni piu|— Disseram-me que estava alta. Mas não tomo comprimidos.',
+  '— Так. Сделаем ЭКГ прямо сейчас.|tak. ZDIÉ-la-im e-ka-GUÉ PRIÁ-ma si-TCHÁS|— Certo. Vamos fazer um ECG já.',
+  '— Это серьёзно?|É-ta si-RIÔZ-na|— É grave?',
+  '— Проверим. Лучше перестраховаться.|pra-VIÉ-rim. LÚTCH-xi pi-ris-tra-rra-VÁT-sia|— Vamos verificar. Mais vale prevenir.'],
+ ['жаловаться|JÁ-la-vat-sia|queixar-se','давить|da-VÍT|apertar, comprimir',
+  'колоть|ka-LÓT|picar','как будто|kak BÚT-ta|como se','нагрузка|na-GRÚS-ka|esforço',
+  'покой|pa-KÓI|repouso','подниматься|pad-ni-MÁT-sia|subir','лестница|LIÉST-ni-tsa|escadas',
+  'проходить|pra-rra-DÍT|passar (sintoma)','одышка|a-DÝX-ka|dispneia','потеть|pa-TCHÉT|transpirar',
+  'бросить|BRÓ-sit|largar, deixar','пачка|PÁTCH-ka|maço','давление|dav-LIÉ-ni-ie|tensão arterial',
+  'мерить|MIÉ-rit|medir','проверить|pra-VIÉ-rit|verificar',
+  'перестраховаться|pi-ris-tra-rra-VÁT-sia|ir pelo seguro'],
+ 'Este é um quadro de angina de esforço clássico e o diálogo é o que ouvirias mesmo. Repara no registo do doente: <b>сердце давит</b>, <i>как будто камень положили</i> — nunca o termo técnico. E <b>Лет двадцать</b> com a ordem invertida significa "uns vinte anos" — inverter substantivo e número é como o russo diz "aproximadamente". Útil e completamente coloquial.'),
+
+Tx('ru-avos','B2','Авось',
+ 'Uma palavra, e metade da história de um país.',
+ ['Есть русское слово, которое трудно перевести.|iest RÚS-ka-ie SLÓ-va, ka-TÓ-ra-ie TRÚD-na pi-ri-vis-TCHÍ|Há uma palavra russa difícil de traduzir.',
+  'Авось.|a-VÓS|Avós.',
+  'Это надежда на то, что всё как-нибудь обойдётся.|É-ta na-DIÉJ-da na to, xto fsio kak-ni-BÚT a-bai-DIÔT-sia|É a esperança de que tudo se resolva de alguma maneira.',
+  'Без плана. Без усилий. Просто обойдётся.|bes PLÁ-na. bes u-SÍ-lii. PRÓS-ta a-bai-DIÔT-sia|Sem plano. Sem esforço. Simplesmente se resolve.',
+  '«Авось пронесёт» — говорят, когда рискуют.|a-VÓS pra-ni-SIÔT ga-va-RIÁT, kag-DÁ ris-KÚ-iut|"Avós pronesiot", diz-se ao correr um risco.',
+  'Историк Ключевский писал об этом ещё в девятнадцатом веке.|is-TÓ-rik kliu-TCHÉFS-kii pi-SÁL ab É-tam i-XIÔ v di-vit-NÁ-tsa-tam VIÉ-ki|O historiador Kliutchevsky escreveu sobre isto já no século XIX.',
+  'Он считал, что это связано с климатом.|on xi-TÁL, xto É-ta SVIÁ-za-na s KLÍ-ma-tam|Achava que estava ligado ao clima.',
+  'Короткое лето, долгая зима.|ka-RÓT-ka-ie LIÉ-ta, DÓL-ga-ia zi-MÁ|Verão curto, inverno longo.',
+  'Надо было успеть всё за три месяца.|NÁ-da BÝ-la us-PIÉT fsio za tri MIÉ-si-tsa|Era preciso fazer tudo em três meses.',
+  'Планировать было бесполезно — погода решала.|pla-NÍ-ra-vat BÝ-la bis-pa-LIÉZ-na — pa-GÓ-da ri-XÁ-la|Planear era inútil — o tempo decidia.',
+  'Отсюда — привычка работать рывками.|at-SIÚ-da pri-VÝTCH-ka ra-BÓ-tat ryf-KÁ-mi|Daí o hábito de trabalhar aos arrancos.',
+  'И вера в то, что в последний момент всё получится.|i VIÉ-ra f to, xto f pas-LIÉD-nii ma-MIÉNT fsio pa-LÚ-tchit-sia|E a fé em que, no último momento, tudo acabará por dar.',
+  'Иногда получается. В этом и проблема.|i-nag-DÁ pa-lu-TCHÁ-it-sia. v É-tam i pra-BLIÉ-ma|Às vezes dá. E é esse o problema.'],
+ ['перевести|pi-ri-vis-TCHÍ|traduzir','надежда|na-DIÉJ-da|esperança',
+  'как-нибудь|kak-ni-BÚT|de alguma maneira','обойтись|a-bai-TCHÍS|resolver-se, safar-se',
+  'усилие|u-SÍ-li-ie|esforço','пронести|pra-nis-TCHÍ|passar ao lado, escapar',
+  'рисковать|ris-ka-VÁT|arriscar','считать|xi-TÁT|considerar','связан с|SVIÁ-zan s|ligado a',
+  'успеть|us-PIÉT|conseguir a tempo','бесполезно|bis-pa-LIÉZ-na|inútil',
+  'отсюда|at-SIÚ-da|daí','привычка|pri-VÝTCH-ka|hábito','рывок|ry-VÓK|arranco',
+  'вера|VIÉ-ra|fé','получиться|pa-lu-TCHÍT-sia|dar certo'],
+ 'A última frase é o remate de um ensaio russo típico: <b>Иногда получается. В этом и проблема.</b> Curta, seca, irónica. O <b>и</b> ali não é "e" — é enfático, "é precisamente aí". Aprende esse <i>и</i>; é uma das coisas que mais distingue um estrangeiro fluente de um estrangeiro correto.'),
+
+Tx('ru-toska','C1','Тоска',
+ 'Nabokov disse que não havia palavra em inglês para isto. Lê devagar.',
+ ['«Ни одно слово английского языка не передаёт всех оттенков тоски».|ni ad-NÓ SLÓ-va an-GLÍIS-ka-va ia-zy-KÁ ni pi-ri-da-IÔT fsierr at-TCHÉN-kaf tas-KÍ|"Nenhuma palavra inglesa transmite todos os matizes de toská."',
+  'Так писал Набоков.|tak pi-SÁL na-BÓ-kaf|Assim escreveu Nabokov.',
+  'Он переводил «Евгения Онегина» и застрял на этом слове.|on pi-ri-va-DÍL iv-GUIÉ-ni-ia a-NIÉ-gui-na i zas-TRIÁL na É-tam SLÓ-vi|Traduzia o "Eugénio Onéguin" e encalhou nesta palavra.',
+  'Тоска — это не грусть.|tas-KÁ É-ta ni grust|Toská não é tristeza.',
+  'Грусть о чём-то. У тоски нет предмета.|grust a tchiom-ta. u tas-KÍ niet prid-MIÉ-ta|A tristeza é por alguma coisa. A toská não tem objecto.',
+  'Это боль души, которая не знает, о чём болит.|É-ta bol du-XÝ, ka-TÓ-ra-ia ni ZNÁ-it, a tchiom ba-LÍT|É uma dor da alma que não sabe do que dói.',
+  'В самом сильном смысле — это томление без причины.|f SÁ-mam SÍL-nam SMÝS-li É-ta tam-LIÉ-ni-ie bes pri-TCHÍ-ny|No sentido mais forte, é um anseio sem causa.',
+  'В более лёгком — скука, томление духа.|v BÓ-li-ie LIÔRR-kam SKÚ-ka, tam-LIÉ-ni-ie DÚ-rra|Num sentido mais leve, é tédio, langor do espírito.',
+  'Русская литература девятнадцатого века вся построена на этом.|RÚS-ka-ia li-tchi-ra-TÚ-ra di-vit-NÁ-tsa-ta-va VIÉ-ka fsia pas-TRÓ-i-na na É-tam|Toda a literatura russa do século XIX está construída sobre isto.',
+  'Онегин скучает. Печорин скучает. Обломов не встаёт с дивана.|a-NIÉ-guin sku-TCHÁ-it. pi-TCHÓ-rin sku-TCHÁ-it. ab-LÓ-maf ni vsta-IÔT z di-VÁ-na|Onéguin entedia-se. Pechorin entedia-se. Oblomov não se levanta do sofá.',
+  'Это не лень. Это тоска.|É-ta ni lien. É-ta tas-KÁ|Não é preguiça. É toská.',
+  'Португальская саудаде — её родственница, но не сестра.|par-tu-GÁLS-ka-ia sa-u-DÁ-di i-IÔ RÓTST-vi-ni-tsa, no ni sist-RÁ|A saudade portuguesa é prima dela, mas não irmã.',
+  'Саудаде помнит. Тоска не помнит ничего.|sa-u-DÁ-di PÓM-nit. tas-KÁ ni PÓM-nit ni-tchi-VÓ|A saudade lembra-se. A toská não se lembra de nada.',
+  'Саудаде смотрит назад. Тоска смотрит в окно.|sa-u-DÁ-di SMÓT-rit na-ZÁT. tas-KÁ SMÓT-rit v ak-NÓ|A saudade olha para trás. A toská olha pela janela.'],
+ ['передавать|pi-ri-da-VÁT|transmitir','оттенок|at-TCHÉ-nak|matiz','застрять|zas-TRIÁT|encalhar',
+  'предмет|prid-MIÉT|objecto','душа|du-XÁ|alma','болеть|ba-LIÉT|doer',
+  'томление|tam-LIÉ-ni-ie|langor, anseio','причина|pri-TCHÍ-na|causa','скука|SKÚ-ka|tédio',
+  'дух|durr|espírito','построен на|pas-TRÓ-in na|construído sobre','скучать|sku-TCHÁT|entediar-se, ter saudades',
+  'лень|lien|preguiça','родственница|RÓTST-vi-ni-tsa|parente (fem.)','помнить|PÓM-nit|lembrar-se'],
+ 'Nota a figura final: três frases curtas em paralelo, com o verbo repetido e o objecto trocado. <i>Саудаде смотрит назад. Тоска смотрит в окно.</i> É a construção mais eficaz da prosa russa — paralelismo seco, sem adjectivos, deixando o contraste trabalhar sozinho. Para o livro que vais escrever, vale mais do que uma página de vocabulário.'),
+
+Tx('ru-dostoyevsky','C1','О страдании',
+ 'Russo literário a sério: oração longa, subordinadas encaixadas, registo alto.',
+ ['Есть в русской культуре странное уважение к страданию.|iest v RÚS-kai kul-TÚ-ri STRÁN-na-ie u-va-JÉ-ni-ie k stra-DÁ-ni-iu|Há na cultura russa um estranho respeito pelo sofrimento.',
+  'Не любовь к нему — уважение.|ni liu-BÓF k ni-MÚ u-va-JÉ-ni-ie|Não amor por ele — respeito.',
+  'Как будто тот, кто страдал, знает что-то, чего не знают другие.|kak BÚT-ta tot, kto stra-DÁL, ZNÁ-it xto-ta, tchi-VÓ ni ZNÁ-iut dru-GUÍ-ie|Como se quem sofreu soubesse algo que os outros não sabem.',
+  'Достоевский построил на этом целую философию.|das-ta-IÉFS-kii pas-TRÓ-il na É-tam TSÉ-lu-iu fi-la-SÓ-fi-iu|Dostoiévski construiu sobre isto uma filosofia inteira.',
+  'Страдание, по его мысли, очищает.|stra-DÁ-ni-ie, pa i-VÓ MÝS-li, a-tchi-XÁ-it|O sofrimento, segundo ele, purifica.',
+  'Человек, не знавший боли, остаётся поверхностным.|tchi-la-VIÉK, ni ZNÁF-xii BÓ-li, as-ta-IÔT-sia pa-VIÉRRR-nast-nym|Quem não conheceu a dor permanece superficial.',
+  'Эта мысль опасна, и он это понимал.|É-ta mysl a-PÁS-na, i on É-ta pa-ni-MÁL|É uma ideia perigosa, e ele sabia-o.',
+  'Потому что от неё один шаг до оправдания жестокости.|pa-ta-MÚ xto at ni-IÔ a-DÍN xak da a-prav-DÁ-ni-ia jis-TÓ-kas-tchi|Porque dela à justificação da crueldade vai um passo.',
+  'И русская история этот шаг делала не раз.|i RÚS-ka-ia is-TÓ-ri-ia É-tat xak DIÉ-la-la ni ras|E a história russa deu esse passo mais de uma vez.',
+  'Но есть и другая сторона.|no iest i dru-GÁ-ia sta-ra-NÁ|Mas há outro lado.',
+  'В стране, где веками ничего нельзя было изменить, терпение стало добродетелью.|f stra-NIÉ, gdie vi-KÁ-mi ni-tchi-VÓ NIÉL-zia BÝ-la iz-mi-NÍT, tchir-PIÉ-ni-ie STÁ-la da-bra-DIÉ-tchil-iu|Num país onde durante séculos nada se podia mudar, a paciência tornou-se virtude.',
+  'Не покорность — выносливость.|ni pa-KÓR-nast vy-NÓS-li-vast|Não submissão — resistência.',
+  'Умение жить дальше, когда жить незачем.|u-MIÉ-ni-ie jyt DÁL-xi, kag-DÁ jyt NIÉ-za-tchim|A capacidade de continuar a viver quando não há motivo para isso.',
+  'Это и страшно, и достойно уважения — одновременно.|É-ta i STRÁX-na, i das-TÓI-na u-va-JÉ-ni-ia ad-na-vri-MIÉN-na|Isto é assustador e digno de respeito ao mesmo tempo.'],
+ ['уважение|u-va-JÉ-ni-ie|respeito','страдание|stra-DÁ-ni-ie|sofrimento',
+  'страдать|stra-DÁT|sofrer','целый|TSÉ-lyi|inteiro','очищать|a-tchi-XÁT|purificar',
+  'поверхностный|pa-VIÉRRR-nast-nyi|superficial','опасный|a-PÁS-nyi|perigoso',
+  'шаг|xak|passo','оправдание|a-prav-DÁ-ni-ie|justificação','жестокость|jis-TÓ-kast|crueldade',
+  'веками|vi-KÁ-mi|durante séculos','изменить|iz-mi-NÍT|mudar','терпение|tchir-PIÉ-ni-ie|paciência',
+  'добродетель|da-bra-DIÉ-tchil|virtude','покорность|pa-KÓR-nast|submissão',
+  'выносливость|vy-NÓS-li-vast|resistência','умение|u-MIÉ-ni-ie|capacidade',
+  'незачем|NIÉ-za-tchim|não há para quê','достойный|das-TÓI-nyi|digno'],
+ 'Gramaticalmente é o texto mais difícil do curso. Tens aqui <b>particípios activos</b> (не знавший — "que não conheceu"), <b>instrumental predicativo</b> (остаётся поверхностным, стало добродетелью), <b>orações relativas encaixadas</b> e a estrutura <b>и... и...</b> (tanto... como). Se conseguires ler isto sem traduzir, estás em C1 a sério.')
+];
+})();
+
+</script>
+<script>
 /* Turco. Escreve-se exactamente como se lê — por isso a linha de pronúncia
    trata só das consoantes diferentes e do acento (quase sempre na última sílaba). */
 window.LANG_TR={
@@ -6366,6 +6817,222 @@ S('A2 · Advérbios e ligações',[
 'her zaman|her za-mán|sempre','hiçbir zaman|hitch-bír za-mán|nunca','bazen|ba-zén|às vezes',
 'genellikle|gue-nel-lik-lé|geralmente'])
 ]);
+})();
+
+</script>
+<script>
+/* Leitura graduada em turco. */
+(function(){
+function Tx(id,lvl,titulo,intro,frases,gloss,nota){
+ return {id:id,lvl:lvl,titulo:titulo,intro:intro,
+  frases:frases.map(function(r){var a=r.split('|');return{j:a[0],p:a[1],t:a[2]};}),
+  gloss:gloss.map(function(r){var a=r.split('|');return{w:a[0],p:a[1],t:a[2]};}),
+  nota:nota||''};
+}
+window.LANG_TR.textos=[
+
+Tx('tr-cay','A2','Çay',
+ 'Não há conversa na Turquia sem isto. Literalmente.',
+ ['Türkiye’de çay her yerde içilir.|tür-ki-ié-dé tchai her ier-dé i-tchi-lír|Na Turquia bebe-se chá em todo o lado.',
+  'Sabah, öğleden sonra, akşam.|sa-báh, ö-le-dén son-rá, ak-xám|De manhã, à tarde, à noite.',
+  'Türkler yılda yaklaşık bin fincan çay içer.|türk-lér iıl-dá iak-la-xík bin fin-djan tchai i-tchér|Os turcos bebem cerca de mil chávenas por ano.',
+  'Dünyada en çok çay içen ülke Türkiye’dir.|dün-ia-dá en tchok tchai i-tchén ül-ké tür-ki-ié-dír|A Turquia é o país que mais chá bebe no mundo.',
+  'Çay ince belli bardakta servis edilir.|tchai in-djé bel-lí bar-dak-tá ser-vís e-di-lír|O chá serve-se num copo de cintura fina.',
+  'Bardağın şekli ısıyı korur.|bar-da-ín xek-lí ı-sı-ií ko-rúr|A forma do copo mantém o calor.',
+  'Şeker ayrı gelir. İstediğin kadar koyarsın.|xe-kér ai-rí gue-lír. is-te-di-ín ka-dár ko-iar-sín|O açúcar vem à parte. Põe-se o que se quiser.',
+  'Süt konmaz. Asla.|süt kon-máz. as-lá|Leite não se põe. Nunca.',
+  'Bir dükkâna girersen, sana çay teklif ederler.|bir dük-kiá-ná gui-rer-sén, sa-ná tchai tek-líf e-der-lér|Se entrares numa loja, oferecem-te chá.',
+  'Bu bir satış tekniği değil.|bu bir sa-tíx tek-ni-í de-íl|Não é técnica de venda.',
+  'Misafirperverliktir.|mi-sa-fir-per-ver-lik-tír|É hospitalidade.',
+  'Reddetmek kabalık sayılır.|red-det-mék ka-ba-lík sa-iı-lír|Recusar é considerado falta de educação.',
+  'Kabul et, otur, konuş.|ka-búl et, o-túr, ko-núx|Aceita, senta-te, conversa.',
+  'Acelen varsa bile, on dakikan vardır.|a-dje-lén var-sá bi-lé, on da-ki-kán var-dír|Mesmo com pressa, tens dez minutos.'],
+ ['her yer|her ier|todo o lado','içilir|i-tchi-lír|bebe-se (passiva)','yaklaşık|iak-la-xík|aproximadamente',
+  'fincan|fin-djan|chávena','ülke|ül-ké|país','ince|in-djé|fino',
+  'bardak|bar-dák|copo','şekil|xe-kíl|forma','ısı|ı-sí|calor','korumak|ko-ru-mák|preservar',
+  'ayrı|ai-rí|à parte','koymak|koi-mák|pôr','asla|as-lá|nunca','teklif etmek|tek-líf et-mék|oferecer',
+  'misafirperverlik|mi-sa-fir-per-ver-lík|hospitalidade','kabalık|ka-ba-lík|grosseria',
+  'sayılmak|sa-iıl-mák|ser considerado','acele|a-dje-lé|pressa'],
+ 'Isto não é exagero. Recusar chá na Turquia é recusar a relação, e os turcos interpretam-no assim. Repara nas passivas em <b>-ilir / -ılır</b> — <i>içilir, sayılır, servis edilir</i> — que é como o turco faz o impessoal "bebe-se", "considera-se". E <b>misafirperverlik</b> é literalmente "amar-o-hóspede": o conceito que explica metade do país.'),
+
+Tx('tr-pazar','A2','Pazarda',
+ 'O mercado de rua. E a arte de regatear, que é conversa e não combate.',
+ ['Her mahallede haftada bir pazar kurulur.|her ma-hal-le-dé haf-ta-dá bir pa-zár ku-ru-lúr|Em cada bairro monta-se um mercado uma vez por semana.',
+  'Sabah erken başlar, akşam biter.|sa-báh er-kén bax-lár, ak-xám bi-tér|Começa cedo de manhã e acaba ao fim do dia.',
+  'Satıcılar bağırarak satar.|sa-tı-djı-lár ba-ı-ra-rák sa-tár|Os vendedores vendem aos gritos.',
+  '«Domates! Beş lira! Alın!»|do-ma-tés! bex li-rá! a-lín|"Tomates! Cinco liras! Levem!"',
+  'Fiyatlar yazılı değildir.|fi-iat-lár ia-zı-lí de-íl-dir|Os preços não estão escritos.',
+  'Bu normaldir. Sormak gerekir.|bu nor-mal-dír. sor-mák gue-re-kír|É normal. É preciso perguntar.',
+  '«Bu kaça?» diye sorarsın.|bu ka-tchá di-ié so-rar-sín|Perguntas "quanto é isto?".',
+  '«On lira abi.»|on li-rá a-bí|"Dez liras, irmão."',
+  '«Çok pahalı. Sekiz olur mu?»|tchok pa-ha-lí. se-kíz o-lúr mu|"É caro. Pode ser oito?"',
+  '«Dokuz, son fiyat.»|do-kúz, son fi-iát|"Nove, último preço."',
+  '«Tamam, anlaştık.»|ta-mám, an-lax-tík|"Está bem, combinado."',
+  'Pazarlık kavga değildir.|pa-zar-lík kav-gá de-íl-dir|Regatear não é brigar.',
+  'Bir çeşit sohbettir.|bir tche-xít soh-bet-tír|É uma espécie de conversa.',
+  'Hiç pazarlık etmeyen turist, fazla öder ve az konuşur.|hitch pa-zar-lík et-me-ién tu-ríst, faz-lá ö-dér ve az ko-nu-xúr|O turista que nunca regateia paga a mais e conversa de menos.',
+  'En sonunda satıcı sana bir elma verir. Hediye.|en so-nun-dá sa-tı-djí sa-ná bir el-má ve-rír. he-di-ié|No fim, o vendedor dá-te uma maçã. Oferta.'],
+ ['mahalle|ma-hal-lé|bairro','kurulmak|ku-rul-mák|ser montado','satıcı|sa-tı-djí|vendedor',
+  'bağırmak|ba-ır-mák|gritar','fiyat|fi-iát|preço','yazılı|ia-zı-lí|escrito',
+  'sormak|sor-mák|perguntar','kaça|ka-tchá|por quanto','pahalı|pa-ha-lí|caro',
+  'anlaşmak|an-lax-mák|chegar a acordo','pazarlık|pa-zar-lík|regateio','kavga|kav-gá|briga',
+  'çeşit|tche-xít|espécie','sohbet|soh-bét|conversa','ödemek|ö-de-mék|pagar',
+  'hediye|he-di-ié|presente'],
+ 'Repara no <b>abi</b> — "irmão mais velho" — com que o vendedor te trata. Os turcos usam termos de parentesco com desconhecidos o tempo todo: <i>abi, abla, amca, teyze</i>. Não é intimidade forçada; é a forma normal de tratamento, e usá-la de volta faz toda a diferença. E nota <b>bağırarak</b> e <b>etmeyen</b>: o gerúndio em -arak e o particípio negativo em -meyen, dois mecanismos de B1 a aparecer já.'),
+
+Tx('tr-istanbul','B1','İki kıta arasında',
+ 'Istambul vista de um ferry. E a geografia que faz a cidade ser o que é.',
+ ['Vapur Eminönü’nden kalkar.|va-púr e-mi-nö-nün-dén kal-kár|O ferry parte de Eminönü.',
+  'Yirmi dakika sonra Kadıköy’e varır.|iir-mí da-ki-ká son-rá ka-dı-kö-ié va-rír|Vinte minutos depois chega a Kadıköy.',
+  'Bu yirmi dakikada Avrupa’dan Asya’ya geçersin.|bu iir-mí da-ki-ka-dá av-ru-pa-dán as-ia-iá gue-tcher-sín|Nesses vinte minutos passas da Europa para a Ásia.',
+  'Dünyada başka hiçbir şehirde bu mümkün değil.|dün-ia-dá bax-ká hitch-bír xe-hir-dé bu müm-kün de-íl|Em mais nenhuma cidade do mundo isto é possível.',
+  'Martılar vapuru takip eder.|mar-tı-lár va-pu-rú ta-kíp e-dér|As gaivotas seguem o ferry.',
+  'İnsanlar onlara simit atar.|in-san-lár on-la-rá si-mít a-tár|As pessoas atiram-lhes simit.',
+  'Çay satıcısı bardakları tepsiyle taşır.|tchai sa-tı-djı-sí bar-dak-la-rí tep-siy-lé ta-xír|O vendedor de chá leva os copos num tabuleiro.',
+  'Dalgalara rağmen hiç dökmez.|dal-ga-la-rá raa-mén hitch dök-méz|Apesar das ondas, nunca entorna.',
+  'Sağda Topkapı Sarayı, solda Boğaz Köprüsü görünür.|saa-dá top-ka-pí sa-ra-ií, sol-dá bo-áz köp-rü-sü gö-rü-nür|À direita vê-se o palácio de Topkapı, à esquerda a ponte do Bósforo.',
+  'Bin beş yüz yıl boyunca bu şehir iki imparatorluğun başkentiydi.|bin bex iüz iıl bo-iun-djá bu xe-hír i-kí im-pa-ra-tor-lu-ún bax-ken-tiy-dí|Durante mil e quinhentos anos esta cidade foi capital de dois impérios.',
+  'Önce Roma, sonra Osmanlı.|ön-djé ro-má, son-rá os-man-lí|Primeiro Roma, depois os otomanos.',
+  'Şimdi ne başkent ne de imparatorluk var.|xim-dí ne bax-ként ne de im-pa-ra-tor-lúk var|Agora não há nem capital nem império.',
+  'Ama on beş milyon insan var.|a-má on bex mil-ión in-sán var|Mas há quinze milhões de pessoas.',
+  'Ve hâlâ herkes buraya gelmek ister.|ve hâ-lâ her-kés bu-ra-iá guel-mék is-tér|E ainda toda a gente quer vir para cá.'],
+ ['vapur|va-púr|ferry','kalkmak|kalk-mák|partir','varmak|var-mák|chegar','kıta|kı-tá|continente',
+  'geçmek|guetch-mék|atravessar','mümkün|müm-kün|possível','martı|mar-tí|gaivota',
+  'takip etmek|ta-kíp et-mék|seguir','atmak|at-mák|atirar','tepsi|tep-sí|tabuleiro',
+  'taşımak|ta-xı-mák|transportar','dalga|dal-gá|onda','dökmek|dök-mék|entornar',
+  'görünmek|gö-rün-mék|ver-se','boyunca|bo-iun-djá|ao longo de','imparatorluk|im-pa-ra-tor-lúk|império',
+  'başkent|bax-ként|capital','hâlâ|hâ-lâ|ainda'],
+ 'O <b>simit</b> é o pão em anel com sésamo que se vende em toda a esquina — e atirá-lo às gaivotas do ferry é um ritual de Istambul. A construção <b>ne... ne de...</b> (nem... nem) leva o verbo no <i>afirmativo</i> em turco, ao contrário do português: <i>ne başkent ne de imparatorluk <b>var</b></i>, não "yok".'),
+
+Tx('tr-aile','B1','Aile yemeği',
+ 'O almoço de domingo turco. E o que se espera de ti à mesa.',
+ ['Türk ailesinde yemek sadece yemek değildir.|türk ai-le-sin-dé ie-mék sa-de-djé ie-mék de-íl-dir|Numa família turca, a refeição não é só comida.',
+  'Pazar günleri bütün aile toplanır.|pa-zár gün-le-rí bü-tün ai-lé top-la-nír|Aos domingos junta-se a família toda.',
+  'Anneanne, dede, amcalar, kuzenler.|an-ne-an-né, de-dé, am-dja-lár, ku-zen-lér|Avó, avô, tios, primos.',
+  'Sofra yere veya masaya kurulur.|sof-rá ie-ré ve-iá ma-sa-iá ku-ru-lúr|A mesa põe-se no chão ou na mesa.',
+  'Önce çorba gelir. Her zaman çorba.|ön-djé tchor-bá gue-lír. her za-mán tchor-bá|Primeiro vem a sopa. Sempre sopa.',
+  'Sonra meze, sonra ana yemek, sonra tatlı.|son-rá me-zé, son-rá a-ná ie-mék, son-rá tat-lí|Depois as entradas, o prato principal, a sobremesa.',
+  'Misafirsen, tabağın asla boş kalmaz.|mi-sa-fir-sén, ta-ba-ín as-lá box kal-máz|Se fores convidado, o teu prato nunca fica vazio.',
+  'Doyduğunu söylesen bile, yine koyarlar.|doi-du-ú-nu söi-le-sén bi-lé, ii-né ko-iar-lár|Mesmo dizendo que estás cheio, põem-te mais.',
+  '«Az yedin, hasta mısın?» diye sorarlar.|az ie-dín, has-tá mı-sín di-ié so-rar-lár|Perguntam: "Comeste pouco, estás doente?"',
+  'Yemek bitince hemen kalkılmaz.|ie-mék bi-tin-djé he-mén kal-kıl-máz|Quando acaba a refeição, não se levanta logo.',
+  'Çay gelir, sohbet başlar.|tchai gue-lír, soh-bét bax-lár|Vem o chá e começa a conversa.',
+  'Bu sohbet saatlerce sürebilir.|bu soh-bét sa-at-ler-djé sü-re-bi-lír|Essa conversa pode durar horas.',
+  'Kalkmak istediğinde, «artık kalkayım» dersin.|kalk-mák is-te-di-in-dé, ar-tík kal-ka-iím der-sín|Quando quiseres sair, dizes "vou andando".',
+  'Üç kere itiraz ederler. Bu normaldir.|ütch ke-ré i-ti-ráz e-der-lér. bu nor-mal-dír|Vão objetar três vezes. É normal.',
+  'Ayrılırken «elinize sağlık» demeyi unutma.|ai-rı-lır-kén e-li-ni-zé saa-lík de-me-í u-nut-má|Ao sair, não te esqueças de dizer "saúde às vossas mãos".'],
+ ['sadece|sa-de-djé|apenas','toplanmak|top-lan-mák|reunir-se','sofra|sof-rá|mesa posta',
+  'kurulmak|ku-rul-mák|ser posta','ana yemek|a-ná ie-mék|prato principal',
+  'misafir|mi-sa-fír|convidado','tabak|ta-bák|prato','boş|box|vazio',
+  'doymak|doi-mák|ficar saciado','yine|ii-né|na mesma, outra vez','kalkmak|kalk-mák|levantar-se',
+  'sürmek|sür-mék|durar','itiraz etmek|i-ti-ráz et-mék|objetar','ayrılmak|ai-rıl-mák|sair, separar-se',
+  'unutmak|u-nut-mák|esquecer'],
+ 'As três objeções à tua saída são um ritual: tu dizes que vais, eles insistem para ficares, repetes, insistem, e à terceira deixam-te ir. Sair à primeira seria estranho para eles; insistirem é a prova de que foste bem-vindo. E <b>elinize sağlık</b> dito a quem cozinhou vale mais do que qualquer elogio à comida.'),
+
+Tx('tr-doktor','B2','Muayenehanede',
+ 'Do teu lado da secretária, com o registo real do doente turco.',
+ ['«Buyurun, oturun. Şikayetiniz nedir?»|bu-iu-rún, o-tu-rún. xi-ka-ie-ti-níz ne-dír|"Faça favor, sente-se. Qual é a sua queixa?"',
+  '«Doktor bey, midem çok yanıyor.»|dok-tór bei, mi-dém tchok ia-nı-iór|"Senhor doutor, o estômago arde-me muito."',
+  '«Ne zamandan beri?»|ne za-man-dán be-rí|"Desde quando?"',
+  '«Bir aydır falan. Ama son bir haftadır arttı.»|bir ai-dír fa-lán. a-má son bir haf-ta-dír art-tí|"Há cerca de um mês. Mas na última semana piorou."',
+  '«Yemekten sonra mı oluyor?»|ie-mek-tén son-rá mı o-lu-iór|"Acontece depois de comer?"',
+  '«Evet, özellikle acılı yediğimde.»|e-vét, ö-zel-lik-lé a-djı-lí ie-di-im-dé|"Sim, sobretudo quando como picante."',
+  '«Gece uyandırıyor mu sizi?»|gue-djé u-ian-dı-rı-iór mu si-zí|"Acorda-o de noite?"',
+  '«Bazen. Düz yatınca daha kötü.»|ba-zén. düz ia-tın-djá da-há kö-tü|"Às vezes. Deitado é pior."',
+  '«Kilo kaybettiniz mi?»|ki-ló kai-bet-ti-níz mi|"Perdeu peso?"',
+  '«Yok, kilom aynı.»|iok, ki-lóm ai-ní|"Não, está igual."',
+  '«Kan geldi mi hiç? Kusmada ya da dışkıda?»|kan guel-dí mi hitch? kus-ma-dá ia da dıx-kı-dá|"Alguma vez houve sangue? No vómito ou nas fezes?"',
+  '«Yok, öyle bir şey olmadı.»|iok, öi-lé bir xei ol-ma-dí|"Não, nada disso."',
+  '«Ağrı kesici kullanıyor musunuz düzenli olarak?»|aa-rí ke-si-djí kul-la-nı-iór mu-su-núz dü-zen-lí o-la-rák|"Toma analgésicos regularmente?"',
+  '«Belim için ara sıra alıyorum.»|be-lím i-tchín a-rá sı-rá a-lı-io-rúm|"Para as costas tomo de vez em quando."',
+  '«Tamam. Reflü düşünüyorum ama endoskopi isteyelim.»|ta-mám. ref-lü dü-xü-nü-io-rúm a-má en-dos-ko-pí is-te-ie-lím|"Certo. Penso em refluxo, mas vamos pedir uma endoscopia."',
+  '«Ciddi bir şey mi?»|djid-dí bir xei mi|"É grave?"',
+  '«Büyük ihtimalle değil. Ama emin olalım.»|bü-iük ih-ti-mal-lé de-íl. a-má e-mín o-la-lím|"Muito provavelmente não. Mas vamos ter a certeza."'],
+ ['şikayet|xi-ka-iét|queixa','mide|mi-dé|estômago','yanmak|ian-mák|arder',
+  'artmak|art-mák|aumentar','özellikle|ö-zel-lik-lé|sobretudo','acılı|a-djı-lí|picante',
+  'uyandırmak|u-ian-dır-mák|acordar alguém','düz|düz|plano, deitado',
+  'kilo kaybetmek|ki-ló kai-bet-mék|perder peso','kusma|kus-má|vómito',
+  'dışkı|dıx-kí|fezes','ağrı kesici|aa-rí ke-si-djí|analgésico','düzenli|dü-zen-lí|regular',
+  'bel|bel|lombar','ara sıra|a-rá sı-rá|de vez em quando','ihtimal|ih-ti-mál|probabilidade',
+  'emin olmak|e-mín ol-mák|ter a certeza'],
+ 'O doente diz <b>midem yanıyor</b> — "o meu estômago arde" — nunca "refluxo". E repara em <i>Doktor bey</i>: na Turquia trata-se o médico por <b>hocam</b> (mestre) ou <b>doktor bey</b>, e serás tratado assim o tempo todo. Gramaticalmente, nota <b>yediğimde</b> e <b>yatınca</b>: duas orações temporais feitas por sufixo, sem conjunção nenhuma, que é a marca do B2 turco.'),
+
+Tx('tr-ataturk','B2','Harf devrimi',
+ 'Como um país trocou de alfabeto em três meses. E o que isso lhe custou.',
+ ['1928 yılında Türkiye alfabesini değiştirdi.|bin do-kúz iüz iir-mí se-kíz iı-lın-dá tür-ki-ié al-fa-be-si-ní de-ix-tir-dí|Em 1928, a Turquia mudou de alfabeto.',
+  'Arap harfleri bırakıldı, Latin harfleri kabul edildi.|a-ráp harf-le-rí bı-ra-kıl-dí, la-tín harf-le-rí ka-búl e-dil-dí|Abandonaram-se as letras árabes e adotaram-se as latinas.',
+  'Bu karar üç ay içinde uygulandı.|bu ka-rár ütch ai i-tchin-dé ui-gu-lan-dí|A decisão foi aplicada em três meses.',
+  'Atatürk kendisi kara tahta başında ders verdi.|a-ta-türk ken-di-sí ka-rá tah-tá ba-xın-dá ders ver-dí|O próprio Atatürk deu aulas ao quadro.',
+  'Köy köy gezdi, meydanlarda harfleri öğretti.|köi köi guez-dí, mei-dan-lar-dá harf-le-rí ö-ret-tí|Percorreu aldeia a aldeia, ensinando as letras nas praças.',
+  'Gerekçe basitti: Arap alfabesi Türkçeye uymuyordu.|gue-rek-tché ba-sit-tí: a-ráp al-fa-be-sí türk-tche-ié ui-mu-ior-dú|A razão era simples: o alfabeto árabe não servia ao turco.',
+  'Türkçede sekiz ünlü var, Arapçada üç.|türk-tche-dé se-kíz ün-lü var, a-rap-tcha-dá ütch|Em turco há oito vogais; em árabe, três.',
+  'Okuryazarlık oranı yüzde ondan hızla yükseldi.|o-kur-ia-zar-lík o-ra-ní iüz-dé on-dán hız-lá iük-sel-dí|A taxa de alfabetização subiu rapidamente a partir dos dez por cento.',
+  'Ama bir bedeli oldu.|a-má bir be-de-lí ol-dú|Mas houve um preço.',
+  'Bir gecede bütün geçmiş okunamaz hale geldi.|bir gue-dje-dé bü-tün guetch-míx o-ku-na-máz ha-lé guel-dí|De um dia para o outro, todo o passado se tornou ilegível.',
+  'Mezar taşları, mektuplar, kütüphaneler.|me-zár tax-la-rí, mek-tup-lár, kü-tüp-ha-ne-lér|Lápides, cartas, bibliotecas.',
+  'Dedeler torunlarına yazdıklarını okuyamadı.|de-de-lér to-run-la-rı-ná iaz-dık-la-rı-ní o-ku-ia-ma-dí|Os avós não puderam ler aos netos o que tinham escrito.',
+  'Bugün bile Osmanlıca ayrı bir uzmanlık alanıdır.|bu-gün bi-lé os-man-lı-djá ai-rí bir uz-man-lík a-la-nı-dír|Ainda hoje o otomano é uma especialidade à parte.',
+  'Bir dil kazanıldı, bir hafıza kaybedildi.|bir dil ka-za-nıl-dí, bir ha-fı-zá kai-be-dil-dí|Ganhou-se uma língua, perdeu-se uma memória.'],
+ ['harf|harf|letra','devrim|dev-rím|revolução','alfabe|al-fa-bé|alfabeto',
+  'değiştirmek|de-ix-tir-mék|mudar','bırakılmak|bı-ra-kıl-mák|ser abandonado',
+  'kabul edilmek|ka-búl e-dil-mék|ser adotado','karar|ka-rár|decisão',
+  'uygulanmak|ui-gu-lan-mák|ser aplicado','kara tahta|ka-rá tah-tá|quadro preto',
+  'gezmek|guez-mék|percorrer','gerekçe|gue-rek-tché|fundamento','uymak|ui-mák|adequar-se',
+  'ünlü|ün-lü|vogal','okuryazarlık|o-kur-ia-zar-lík|alfabetização','oran|o-rán|taxa',
+  'yükselmek|iük-sel-mék|subir','bedel|be-dél|preço, custo','mezar taşı|me-zár ta-xí|lápide',
+  'hafıza|ha-fı-zá|memória'],
+ 'Repara no fecho: <b>Bir dil kazanıldı, bir hafıza kaybedildi.</b> Duas passivas em paralelo, sem conjunção. É a estrutura do ensaio turco. E nota <i>okunamaz hale geldi</i> — "tornou-se ilegível" — com o <b>-amaz</b> de impossibilidade dentro do particípio. Turco de nível.'),
+
+Tx('tr-huzun','C1','Hüzün',
+ 'A melancolia de Istambul, tal como Pamuk a descreveu. Denso.',
+ ['Orhan Pamuk, İstanbul kitabında bir kelimeye bütün bir bölüm ayırır: hüzün.|or-hán pa-múk, is-tan-búl ki-ta-bın-dá bir ke-li-me-ié bü-tün bir bö-lüm a-iı-rír: hü-zün|Orhan Pamuk, no seu livro sobre Istambul, dedica um capítulo inteiro a uma palavra: hüzün.',
+  'Kelime Arapçadan gelir ve «keder» demektir.|ke-li-mé a-rap-tcha-dán gue-lír ve ke-dér de-mek-tír|A palavra vem do árabe e significa "tristeza".',
+  'Ama Türkçede anlamı değişmiştir.|a-má türk-tche-dé an-la-mí de-ix-mix-tír|Mas em turco o sentido mudou.',
+  'Hüzün kişisel bir acı değildir.|hü-zün ki-xi-sél bir a-djí de-íl-dir|Hüzün não é uma dor pessoal.',
+  'Bir şehrin, bir topluluğun ortak duygusudur.|bir xeh-rín, bir top-lu-lu-ún or-ták dui-gu-su-dúr|É o sentimento comum de uma cidade, de uma comunidade.',
+  'İmparatorluğun çöküşünden sonra geriye kalan şey.|im-pa-ra-tor-lu-ún tchö-kü-xün-dén son-rá gue-ri-ié ka-lán xei|O que restou depois do colapso do império.',
+  'Yıkık surlar, boş yalılar, kararmış ahşap evler.|iı-kík sur-lár, box ia-lı-lár, ka-rar-míx ah-xáp ev-lér|Muralhas em ruínas, mansões vazias, casas de madeira escurecidas.',
+  'Pamuk’a göre hüzün, kaybedilmiş bir büyüklüğün gölgesinde yaşamaktır.|pa-mu-ká gö-ré hü-zün, kai-be-dil-míx bir bü-iük-lü-ün göl-gue-sin-dé ia-xa-mak-tír|Para Pamuk, hüzün é viver à sombra de uma grandeza perdida.',
+  'Ama bu, acı veren bir şey değildir.|a-má bu, a-djí ve-rén bir xei de-íl-dir|Mas isso não é algo que faça sofrer.',
+  'Aksine, bir tür teselli sunar.|ak-si-né, bir tür te-sel-lí su-nár|Pelo contrário, oferece uma espécie de consolo.',
+  'Çünkü paylaşılan bir duygudur.|tchün-kü pai-la-xı-lán bir dui-gu-dúr|Porque é um sentimento partilhado.',
+  'Kimse yalnız hüzünlenmez.|kim-sé ial-nız hü-zün-len-méz|Ninguém sente hüzün sozinho.',
+  'Portekizcedeki saudade gibi, ama daha kalabalık.|por-te-kiz-dje-de-kí sa-u-da-dé gui-bí, a-má da-há ka-la-ba-lík|Como a saudade portuguesa, mas mais povoada.',
+  'Saudade tek kişiliktir. Hüzün bir şehir kadar geniştir.|sa-u-da-dé tek ki-xi-lik-tír. hü-zün bir xe-hír ka-dár gue-nix-tír|A saudade é para um. O hüzün é do tamanho de uma cidade.'],
+ ['bölüm|bö-lüm|capítulo','ayırmak|a-iır-mák|reservar, dedicar','keder|ke-dér|pesar',
+  'anlam|an-lám|significado','kişisel|ki-xi-sél|pessoal','topluluk|top-lu-lúk|comunidade',
+  'ortak|or-ták|comum','çöküş|tchö-küx|colapso','geriye kalmak|gue-ri-ié kal-mák|restar',
+  'yıkık|iı-kík|em ruínas','sur|sur|muralha','yalı|ia-lí|mansão à beira-mar',
+  'kararmak|ka-rar-mák|escurecer','ahşap|ah-xáp|madeira','gölge|göl-gué|sombra',
+  'aksine|ak-si-né|pelo contrário','teselli|te-sel-lí|consolo','sunmak|sun-mák|oferecer',
+  'paylaşılmak|pai-la-xıl-mák|ser partilhado','kalabalık|ka-la-ba-lík|povoado, cheio de gente'],
+ 'A comparação final é minha, não de Pamuk — mas é a melhor forma de te explicar a palavra. Gramaticalmente, repara em <b>-mış</b> como particípio adjetival (<i>kaybedilmiş, kararmış, değişmiştir</i>) e em <b>-dıkı</b> relativizado (<i>Portekizcedeki</i>, "aquele que está no português"). O sufixo <b>-ki</b> a transformar um locativo em adjetivo é turco puro, e só se domina no C1.'),
+
+Tx('tr-kismet','C1','Kısmet ve irade',
+ 'Destino e vontade. Um ensaio sobre a palavra que os turcos dizem a encolher os ombros.',
+ ['Türkçede bir şeyin olmamasını açıklamanın en kolay yolu vardır: kısmet değilmiş.|türk-tche-dé bir xe-ín ol-ma-ma-sı-ní atch-ık-la-ma-nín en ko-lai io-lú var-dír: kıs-mét de-íl-mix|Em turco há uma maneira muito fácil de explicar que algo não aconteceu: não era kısmet.',
+  'Kelime Arapça kökenlidir ve «pay» anlamına gelir.|ke-li-mé a-rap-tchá kö-ken-li-dír ve pai an-la-mı-ná gue-lír|A palavra tem raiz árabe e significa "quinhão".',
+  'Herkese düşen bir pay vardır, düşüncesi.|her-ke-sé dü-xén bir pai var-dír, dü-xün-dje-sí|A ideia de que a cada um cabe uma parte.',
+  'Bu fikir teselli verir, ama tehlikeli de olabilir.|bu fi-kír te-sel-lí ve-rír, a-má teh-li-ke-lí de o-la-bi-lír|A ideia consola, mas também pode ser perigosa.',
+  'Çünkü sorumluluğu dışarıya taşır.|tchün-kü so-rum-lu-lu-ú dı-xa-rı-iá ta-xír|Porque transfere a responsabilidade para fora.',
+  'Bir sınavı kaybettiysen, kısmet değildi.|bir sı-na-ví kai-bet-tiy-sén, kıs-mét de-íl-di|Se chumbaste num exame, não era kısmet.',
+  'Çalışmadığın için değil.|tcha-lıx-ma-dı-ín i-tchín de-íl|Não por não teres estudado.',
+  'Osmanlı düşüncesinde bu kadercilik güçlüydü.|os-man-lí dü-xün-dje-sin-dé bu ka-der-dji-lík gütch-lüi-dü|No pensamento otomano, este fatalismo era forte.',
+  'Cumhuriyet ise tam tersini savundu: irade.|djum-hu-ri-iét i-sé tam ter-si-ní sa-vun-dú|A República defendeu precisamente o contrário: a vontade.',
+  '«Ne mutlu Türküm diyene» cümlesi bir seçimdir, bir kader değil.|ne mut-lú tür-küm di-ie-né djüm-le-sí bir se-tchim-dír, bir ka-dér de-íl|A frase "feliz quem se diz turco" é uma escolha, não um destino.',
+  'Bugünkü Türkiye bu iki düşünce arasında yaşıyor.|bu-gün-kü tür-ki-ié bu i-kí dü-xün-djé a-ra-sın-dá ia-xı-iór|A Turquia de hoje vive entre estes dois pensamentos.',
+  'Hem «inşallah» der, hem plan yapar.|hem in-xal-láh der, hem plan ia-pár|Diz "se Deus quiser" e faz planos.',
+  'Belki de çelişki değildir bu.|bel-kí de tche-lix-kí de-íl-dir bu|Talvez isto não seja contradição.',
+  'Belki ikisine birden ihtiyaç vardır.|bel-kí i-ki-si-né bir-dén ih-ti-iátch var-dír|Talvez sejam precisas as duas ao mesmo tempo.'],
+ ['kısmet|kıs-mét|quinhão, destino','açıklamak|atch-ık-la-mák|explicar','köken|kö-kén|origem',
+  'pay|pai|quinhão, parte','düşmek|düx-mék|caber a','fikir|fi-kír|ideia',
+  'tehlikeli|teh-li-ke-lí|perigoso','sorumluluk|so-rum-lu-lúk|responsabilidade',
+  'taşımak|ta-xı-mák|transportar','sınav|sı-náv|exame','kadercilik|ka-der-dji-lík|fatalismo',
+  'cumhuriyet|djum-hu-ri-iét|república','tersi|ter-sí|o contrário','savunmak|sa-vun-mák|defender',
+  'irade|i-ra-dé|vontade','cümle|djüm-lé|frase','seçim|se-tchím|escolha, eleição',
+  'çelişki|tche-lix-kí|contradição','ihtiyaç|ih-ti-iátch|necessidade'],
+ 'Este texto é o mais difícil do curso turco. Tens nominalizações encadeadas (<i>olmamasını açıklamanın</i> — "de explicar o não-acontecer de"), particípios relativos (<i>herkese düşen pay</i>, <i>diyene</i>), condicional em <i>-tiysen</i>, e <b>hem... hem...</b>. Se leres isto sem traduzir, lês jornal turco.')
+];
 })();
 
 </script>
@@ -8259,6 +8926,221 @@ S('B1 · Saúde e corpo',[
 
 </script>
 <script>
+/* Leitura graduada em alemão. */
+(function(){
+function Tx(id,lvl,titulo,intro,frases,gloss,nota){
+ return {id:id,lvl:lvl,titulo:titulo,intro:intro,
+  frases:frases.map(function(r){var a=r.split('|');return{j:a[0],p:a[1],t:a[2]};}),
+  gloss:gloss.map(function(r){var a=r.split('|');return{w:a[0],p:a[1],t:a[2]};}),
+  nota:nota||''};
+}
+window.LANG_DE.textos=[
+
+Tx('de-anmeldung','A2','Die Anmeldung',
+ 'A primeira coisa que fazes na Alemanha. E a mais alemã de todas.',
+ ['In Deutschland muss man sich anmelden.|in DÓICH-lant mus man zirr ÁN-mél-dan|Na Alemanha é preciso registar-se.',
+  'Das macht man beim Bürgeramt.|das marrt man baim BÜR-ga-amt|Faz-se na repartição municipal.',
+  'Man hat vierzehn Tage Zeit.|man rrat FÍA-tsên TÁ-ga tsait|Tem-se catorze dias.',
+  'Zuerst braucht man einen Termin.|tsu-ÉRST braurrt man ÁI-nan tea-MÍN|Primeiro é preciso uma marcação.',
+  'Termine sind schwer zu bekommen.|tea-MÍ-na zint xvêa tsu ba-KÓ-man|As marcações são difíceis de conseguir.',
+  'Manchmal wartet man drei Wochen.|MÁNRR-mal VÁR-tat man drai VÓ-rran|Às vezes espera-se três semanas.',
+  'Man braucht den Pass und die Wohnungsgeberbestätigung.|man braurrt dên pas unt di VÔ-nungs-guê-ba-ba-xtê-ti-gung|É preciso o passaporte e a declaração do senhorio.',
+  'Ja, das Wort ist lang. Es ist Deutsch.|iá, das vort ist lang. es ist doitx|Sim, a palavra é comprida. É alemão.',
+  'Ohne Anmeldung gibt es kein Bankkonto.|Ô-na ÁN-mél-dung guipt es kain BÁNK-kon-to|Sem registo não há conta bancária.',
+  'Ohne Bankkonto gibt es keinen Vertrag.|Ô-na BÁNK-kon-to guipt es KÁI-nan fea-TRÁK|Sem conta bancária não há contrato.',
+  'Ohne Vertrag gibt es keine Wohnung.|Ô-na fea-TRÁK guipt es KÁI-na VÔ-nung|Sem contrato não há casa.',
+  'Und ohne Wohnung gibt es keine Anmeldung.|unt Ô-na VÔ-nung guipt es KÁI-na ÁN-mél-dung|E sem casa não há registo.',
+  'Willkommen in Deutschland.|vil-KÓ-man in DÓICH-lant|Bem-vindo à Alemanha.'],
+ ['sich anmelden|zirr ÁN-mél-dan|registar-se','das Bürgeramt|das BÜR-ga-amt|repartição municipal',
+  'der Termin|dea tea-MÍN|marcação','brauchen|BRÁU-rran|precisar de',
+  'bekommen|ba-KÓ-man|obter','warten|VÁR-tan|esperar','der Pass|dea pas|passaporte',
+  'die Bestätigung|di ba-XTÊ-ti-gung|confirmação, declaração','ohne|Ô-na|sem',
+  'es gibt|es guipt|há','der Vertrag|dea fea-TRÁK|contrato','die Wohnung|di VÔ-nung|apartamento'],
+ 'O círculo vicioso do fim é real e toda a gente que emigrou para a Alemanha passou por ele. A saída habitual é uma morada de amigo ou uma <i>Zwischenmiete</i> (sublocação temporária). E repara em <b>man</b> — o "se" impessoal alemão, que usas o tempo todo: <i>man muss, man braucht, man sagt</i>.'),
+
+Tx('de-pfand','A2','Pfand und Mülltrennung',
+ 'Garrafas e lixo. Parece trivial e é profundamente cultural.',
+ ['Auf fast jeder Flasche ist Pfand.|auf fast IÊ-da FLÁ-xa ist pfant|Quase todas as garrafas têm depósito.',
+  'Pfand ist Geld, das man zurückbekommt.|pfant ist guélt, das man tsu-RÜK-ba-komt|O Pfand é dinheiro que se recebe de volta.',
+  'Man bringt die Flasche zum Supermarkt.|man bringt di FLÁ-xa tsum ZÚ-pa-markt|Leva-se a garrafa ao supermercado.',
+  'Dort gibt es einen Automaten.|dort guipt es ÁI-nan au-to-MÁ-tan|Lá há uma máquina.',
+  'Man steckt die Flasche hinein und bekommt einen Bon.|man xtekt di FLÁ-xa rri-NÁIN unt ba-KÓMT ÁI-nan bong|Mete-se a garrafa e recebe-se um talão.',
+  'Den Bon gibt man an der Kasse ab.|dên bong guipt man an dea KÁ-ssa ap|O talão entrega-se na caixa.',
+  'Pfandflaschen stellt man nicht in den Müll.|PFÁNT-fla-xan xtelt man nirrt in dên mül|As garrafas com depósito não se põem no lixo.',
+  'Man stellt sie neben den Mülleimer.|man xtelt zi NÊ-ban dên MÜL-ai-ma|Põem-se ao lado do caixote.',
+  'Dann kann jemand sie nehmen.|dan kan IÊ-mant zi NÊ-man|Assim alguém as pode levar.',
+  'Das ist eine stille Regel, aber alle kennen sie.|das ist ÁI-na XTÍ-la RÊ-gal, Á-ba Á-la KÉ-nan zi|É uma regra silenciosa, mas toda a gente a conhece.',
+  'Beim Müll gibt es fünf Tonnen.|baim mül guipt es fünf TÓ-nan|Para o lixo há cinco contentores.',
+  'Papier, Glas, Bio, Verpackung und Restmüll.|pa-PÍA, glas, BÍ-o, fea-PÁ-kung unt RÉST-mül|Papel, vidro, orgânico, embalagens e indiferenciado.',
+  'Glas trennt man nochmal nach Farbe.|glas trent man NÓRR-mal nárr FÁR-ba|O vidro separa-se ainda por cor.',
+  'Und sonntags wirft man kein Glas weg. Das ist zu laut.|unt ZÓN-táks virft man kain glas vék. das ist tsu laut|E ao domingo não se deita vidro fora. Faz barulho a mais.'],
+ ['das Pfand|das pfant|depósito reembolsável','die Flasche|di FLÁ-xa|garrafa',
+  'zurückbekommen|tsu-RÜK-ba-ko-man|receber de volta','stecken|XTÉ-kan|enfiar',
+  'der Bon|dea bong|talão','abgeben|ÁP-guê-ban|entregar','der Mülleimer|dea MÜL-ai-ma|caixote do lixo',
+  'still|xtil|silencioso','die Tonne|di TÓ-na|contentor','die Verpackung|di fea-PÁ-kung|embalagem',
+  'trennen|TRÉ-nan|separar','wegwerfen|VÉK-ver-fan|deitar fora','laut|laut|barulhento'],
+ 'A regra do domingo não é piada: o <b>Ruhezeit</b> (hora de silêncio) é lei — domingos inteiros e dias de semana depois das 22h. Nada de furar paredes, aspirar ou deitar vidro fora. E deixar as garrafas <i>ao lado</i> do caixote em vez de dentro é um gesto de delicadeza para com quem as recolhe: uma regra não escrita que toda a gente cumpre.'),
+
+Tx('de-wohnung','B1','Die Wohnungsbesichtigung',
+ 'Procurar casa numa cidade alemã. Com a frase que vais ouvir no fim.',
+ ['Um achtzehn Uhr war die Besichtigung.|um ÁRRT-tsên úa var di ba-ZÍRR-ti-gung|A visita era às seis da tarde.',
+  'Vor der Tür standen schon vierzig Leute.|fôa dea tüa XTÁN-dan xôn FÍA-tsirr LÓI-ta|À porta já estavam quarenta pessoas.',
+  'Alle hatten dieselbe Mappe dabei.|Á-la RRÁ-tan di-ZÉL-ba MÁ-pa da-BAI|Todos traziam a mesma pasta.',
+  'Gehaltsnachweis, Schufa-Auskunft, Kopie vom Ausweis.|gue-RRÁLTS-narr-vais, XÚ-fa-áus-kunft, ko-PÍ fom ÁUS-vais|Comprovativo de salário, registo de crédito, cópia do documento.',
+  'Die Wohnung war klein und hatte keine Küche.|di VÔ-nung var klain unt RRÁ-ta KÁI-na KÜ-rra|O apartamento era pequeno e não tinha cozinha.',
+  'In Deutschland nimmt man die Küche mit, wenn man auszieht.|in DÓICH-lant nimt man di KÜ-rra mit, vén man ÁUS-tsít|Na Alemanha leva-se a cozinha quando se muda.',
+  'Das überrascht jeden, der neu ist.|das ü-ba-RÁXT IÊ-dan, dea noi ist|Isso surpreende toda a gente que chega.',
+  'Der Makler sprach sehr schnell.|dea MÁK-la xprárr zêa xnel|O agente falava muito depressa.',
+  'Er zeigte das Bad in zwanzig Sekunden.|ea TSÁIK-ta das bat in TSVÁN-tsirr ze-KÚN-dan|Mostrou a casa de banho em vinte segundos.',
+  'Niemand stellte Fragen.|NÍ-mant XTÉL-ta FRÁ-gan|Ninguém fez perguntas.',
+  'Alle wussten, dass es nichts zu verhandeln gab.|Á-la VÚS-tan, das es nirrts tsu fea-RRÁN-daln gáp|Todos sabiam que não havia nada a negociar.',
+  'Am Ende sagte er den Satz, den alle kennen:|am ÉN-da ZÁK-ta ea dên zats, dên Á-la KÉ-nan|No fim disse a frase que toda a gente conhece:',
+  '«Wir melden uns.»|vía MÉL-dan uns|"Entramos em contacto."',
+  'Das bedeutet fast immer nein.|das ba-DÓI-tat fast Í-ma nain|Isso quer dizer, quase sempre, não.'],
+ ['die Besichtigung|di ba-ZÍRR-ti-gung|visita a um imóvel','dieselbe|di-ZÉL-ba|a mesma',
+  'die Mappe|di MÁ-pa|pasta','der Nachweis|dea NÁRR-vais|comprovativo',
+  'die Auskunft|di ÁUS-kunft|informação, registo','ausziehen|ÁUS-tsí-an|mudar-se de casa',
+  'überraschen|ü-ba-RÁ-xan|surpreender','der Makler|dea MÁK-la|agente imobiliário',
+  'zeigen|TSÁI-gan|mostrar','verhandeln|fea-RRÁN-daln|negociar',
+  'sich melden|zirr MÉL-dan|dar notícias','bedeuten|ba-DÓI-tan|significar'],
+ 'A <b>Schufa</b> é o registo de crédito alemão e pedem-no para tudo — casa, telemóvel, contrato. Sem histórico alemão, começas sem Schufa, e isso é metade da dificuldade de arrendar quando se chega. A cozinha é verdade: casas alemãs alugam-se vazias, muitas vezes sem armários, sem bancada e sem fogão.'),
+
+Tx('de-arzt','B1','Beim Hausarzt',
+ 'Do teu lado. A consulta alemã, com o vocabulário que o doente usa.',
+ ['«Guten Tag, Herr Doktor.»|GÚ-tan ták, rrea DÓK-tor|"Bom dia, senhor doutor."',
+  '«Guten Tag. Was führt Sie zu mir?»|GÚ-tan ták. vas füat zi tsu mía|"Bom dia. O que o traz cá?"',
+  '«Ich habe seit zwei Wochen Rückenschmerzen.»|irr RRÁ-ba zait tsvai VÓ-rran RÜ-kan-xmér-tsan|"Há duas semanas que tenho dores nas costas."',
+  '«Wo genau tut es weh?»|vô gue-NÁU tút es vê|"Onde exatamente dói?"',
+  '«Hier unten, links.»|rría ÚN-tan, links|"Aqui em baixo, à esquerda."',
+  '«Strahlt der Schmerz aus?»|xtralt dea xmérts aus|"A dor irradia?"',
+  '«Ja, manchmal bis ins Bein.»|iá, MÁNRR-mal bis ins bain|"Sim, às vezes até à perna."',
+  '«Haben Sie etwas Schweres gehoben?»|RRÁ-ban zi ÉT-vas XVÊ-ras gue-RRÔ-ban|"Levantou algum peso?"',
+  '«Ich bin umgezogen.»|irr bin ÚM-gue-tsô-gan|"Mudei de casa."',
+  '«Das erklärt einiges.»|das ea-KLÊAT ÁI-ni-gas|"Isso explica muita coisa."',
+  '«Können Sie sich nach vorne beugen?»|KÖ-nan zi zirr nárr FÓR-na BÓI-gan|"Consegue inclinar-se para a frente?"',
+  '«Nur ein bisschen. Dann zieht es.»|núa ain BÍ-ss-rran. dan tsít es|"Só um bocadinho. Depois puxa."',
+  '«Ich verschreibe Ihnen Krankengymnastik.»|irr fea-XRÁI-ba Í-nan KRÁN-kan-güm-nas-tik|"Vou prescrever-lhe fisioterapia."',
+  '«Und Schmerzmittel, aber nur bei Bedarf.»|unt XMÉRTS-mi-tal, Á-ba núa bai ba-DÁRF|"E analgésicos, mas só se precisar."',
+  '«Soll ich mich schonen?»|zol irr mirr XÔ-nan|"Devo fazer repouso?"',
+  '«Nein. Bewegung ist besser als Bettruhe.»|nain. ba-VÊ-gung ist BÉ-ssa als BÉT-rú-a|"Não. Movimento é melhor do que cama."',
+  '«Hier ist Ihre Krankschreibung für drei Tage.»|rría ist Í-ra KRÁNK-xrai-bung füa drai TÁ-ga|"Aqui está a baixa para três dias."'],
+ ['der Hausarzt|dea RRÁUS-árst|médico de família','die Rückenschmerzen|di RÜ-kan-xmér-tsan|dores nas costas',
+  'wehtun|VÊ-tún|doer','ausstrahlen|ÁUS-xtrá-lan|irradiar','heben|RRÊ-ban|levantar',
+  'umziehen|ÚM-tsí-an|mudar de casa','sich beugen|zirr BÓI-gan|inclinar-se',
+  'ziehen|TSÍ-an|puxar','verschreiben|fea-XRÁI-ban|prescrever',
+  'die Krankengymnastik|di KRÁN-kan-güm-nas-tik|fisioterapia','bei Bedarf|bai ba-DÁRF|em caso de necessidade',
+  'sich schonen|zirr XÔ-nan|poupar-se, repousar','die Bewegung|di ba-VÊ-gung|movimento',
+  'die Krankschreibung|di KRÁNK-xrai-bung|atestado de baixa'],
+ 'A <b>Krankschreibung</b> (o "atestado amarelo") é central na vida alemã: dá direito a faltar ao trabalho com salário pago, e o patrão não pode exigir saber o diagnóstico. E o conselho de <i>Bewegung statt Bettruhe</i> é a prática corrente alemã para lombalgia inespecífica — baseada em evidência e muito diferente do repouso que ainda se prescreve noutros sítios.'),
+
+Tx('de-puenktlich','B2','Über Pünktlichkeit',
+ 'Um texto sobre um cliché — e sobre o que está realmente por baixo dele.',
+ ['Deutsche gelten als pünktlich.|DÓI-cha GUÉL-tan als PÜNKT-lirr|Os alemães passam por pontuais.',
+  'Das Klischee stimmt, aber es wird oft falsch verstanden.|das kli-XÊ xtimt, Á-ba es virt oft falx fea-XTÁN-dan|O cliché é verdade, mas costuma ser mal entendido.',
+  'Pünktlichkeit gilt hier nicht als Tugend an sich.|PÜNKT-lirr-kait guilt rría nirrt als TÚ-gant an zirr|A pontualidade não é vista aqui como virtude em si.',
+  'Sie gilt als Form von Respekt.|zi guilt als form fon re-XPÉKT|É vista como uma forma de respeito.',
+  'Wer zu spät kommt, nimmt dem anderen Zeit weg.|vêa tsu xpêt komt, nimt dêm ÁN-da-ran tsait vék|Quem chega tarde tira tempo ao outro.',
+  'Zeit ist das Einzige, was man nicht zurückgeben kann.|tsait ist das ÁIN-tsi-ga, vas man nirrt tsu-RÜK-guê-ban kan|O tempo é a única coisa que não se pode devolver.',
+  'Deshalb ist Verspätung keine Kleinigkeit.|DÉS-rralp ist fea-XPÊ-tung KÁI-na KLÁI-nirr-kait|Por isso um atraso não é uma bagatela.',
+  'Interessant ist allerdings, dass die Deutsche Bahn selten pünktlich ist.|in-ta-re-SSÁNT ist Á-la-dings, das di DÓI-cha ban ZÉL-tan PÜNKT-lirr ist|Curioso é, no entanto, que os comboios alemães raramente são pontuais.',
+  'Etwa ein Drittel der Fernzüge hat Verspätung.|ÉT-va ain DRÍ-tal dea FÉRN-tsü-ga rrat fea-XPÊ-tung|Cerca de um terço dos comboios de longo curso atrasa-se.',
+  'Darüber beschweren sich Deutsche leidenschaftlich.|da-RÜ-ba ba-XVÊ-ran zirr DÓI-cha LÁI-dan-xaft-lirr|Os alemães queixam-se disso apaixonadamente.',
+  'Das Schimpfen über die Bahn ist fast ein Volkssport.|das XÍM-pfan Ü-ba di ban ist fast ain FÓLKS-xport|Reclamar dos comboios é quase um desporto nacional.',
+  'Vielleicht liegt darin der eigentliche Kern.|fi-LÁIRRT líkt da-RÍN dea ÁI-gant-li-rra kérn|Talvez esteja aí o verdadeiro cerne.',
+  'Es geht nicht darum, dass alles funktioniert.|es guêt nirrt da-RÚM, das Á-las funk-tsio-NÍAT|Não se trata de que tudo funcione.',
+  'Es geht darum, dass man sich darauf verlassen kann.|es guêt da-RÚM, das man zirr da-RÁUF fea-LÁ-ssan kan|Trata-se de se poder contar com isso.',
+  'Und wenn nicht, dass man sich wenigstens beschweren darf.|unt vén nirrt, das man zirr VÊ-nirrs-tans ba-XVÊ-ran darf|E, quando não, de pelo menos se poder queixar.'],
+ ['gelten als|GUÉL-tan als|passar por, ser tido como','das Klischee|das kli-XÊ|cliché',
+  'stimmen|XTÍ-man|estar certo','die Tugend|di TÚ-gant|virtude','an sich|an zirr|em si',
+  'wegnehmen|VÉK-nê-man|tirar','das Einzige|das ÁIN-tsi-ga|a única coisa',
+  'zurückgeben|tsu-RÜK-guê-ban|devolver','die Kleinigkeit|di KLÁI-nirr-kait|ninharia',
+  'sich beschweren|zirr ba-XVÊ-ran|queixar-se','leidenschaftlich|LÁI-dan-xaft-lirr|apaixonadamente',
+  'schimpfen|XÍM-pfan|ralhar, reclamar','der Kern|dea kérn|cerne',
+  'es geht um|es guêt um|trata-se de','sich verlassen auf|zirr fea-LÁ-ssan auf|contar com',
+  'wenigstens|VÊ-nirrs-tans|pelo menos'],
+ 'Este texto é uma aula de B2 inteira. Tens <b>es geht um</b> e <b>es geht darum, dass</b> (trata-se de), o <b>da(r)-</b> a retomar ideias (<i>darüber, darin, darauf</i>), <b>gelten als</b>, e a passiva <i>wird verstanden</i>. Se dominares estes quatro mecanismos, escreves alemão formal correto.'),
+
+Tx('de-sprache','B2','Warum Deutsch so klingt, wie es klingt',
+ 'Sobre a língua em si, e sobre o que a sua arquitetura faz a quem a fala.',
+ ['Mark Twain schrieb einen berühmten Aufsatz über das Deutsche.|mark tuêin xríp ÁI-nan ba-RÜM-tan ÁUF-zats Ü-ba das DÓI-cha|Mark Twain escreveu um ensaio famoso sobre o alemão.',
+  'Er beschwerte sich über die Länge der Sätze.|ea ba-XVÊA-ta zirr Ü-ba di LÉN-ga dea ZÉ-tsa|Queixava-se do comprimento das frases.',
+  'Das Verb stehe am Ende, sagte er, und bis dahin habe man alles vergessen.|das vérp XTÊ-a am ÉN-da, ZÁK-ta ea, unt bis da-RRÍN RRÁ-ba man Á-las fea-GUÉ-ssan|O verbo fica no fim, dizia, e até lá já nos esquecemos de tudo.',
+  'Er hatte recht, und doch nicht ganz.|ea RRÁ-ta rérrt, unt dorr nirrt gants|Tinha razão, e ainda assim não totalmente.',
+  'Denn diese Struktur zwingt den Zuhörer, bis zum Schluss zuzuhören.|den DÍ-za xtruk-TÚA tsvingt dên TSÚ-rrö-ra, bis tsum xlus TSÚ-tsu-rrö-ran|É que esta estrutura obriga quem ouve a ouvir até ao fim.',
+  'Man kann einen deutschen Satz nicht unterbrechen, ohne ihn zu zerstören.|man kan ÁI-nan DÓI-chan zats nirrt un-ta-BRÉ-rran, Ô-na ín tsu tsea-XTÖ-ran|Não se pode interromper uma frase alemã sem a destruir.',
+  'Die Pointe kommt zuletzt.|di po-ÉN-ta komt tsu-LÉTST|O remate vem por último.',
+  'Manche sagen, das erkläre die deutsche Gründlichkeit.|MÁN-rra ZÁ-gan, das ea-KLÊ-ra di DÓI-cha GRÜNT-lirr-kait|Há quem diga que isso explica a minúcia alemã.',
+  'Das ist vermutlich zu einfach gedacht.|das ist fea-MÚT-lirr tsu ÁIN-farr gue-DÁRRT|Isso é provavelmente simplista demais.',
+  'Aber eines stimmt: Deutsch belohnt Geduld.|Á-ba ÁI-nas xtimt: doitx ba-LÔNT gue-DÚLT|Mas uma coisa é certa: o alemão recompensa a paciência.',
+  'Wer wartet, versteht.|vêa VÁR-tat, fea-XTÊT|Quem espera, entende.',
+  'Wer vorschnell urteilt, liegt falsch.|vêa FÔA-xnel ÚA-tailt, líkt falx|Quem julga à pressa, engana-se.',
+  'Vielleicht ist das die eigentliche Lektion dieser Sprache.|fi-LÁIRRT ist das di ÁI-gant-li-rra lek-TSIÔN DÍ-za XPRÁ-rra|Talvez seja essa a verdadeira lição desta língua.'],
+ ['der Aufsatz|dea ÁUF-zats|ensaio','die Länge|di LÉN-ga|comprimento','der Satz|dea zats|frase',
+  'bis dahin|bis da-RRÍN|até lá','recht haben|rérrt RRÁ-ban|ter razão',
+  'zwingen|TSVÍN-gan|obrigar','der Zuhörer|dea TSÚ-rrö-ra|ouvinte',
+  'unterbrechen|un-ta-BRÉ-rran|interromper','zerstören|tsea-XTÖ-ran|destruir',
+  'die Pointe|di po-ÉN-ta|remate, desfecho','zuletzt|tsu-LÉTST|por último',
+  'die Gründlichkeit|di GRÜNT-lirr-kait|minúcia','belohnen|ba-LÔ-nan|recompensar',
+  'die Geduld|di gue-DÚLT|paciência','vorschnell|FÔA-xnel|precipitado','urteilen|ÚA-tai-lan|julgar'],
+ 'Repara nos <b>Konjunktiv I</b>: <i>das Verb stehe</i>, <i>habe man</i>, <i>das erkläre</i>. É o discurso indirecto da imprensa e do ensaio alemão — marca que estás a relatar o que outro disse, sem subscrever. Vê-lo no texto e reconhecê-lo é exatamente o que o B2 pede.'),
+
+Tx('de-sehnsucht','C1','Sehnsucht',
+ 'Prosa de ensaio. A palavra que te explica a ti próprio.',
+ ['Es gibt Wörter, die eine Kultur verraten.|es guipt VÖR-ta, di ÁI-na kul-TÚA fea-RÁ-tan|Há palavras que denunciam uma cultura.',
+  'Sehnsucht ist so ein Wort.|ZÊN-zurrt ist zô ain vort|Sehnsucht é uma dessas palavras.',
+  'Es besteht aus «sehnen» und «Sucht».|es ba-XTÊT aus ZÊ-nan unt zurrt|É feita de "anseio" e "vício".',
+  'Verlangen und Krankheit in einem einzigen Begriff.|fea-LÁN-gan unt KRÁNK-rrait in ÁI-nam ÁIN-tsi-gan ba-GRÍF|Desejo e doença num único conceito.',
+  'Das ist keine zufällige Verbindung.|das ist KÁI-na TSÚ-fé-li-ga fea-BÍN-dung|Não é uma ligação casual.',
+  'Sehnsucht richtet sich nicht auf etwas Erreichbares.|ZÊN-zurrt RÍRR-tat zirr nirrt auf ÉT-vas ea-RÁIRR-bá-ras|A Sehnsucht não se dirige a algo alcançável.',
+  'Wäre es erreichbar, wäre es Wunsch.|VÊ-ra es ea-RÁIRR-bar, VÊ-ra es vunx|Se fosse alcançável, seria desejo.',
+  'Die Romantiker machten daraus ein Programm.|di ro-MÁN-ti-ka MÁRR-tan da-RÁUS ain pro-GRÁM|Os românticos fizeram disso um programa.',
+  'Novalis sprach von der «blauen Blume».|no-VÁ-lis xprárr fon dea BLÁU-an BLÚ-ma|Novalis falava da "flor azul".',
+  'Man findet sie nie. Das ist der Punkt.|man FÍN-dat zi ní. das ist dea punkt|Nunca se encontra. É esse o ponto.',
+  'Es gibt ein verwandtes Wort: Fernweh.|es guipt ain fea-VÁN-tas vort: FÉRN-vê|Há uma palavra aparentada: Fernweh.',
+  'Das Gegenteil von Heimweh.|das GUÊ-gan-tail fon RRÁIM-vê|O contrário de saudades de casa.',
+  'Der Schmerz, nicht fort zu sein.|dea xmérts, nirrt fort tsu zain|A dor de não estar longe.',
+  'Die Sehnsucht nach Orten, an denen man nie war.|di ZÊN-zurrt nárr ÓR-tan, an DÊ-nan man ní var|O anseio por sítios onde nunca se esteve.',
+  'Wer das kennt, braucht keine Erklärung.|vêa das kent, braurrt KÁI-na ea-KLÊ-rung|Quem conhece isso não precisa de explicação.',
+  'Wer es nicht kennt, dem hilft auch keine.|vêa es nirrt kent, dêm rrilft aurr KÁI-na|E a quem não conhece, nenhuma explicação serve.'],
+ ['verraten|fea-RÁ-tan|trair, denunciar','bestehen aus|ba-XTÊ-an aus|ser composto por',
+  'das Verlangen|das fea-LÁN-gan|desejo intenso','der Begriff|dea ba-GRÍF|conceito',
+  'zufällig|TSÚ-fé-lirr|casual','die Verbindung|di fea-BÍN-dung|ligação',
+  'sich richten auf|zirr RÍRR-tan auf|dirigir-se a','erreichbar|ea-RÁIRR-bar|alcançável',
+  'der Wunsch|dea vunx|desejo','verwandt|fea-VÁNT|aparentado',
+  'das Gegenteil|das GUÊ-gan-tail|o contrário','fort|fort|longe, fora',
+  'der Ort|dea ort|lugar','die Erklärung|di ea-KLÊ-rung|explicação'],
+ 'A construção das duas últimas frases — <b>Wer..., der...</b> — é a figura retórica alemã por excelência, e vais vê-la em todo o lado: <i>Wer das kennt, braucht keine Erklärung.</i> Repara também no <b>Konjunktiv II</b> a abrir uma hipótese irreal: <i>Wäre es erreichbar, wäre es Wunsch</i> — sem "wenn", com o verbo em primeiro. Elegantíssimo e muito literário.'),
+
+Tx('de-schuld','C1','Vergangenheitsbewältigung',
+ 'A palavra mais pesada da língua alemã, e o que ela construiu.',
+ ['Kein anderes Land hat ein Wort dafür.|kain ÁN-da-ras lant rrat ain vort da-FÜA|Nenhum outro país tem uma palavra para isto.',
+  'Vergangenheitsbewältigung: die Bewältigung der Vergangenheit.|fea-GÁN-gan-rraits-ba-vél-ti-gung: di ba-VÉL-ti-gung dea fea-GÁN-gan-rrait|O acerto de contas com o passado.',
+  'Nicht Verarbeitung, nicht Vergessen.|nirrt fea-ÁR-bai-tung, nirrt fea-GUÉ-ssan|Não elaboração, não esquecimento.',
+  'Bewältigung heißt: etwas, das grösser ist als man selbst, zu bezwingen.|ba-VÉL-ti-gung rraist: ÉT-vas, das GRÖ-ssa ist als man zélpst, tsu ba-TSVÍN-gan|Bewältigung significa dominar algo maior do que nós próprios.',
+  'Das Wort gibt zu, dass die Aufgabe kaum zu schaffen ist.|das vort guipt tsu, das di ÁUF-gá-ba kaum tsu XÁ-fan ist|A palavra admite que a tarefa é quase impossível.',
+  'Deutschland hat es trotzdem versucht, und zwar gründlich.|DÓICH-lant rrat es TRÓTS-dêm fea-ZÚRRT, unt tsvar GRÜNT-lirr|A Alemanha tentou-o ainda assim, e a fundo.',
+  'In fast jeder Stadt liegen Stolpersteine im Gehweg.|in fast IÊ-da xtat LÍ-gan XTÓL-pa-xtai-na im GUÊ-vêk|Em quase todas as cidades há "pedras de tropeço" no passeio.',
+  'Kleine Messingplatten mit einem Namen, einem Geburtsjahr, einem Todesdatum.|KLÁI-na MÉ-ssing-pla-tan mit ÁI-nam NÁ-man, ÁI-nam gue-BÚRTS-iár, ÁI-nam TÔ-das-dá-tum|Pequenas placas de latão com um nome, um ano de nascimento, uma data de morte.',
+  'Sie liegen vor dem letzten frei gewählten Wohnort.|zi LÍ-gan fôa dêm LÉTS-tan frai gue-VÊL-tan VÔN-ort|Estão diante da última morada escolhida livremente.',
+  'Man muss den Kopf senken, um sie zu lesen.|man mus dên kopf ZÉN-kan, um zi tsu LÊ-zan|É preciso baixar a cabeça para as ler.',
+  'Das ist beabsichtigt.|das ist ba-ÁP-zirr-tirrt|Isso é intencional.',
+  'Erinnerung ist in Deutschland keine Stimmung, sondern eine Pflicht.|ea-Í-na-rung ist in DÓICH-lant KÁI-na XTÍ-mung, ZÓN-dan ÁI-na pflirrt|Na Alemanha, a memória não é um estado de espírito, é um dever.',
+  'Ob das reicht, darüber streitet man bis heute.|op das raixt, da-RÜ-ba XTRÁI-tat man bis RRÓI-ta|Se isso basta, discute-se até hoje.',
+  'Aber dass man streitet, ist vielleicht schon die Antwort.|Á-ba das man XTRÁI-tat, ist fi-LÁIRRT xôn di ÁNT-vort|Mas o facto de se discutir é talvez já a resposta.'],
+ ['die Vergangenheit|di fea-GÁN-gan-rrait|o passado','die Bewältigung|di ba-VÉL-ti-gung|superação, domínio',
+  'die Verarbeitung|di fea-ÁR-bai-tung|elaboração','bezwingen|ba-TSVÍN-gan|vencer, dominar',
+  'zugeben|TSÚ-guê-ban|admitir','die Aufgabe|di ÁUF-gá-ba|tarefa','schaffen|XÁ-fan|conseguir',
+  'gründlich|GRÜNT-lirr|minuciosamente','der Stolperstein|dea XTÓL-pa-xtain|pedra de tropeço',
+  'der Gehweg|dea GUÊ-vêk|passeio','das Messing|das MÉ-ssing|latão',
+  'frei gewählt|frai gue-VÊLT|escolhido livremente','senken|ZÉN-kan|baixar',
+  'beabsichtigt|ba-ÁP-zirr-tirrt|intencional','die Erinnerung|di ea-Í-na-rung|memória',
+  'die Pflicht|di pflirrt|dever','streiten|XTRÁI-tan|discutir, disputar'],
+ 'Os <b>Stolpersteine</b> são de Gunter Demnig e já são mais de cem mil, por toda a Europa. O texto fecha com a construção que define o ensaio alemão: <b>Ob..., darüber...</b> seguido de <b>Aber dass..., ist...</b> — uma pergunta subordinada usada como sujeito. É difícil, é elegante, e é o nível a que querias chegar.')
+];
+})();
+
+</script>
+<script>
 window.LANG_IT = {
 code:'it', bcp:'it-IT', name:'Italiano', native:'Italiano',
 voiceHint:'it', testWord:'Buongiorno',
@@ -9842,6 +10724,220 @@ S('A2 · Corpo e saúde',[
 
 </script>
 <script>
+/* Leitura graduada em italiano. */
+(function(){
+function Tx(id,lvl,titulo,intro,frases,gloss,nota){
+ return {id:id,lvl:lvl,titulo:titulo,intro:intro,
+  frases:frases.map(function(r){var a=r.split('|');return{j:a[0],p:a[1],t:a[2]};}),
+  gloss:gloss.map(function(r){var a=r.split('|');return{w:a[0],p:a[1],t:a[2]};}),
+  nota:nota||''};
+}
+window.LANG_IT.textos=[
+
+Tx('it-caffe','A2','Il caffè',
+ 'Começa por aqui. É a coisa mais italiana que existe e tem regras.',
+ ['In Italia il caffè è un espresso.|in i-TÁ-lia il kaf-FÈ è un es-PRÉS-so|Em Itália, café é um espresso.',
+  'Se chiedi «un caffè», ti danno quello.|se KIÉ-di un kaf-FÈ, ti DÁN-no CUÉL-lo|Se pedires "um café", é isso que te dão.',
+  'Si beve al banco, in piedi, in due minuti.|si BÊ-ve al BÁN-co, in PIÉ-di, in DÚ-e mi-NÚ-ti|Bebe-se ao balcão, de pé, em dois minutos.',
+  'Al tavolo costa il doppio o il triplo.|al TÁ-vo-lo CÓS-ta il DÓP-pio o il TRÍ-plo|À mesa custa o dobro ou o triplo.',
+  'Non è una truffa: è scritto nel listino.|non è Ú-na TRÚF-fa: è SCRÍT-to nel lis-TÍ-no|Não é burla: está escrito na lista de preços.',
+  'Il cappuccino si beve solo la mattina.|il cap-put-TCHÍ-no si BÊ-ve SÔ-lo la mat-TÍ-na|O cappuccino bebe-se só de manhã.',
+  'Dopo pranzo, mai. Il latte fa male alla digestione.|DÔ-po PRÁN-tso, mai. il LÁT-te fa MÁ-le AL-la di-djes-TIÔ-ne|Depois do almoço, nunca. O leite faz mal à digestão.',
+  'Lo credono tutti, e non importa se è vero.|lo CRÊ-do-no TÚT-ti, e non im-PÓR-ta se è VÊ-ro|Toda a gente acredita nisso, e pouco importa se é verdade.',
+  'Dopo cena si prende un amaro.|DÔ-po TCHÊ-na si PRÉN-de un a-MÁ-ro|Depois do jantar toma-se um digestivo.',
+  'Il caffè si paga prima, alla cassa.|il kaf-FÈ si PÁ-ga PRÍ-ma, AL-la CÁS-sa|O café paga-se primeiro, na caixa.',
+  'Poi porti lo scontrino al barista.|poi PÓR-ti lo scon-TRÍ-no al ba-RÍS-ta|Depois levas o talão ao empregado.',
+  'A Napoli esiste il «caffè sospeso».|a NÁ-po-li e-ZÍS-te il kaf-FÈ sos-PÊ-zo|Em Nápoles existe o "café suspenso".',
+  'Paghi due caffè e ne bevi uno.|PÁ-gui DÚ-e kaf-FÈ e ne BÊ-vi Ú-no|Pagas dois cafés e bebes um.',
+  'L’altro resta lì, per chi non può pagarlo.|LÁL-tro RÉS-ta li, per ki non può pa-GÁR-lo|O outro fica lá, para quem não o pode pagar.'],
+ ['chiedere|KIÉ-de-re|pedir','al banco|al BÁN-co|ao balcão','in piedi|in PIÉ-di|de pé',
+  'il doppio|il DÓP-pio|o dobro','la truffa|la TRÚF-fa|burla','il listino|il lis-TÍ-no|tabela de preços',
+  'la digestione|la di-djes-TIÔ-ne|digestão','credere|CRÊ-de-re|acreditar',
+  'importare|im-por-TÁ-re|importar','l’amaro|la-MÁ-ro|digestivo amargo',
+  'la cassa|la CÁS-sa|caixa','lo scontrino|lo scon-TRÍ-no|talão','il barista|il ba-RÍS-ta|empregado de café',
+  'sospeso|sos-PÊ-zo|suspenso','restare|res-TÁ-re|ficar'],
+ 'O <b>caffè sospeso</b> é real e napolitano, e existe há mais de um século. Repara no <b>ne</b> a aparecer: <i>ne bevi uno</i> — "bebes um deles". É aquela partícula que o português não tem e que vais ouvir o tempo todo. E o <b>si</b> impessoal: <i>si beve, si paga, si prende</i> — exatamente o nosso "bebe-se".'),
+
+Tx('it-passeggiata','A2','La passeggiata',
+ 'O ritual italiano mais importante — e o mais fácil de imitar.',
+ ['Ogni sera, verso le sei, le strade si riempiono.|Ô-nhi SÊ-ra, VÉR-so le sei, le STRÁ-de si ri-ÉM-pio-no|Todas as tardes, por volta das seis, as ruas enchem-se.',
+  'È l’ora della passeggiata.|è LÔ-ra DÉL-la pas-sed-DJÁ-ta|É a hora do passeio.',
+  'Non si va da nessuna parte.|non si va da nes-SÚ-na PÁR-te|Não se vai a lado nenhum.',
+  'Si cammina avanti e indietro per il corso.|si cam-MÍ-na a-VÁN-ti e in-DIÉ-tro per il CÓR-so|Caminha-se para a frente e para trás pela avenida.',
+  'Si saluta, ci si ferma, si parla.|si sa-LÚ-ta, tchi si FÉR-ma, si PÁR-la|Cumprimenta-se, pára-se, conversa-se.',
+  'Poi si riprende a camminare.|poi si ri-PRÉN-de a cam-mi-NÁ-re|Depois recomeça-se a andar.',
+  'Le famiglie escono insieme.|le fa-MÍ-lhe ÉS-co-no in-SIÉ-me|As famílias saem juntas.',
+  'Gli anziani si siedono sulle panchine e guardano.|lhi an-TSIÁ-ni si SIÈ-do-no SÚL-le pan-KÍ-ne e GUÁR-da-no|Os idosos sentam-se nos bancos e observam.',
+  'I ragazzi fanno finta di non guardare.|i ra-GÁT-tsi FÁN-no FÍN-ta di non guar-DÁ-re|Os jovens fingem que não olham.',
+  'Ci si veste bene per la passeggiata.|tchi si VÉS-te BÉ-ne per la pas-sed-DJÁ-ta|Veste-se bem para o passeio.',
+  'Anche solo per fare due passi.|ÁN-ke SÔ-lo per FÁ-re DÚ-e PÁS-si|Mesmo que seja só para dar dois passos.',
+  'È la bella figura: farsi vedere al meglio.|è la BÉL-la fi-GÚ-ra: FÁR-si ve-DÊ-re al MÊ-lho|É a bella figura: mostrar-se no seu melhor.',
+  'Dura un’ora, forse due.|DÚ-ra u-NÔ-ra, FÓR-se DÚ-e|Dura uma hora, talvez duas.',
+  'Poi tutti vanno a cena.|poi TÚT-ti VÁN-no a TCHÊ-na|Depois toda a gente vai jantar.'],
+ ['riempirsi|ri-em-PÍR-si|encher-se','da nessuna parte|da nes-SÚ-na PÁR-te|a lado nenhum',
+  'camminare|cam-mi-NÁ-re|caminhar','avanti e indietro|a-VÁN-ti e in-DIÉ-tro|para a frente e para trás',
+  'il corso|il CÓR-so|avenida principal','fermarsi|fer-MÁR-si|parar','riprendere|ri-PRÉN-de-re|recomeçar',
+  'l’anziano|lan-TSIÁ-no|idoso','la panchina|la pan-KÍ-na|banco de jardim',
+  'fare finta|FÁ-re FÍN-ta|fingir','vestirsi|ves-TÍR-si|vestir-se',
+  'due passi|DÚ-e PÁS-si|uma voltinha','durare|du-RÁ-re|durar'],
+ 'Repara em <b>ci si veste</b> e <b>ci si ferma</b>: quando um verbo reflexivo leva o <i>si</i> impessoal, o primeiro <i>si</i> vira <b>ci</b>, para não haver dois seguidos. É um pormenor pequeno e muito revelador — quem o acerta soa nativo. E <b>fare due passi</b> não são literalmente dois passos: é "dar uma volta".'),
+
+Tx('it-treno','B1','Il treno delle 7:40',
+ 'Uma cena quotidiana, com tudo o que isso implica em Itália.',
+ ['Il treno delle 7:40 è in ritardo di venti minuti.|il TRÊ-no DÉL-le SÉT-te e kua-RÁN-ta è in ri-TÁR-do di VÉN-ti mi-NÚ-ti|O comboio das 7h40 está atrasado vinte minutos.',
+  'Sul tabellone appare la scritta «ritardo previsto».|sul ta-bel-LÔ-ne ap-PÁ-re la SCRÍT-ta ri-TÁR-do pre-VÍS-to|No painel aparece "atraso previsto".',
+  'Nessuno sembra sorpreso.|nes-SÚ-no SÉM-bra sor-PRÊ-zo|Ninguém parece surpreendido.',
+  'Un signore accanto a me sospira e dice: «Come sempre.»|un si-NHÔ-re ac-CÁN-to a me sos-PÍ-ra e DÍ-tche: CÔ-me SÉM-pre|Um senhor ao meu lado suspira e diz: "Como sempre."',
+  'Comincia una conversazione, perché in Italia comincia sempre.|co-MÍN-tcha Ú-na con-ver-sa-TSIÔ-ne, per-KÉ in i-TÁ-lia co-MÍN-tcha SÉM-pre|Começa uma conversa, porque em Itália começa sempre.',
+  '«Lei dove va?»|lei DÔ-ve va|"O senhor vai para onde?"',
+  '«A Bologna. E lei?»|a bo-LÔ-nha. e lei|"Para Bolonha. E o senhor?"',
+  '«Io scendo prima. Lavoro a Modena.»|Í-o XÉN-do PRÍ-ma. la-VÔ-ro a MÔ-de-na|"Eu desço antes. Trabalho em Módena."',
+  '«Tutti i giorni così?»|TÚT-ti i DJÓR-ni co-SÍ|"Todos os dias assim?"',
+  '«Da ventidue anni. Un’ora e mezza ad andare, un’ora e mezza a tornare.»|da ven-ti-DÚ-e ÁN-ni. u-NÔ-ra e MÉD-dza ad an-DÁ-re, u-NÔ-ra e MÉD-dza a tor-NÁ-re|"Há vinte e dois anos. Hora e meia para ir, hora e meia para voltar."',
+  '«Non le pesa?»|non le PÊ-za|"Não lhe custa?"',
+  'Alza le spalle. «Mia moglie è di qui. I figli sono cresciuti qui.»|ÁL-tsa le SPÁL-le. MÍ-a MÓ-lhe è di cui. i FÍ-lhi SÔ-no cre-XIÚ-ti cui|Encolhe os ombros. "A minha mulher é daqui. Os filhos cresceram aqui."',
+  '«Il lavoro si trova dove si trova.»|il la-VÔ-ro si TRÔ-va DÔ-ve si TRÔ-va|"O trabalho encontra-se onde se encontra."',
+  'Il treno arriva. Saliamo. Non ci diciamo più niente.|il TRÊ-no ar-RÍ-va. sa-LIÁ-mo. non tchi di-TCHÁ-mo piú NIÉN-te|O comboio chega. Subimos. Não dizemos mais nada.'],
+ ['il ritardo|il ri-TÁR-do|atraso','il tabellone|il ta-bel-LÔ-ne|painel','la scritta|la SCRÍT-ta|letreiro',
+  'previsto|pre-VÍS-to|previsto','sorpreso|sor-PRÊ-zo|surpreendido','accanto a|ac-CÁN-to a|ao lado de',
+  'sospirare|sos-pi-RÁ-re|suspirar','scendere|XÉN-de-re|descer','pesare|pe-ZÁ-re|pesar, custar',
+  'alzare le spalle|al-TSÁ-re le SPÁL-le|encolher os ombros','crescere|CRÉ-xe-re|crescer',
+  'trovarsi|tro-VÁR-si|encontrar-se','salire|sa-LÍ-re|subir, entrar'],
+ 'A frase <b>Il lavoro si trova dove si trova</b> é italianíssima: resignação dita sem drama, com um encolher de ombros. É prima da <i>pazienza</i>. Repara também em <b>Non le pesa?</b> — o <i>le</i> é o dativo formal (a si), porque se estão a tratar por <b>Lei</b>. Em Itália, dois desconhecidos num comboio tratam-se por Lei e conversam na mesma.'),
+
+Tx('it-nonna','B1','La cucina della nonna',
+ 'Comida, família e a razão por que ninguém discute com a avó.',
+ ['In Italia la ricetta migliore è sempre quella della nonna.|in i-TÁ-lia la ri-TCHÉT-ta mi-LHÔ-re è SÉM-pre CUÉL-la DÉL-la NÓN-na|Em Itália, a melhor receita é sempre a da avó.',
+  'Non importa cosa dicano i libri.|non im-PÓR-ta CÓ-za DÍ-ca-no i LÍ-bri|Não interessa o que digam os livros.',
+  'Ogni famiglia ha la sua versione del ragù.|Ô-nhi fa-MÍ-lha a la SÚ-a ver-SIÔ-ne del ra-GÙ|Cada família tem a sua versão do ragù.',
+  'E ogni famiglia è convinta che la sua sia l’unica giusta.|e Ô-nhi fa-MÍ-lha è con-VÍN-ta ke la SÚ-a SÍ-a LÚ-ni-ca DJÚS-ta|E cada família está convencida de que a sua é a única certa.',
+  'Discutere di cucina è uno sport nazionale.|dis-CÚ-te-re di cu-TCHÍ-na è Ú-no sport na-tsio-NÁ-le|Discutir de cozinha é um desporto nacional.',
+  'Panna nella carbonara? Guerra.|PÁN-na NÉL-la car-bo-NÁ-ra? GUÉR-ra|Natas na carbonara? Guerra.',
+  'Spaghetti spezzati? Offesa personale.|spa-GUÉT-ti spet-TSÁ-ti? of-FÊ-za per-so-NÁ-le|Esparguete partido ao meio? Ofensa pessoal.',
+  'Ananas sulla pizza? Non se ne parla.|a-na-NÁS SÚL-la PÍT-tsa? non se ne PÁR-la|Ananás na pizza? Nem se fala nisso.',
+  'Dietro queste reazioni c’è qualcosa di serio.|DIÉ-tro CUÉS-te re-a-TSIÔ-ni tchè cual-CÓ-za di SÈ-rio|Por trás destas reações há algo de sério.',
+  'Il cibo è memoria familiare.|il TCHÍ-bo è me-MÔ-ria fa-mi-LIÁ-re|A comida é memória familiar.',
+  'Cambiare la ricetta è cambiare la nonna.|cam-BIÁ-re la ri-TCHÉT-ta è cam-BIÁ-re la NÓN-na|Mudar a receita é mudar a avó.',
+  'Per questo quando mangi a casa di un italiano, devi ripetere.|per CUÉS-to CUÁN-do MÁN-dji a CÁ-za di un i-ta-LIÁ-no, DÊ-vi ri-PÈ-te-re|Por isso, quando comes em casa de um italiano, tens de repetir.',
+  'Non per fame. Per rispetto.|non per FÁ-me. per ris-PÉT-to|Não por fome. Por respeito.',
+  'E alla fine devi dire che era buonissimo.|e AL-la FÍ-ne DÊ-vi DÍ-re ke È-ra buo-NÍS-si-mo|E no fim tens de dizer que estava ótimo.',
+  'Non è una bugia. È educazione.|non è Ú-na bu-DJÍ-a. è e-du-ca-TSIÔ-ne|Não é mentira. É boa educação.'],
+ ['la ricetta|la ri-TCHÉT-ta|receita','importare|im-por-TÁ-re|importar','convinto|con-VÍN-to|convencido',
+  'giusto|DJÚS-to|certo','discutere|dis-CÚ-te-re|discutir','la panna|la PÁN-na|natas',
+  'spezzare|spet-TSÁ-re|partir','l’offesa|lof-FÊ-za|ofensa','dietro|DIÉ-tro|por trás de',
+  'la reazione|la re-a-TSIÔ-ne|reação','il cibo|il TCHÍ-bo|comida','la memoria|la me-MÔ-ria|memória',
+  'ripetere|ri-PÈ-te-re|repetir','la fame|la FÁ-me|fome','la bugia|la bu-DJÍ-a|mentira'],
+ 'Repara no <b>congiuntivo</b> a aparecer naturalmente: <i>cosa dicano i libri</i>, <i>che la sua sia l’unica giusta</i>. Depois de <i>non importa</i> e de <i>essere convinto che</i>, o italiano exige conjuntivo — e tu já o tens em português. É a tua vantagem a funcionar. E <b>buonissimo</b>: o superlativo em -issimo é generosidade italiana, não exagero. Usa-o.'),
+
+Tx('it-medico','B2','Dal medico di base',
+ 'A consulta italiana. Do teu lado, com o registo do doente.',
+ ['«Buongiorno dottore, scusi il disturbo.»|buon-DJÓR-no dot-TÔ-re, SCÚ-zi il dis-TÚR-bo|"Bom dia doutor, desculpe o incómodo."',
+  '«Si figuri. Mi dica.»|si fi-GÚ-ri. mi DÍ-ca|"Ora essa. Diga."',
+  '«È da un po’ che non mi sento bene.»|è da un pò ke non mi SÉN-to BÉ-ne|"Há já algum tempo que não me sinto bem."',
+  '«Mi spieghi meglio. Cosa sente?»|mi SPIÉ-gui MÊ-lho. CÓ-za SÉN-te|"Explique-me melhor. O que sente?"',
+  '«Una stanchezza continua. Mi sveglio già stanco.»|Ú-na stan-KÉT-tsa con-TÍ-nua. mi ZVÉ-lho djà STÁN-co|"Um cansaço constante. Acordo já cansado."',
+  '«Da quanto tempo?»|da CUÁN-to TÉM-po|"Desde quando?"',
+  '«Saranno tre mesi.»|sa-RÁN-no tre MÊ-zi|"Devem ser uns três meses."',
+  '«Dorme bene?»|DÓR-me BÉ-ne|"Dorme bem?"',
+  '«Mi addormento tardi. E mi sveglio alle quattro.»|mi ad-dor-MÉN-to TÁR-di. e mi ZVÉ-lho AL-le CUÁT-tro|"Adormeço tarde. E acordo às quatro."',
+  '«E poi riesce a riaddormentarsi?»|e poi ri-ÉXE a ri-ad-dor-men-TÁR-si|"E depois consegue voltar a adormecer?"',
+  '«Quasi mai.»|CUÁ-zi mai|"Quase nunca."',
+  '«Ha perso peso? Appetito?»|a PÉR-so PÊ-zo? ap-pe-TÍ-to|"Perdeu peso? Apetite?"',
+  '«Mangio meno. Ma non è questo che mi preoccupa.»|MÁN-djo MÊ-no. ma non è CUÉS-to ke mi pre-oc-CÚ-pa|"Como menos. Mas não é isso que me preocupa."',
+  '«E cosa la preoccupa?»|e CÓ-za la pre-oc-CÚ-pa|"E o que o preocupa?"',
+  '«Non riesco più a interessarmi a niente.»|non ri-ÉS-co piú a in-te-res-SÁR-mi a NIÉN-te|"Já não consigo interessar-me por nada."',
+  'Il medico posa la penna.|il MÈ-di-co PÔ-za la PÉN-na|O médico pousa a caneta.',
+  '«Facciamo le analisi, per escludere.»|fat-TCHÁ-mo le a-NÁ-li-zi, per es-CLÚ-de-re|"Vamos fazer análises, para excluir."',
+  '«Ma credo che dovremmo parlare anche d’altro.»|ma CRÊ-do ke do-VRÉM-mo par-LÁ-re ÁN-ke DÁL-tro|"Mas acho que devíamos falar também de outra coisa."'],
+ ['il disturbo|il dis-TÚR-bo|incómodo','si figuri|si fi-GÚ-ri|ora essa (formal)',
+  'spiegare|spie-GÁ-re|explicar','la stanchezza|la stan-KÉT-tsa|cansaço',
+  'svegliarsi|sve-LHÁR-si|acordar','addormentarsi|ad-dor-men-TÁR-si|adormecer',
+  'riuscire a|riu-XÍ-re a|conseguir','perdere peso|PÉR-de-re PÊ-zo|perder peso',
+  'l’appetito|lap-pe-TÍ-to|apetite','preoccupare|pre-oc-cu-PÁ-re|preocupar',
+  'interessarsi a|in-te-res-SÁR-si a|interessar-se por','posare|po-ZÁ-re|pousar',
+  'le analisi|le a-NÁ-li-zi|análises','escludere|es-CLÚ-de-re|excluir'],
+ 'O diálogo é um rastreio de depressão feito sem nomear a palavra, que é como se faz. Repara em <b>Saranno tre mesi</b> — futuro usado para suposição, "devem ser". E no fim, <i>credo che dovremmo</i>: conjuntivo depois de <i>credo che</i>, e condicional para suavizar. É assim que um médico italiano aborda um assunto difícil.'),
+
+Tx('it-sud','B2','Questione meridionale',
+ 'As duas Itálias. Um texto sobre uma ferida de 160 anos.',
+ ['L’Italia è un paese unito dal 1861.|li-TÁ-lia è un pa-ÊZ-e u-NÍ-to dal mil-le-ot-to-TCHÉN-to-ses-san-TÚ-no|A Itália está unida desde 1861.',
+  'Ma «unito» è una parola complicata.|ma u-NÍ-to è Ú-na pa-RÔ-la com-pli-CÁ-ta|Mas "unida" é uma palavra complicada.',
+  'Massimo d’Azeglio avrebbe detto: «Fatta l’Italia, bisogna fare gli italiani.»|MÁS-si-mo da-TSÉ-lho a-VRÉB-be DÉT-to: FÁT-ta li-TÁ-lia, bi-ZÔ-nha FÁ-re lhi i-ta-LIÁ-ni|Massimo d’Azeglio terá dito: "Feita a Itália, é preciso fazer os italianos."',
+  'Centosessant’anni dopo, il lavoro non è finito.|tchen-to-ses-san-TÁN-ni DÔ-po, il la-VÔ-ro non è fi-NÍ-to|Cento e sessenta anos depois, o trabalho não acabou.',
+  'Il reddito del Nord è quasi il doppio di quello del Sud.|il RÉD-di-to del nord è CUÁ-zi il DÓP-pio di CUÉL-lo del sud|O rendimento do Norte é quase o dobro do do Sul.',
+  'La disoccupazione giovanile al Sud supera il trenta per cento.|la di-zoc-cu-pa-TSIÔ-ne djo-va-NÍ-le al sud SÚ-pe-ra il TRÉN-ta per TCHÉN-to|O desemprego jovem no Sul passa os trinta por cento.',
+  'Ogni anno decine di migliaia di giovani si spostano al Nord.|Ô-nhi ÁN-no de-TCHÍ-ne di mi-LHÁ-ia di DJÔ-va-ni si SPÓS-ta-no al nord|Todos os anos dezenas de milhares de jovens mudam-se para o Norte.',
+  'Molti non tornano.|MÓL-ti non TÓR-na-no|Muitos não voltam.',
+  'Si chiama «fuga dei cervelli», ma è più semplice di così.|si KIÁ-ma FÚ-ga dei tchér-VÉL-li, ma è piú SÉM-pli-tche di co-SÍ|Chama-se "fuga de cérebros", mas é mais simples do que isso.',
+  'Dove non c’è lavoro, la gente se ne va.|DÔ-ve non tchè la-VÔ-ro, la DJÉN-te se ne va|Onde não há trabalho, as pessoas vão-se embora.',
+  'Eppure il Sud non è povero di tutto.|ep-PÚ-re il sud non è PÔ-ve-ro di TÚT-to|E no entanto o Sul não é pobre em tudo.',
+  'Ha il mare, l’agricoltura, metà del patrimonio archeologico del paese.|a il MÁ-re, la-gri-col-TÚ-ra, me-TÀ del pa-tri-MÔ-nio ar-ke-o-LÔ-dji-co del pa-ÊZ-e|Tem o mar, a agricultura, metade do património arqueológico do país.',
+  'Quello che manca non sono le risorse.|CUÉL-lo ke MÁN-ca non SÔ-no le ri-SÓR-se|O que falta não são os recursos.',
+  'È la fiducia che qualcosa possa cambiare.|è la fi-DÚ-tcha ke cual-CÓ-za PÓS-sa cam-BIÁ-re|É a confiança em que algo possa mudar.'],
+ ['unito|u-NÍ-to|unido','complicato|com-pli-CÁ-to|complicado','bisogna|bi-ZÔ-nha|é preciso',
+  'il reddito|il RÉD-di-to|rendimento','la disoccupazione|la di-zoc-cu-pa-TSIÔ-ne|desemprego',
+  'superare|su-pe-RÁ-re|ultrapassar','spostarsi|spos-TÁR-si|deslocar-se',
+  'la fuga|la FÚ-ga|fuga','il cervello|il tchér-VÉL-lo|cérebro','andarsene|an-DÁR-se-ne|ir-se embora',
+  'eppure|ep-PÚ-re|e no entanto','l’agricoltura|la-gri-col-TÚ-ra|agricultura',
+  'il patrimonio|il pa-tri-MÔ-nio|património','mancare|man-CÁ-re|faltar',
+  'la risorsa|la ri-SÓR-sa|recurso','la fiducia|la fi-DÚ-tcha|confiança'],
+ 'Repara em <b>se ne va</b> e <b>andarsene</b>: o verbo pronominal com <i>ne</i> incorporado, que significa ir-se embora. É das construções mais usadas e das mais difíceis para estrangeiros. E <b>avrebbe detto</b> no início — condicional passado usado para dizer "terá dito", marcando que a citação é atribuída mas não certa. Jornalismo italiano puro.'),
+
+Tx('it-sprezzatura','C1','Sprezzatura',
+ 'Uma palavra do século XVI que explica a estética italiana inteira.',
+ ['Nel 1528 Baldassarre Castiglione pubblicò «Il Cortegiano».|nel MÍL-le-tchin-cue-TCHÉN-to-ven-TÓT-to bal-das-SÁR-re cas-ti-LHÔ-ne pub-bli-CÒ il cor-te-DJÁ-no|Em 1528, Baldassarre Castiglione publicou "O Cortesão".',
+  'In quel libro inventò una parola destinata a durare: sprezzatura.|in cuel LÍ-bro in-ven-TÒ Ú-na pa-RÔ-la des-ti-NÁ-ta a du-RÁ-re: spret-tsa-TÚ-ra|Nesse livro inventou uma palavra destinada a durar: sprezzatura.',
+  'La definì come «una certa noncuranza».|la de-fi-NÌ CÔ-me Ú-na TCHÉR-ta non-cu-RÁN-tsa|Definiu-a como "um certo descuido".',
+  'L’arte di nascondere l’arte.|LÁR-te di nas-CÓN-de-re LÁR-te|A arte de esconder a arte.',
+  'Fare le cose difficili come se non costassero nulla.|FÁ-re le CÔ-ze dif-FÍ-tchi-li CÔ-me se non cos-TÁS-se-ro NÚL-la|Fazer o difícil como se não custasse nada.',
+  'Castiglione sapeva che lo sforzo visibile è volgare.|cas-ti-LHÔ-ne sa-PÊ-va ke lo SFÓR-tso vi-ZÍ-bi-le è vol-GÁ-re|Castiglione sabia que o esforço visível é vulgar.',
+  'Chi suda, perde.|ki SÚ-da, PÉR-de|Quem transpira, perde.',
+  'Cinque secoli dopo, l’idea è ancora dappertutto.|TCHÍN-cue SÈ-co-li DÔ-po, li-DÈ-a è an-CÔ-ra dap-per-TÚT-to|Cinco séculos depois, a ideia continua em todo o lado.',
+  'È nella giacca buttata sulle spalle senza infilare le maniche.|è NÉL-la DJÁC-ca but-TÁ-ta SÚL-le SPÁL-le SÉN-tsa in-fi-LÁ-re le MÁ-ni-ke|Está no casaco atirado aos ombros sem enfiar as mangas.',
+  'Nel nodo della cravatta leggermente storto.|nel NÔ-do DÉL-la cra-VÁT-ta led-djer-MÉN-te STÓR-to|No nó da gravata ligeiramente torto.',
+  'Nel cuoco che dice «ho buttato lì due cose».|nel CUÓ-co ke DÍ-tche o but-TÁ-to li DÚ-e CÔ-ze|No cozinheiro que diz "atirei para ali duas coisas".',
+  'E che ha lavorato sei ore.|e ke a la-vo-RÁ-to sei Ô-re|E que trabalhou seis horas.',
+  'La sprezzatura non è pigrizia.|la spret-tsa-TÚ-ra non è pi-GRÍ-tsia|A sprezzatura não é preguiça.',
+  'È il contrario: è tanto lavoro che non si vede più.|è il con-TRÁ-rio: è TÁN-to la-VÔ-ro ke non si VÊ-de piú|É o contrário: é tanto trabalho que já não se vê.',
+  'Il paradosso è che, una volta spiegata, smette di funzionare.|il pa-ra-DÓS-so è ke, Ú-na VÓL-ta spie-GÁ-ta, ZMÉT-te di fun-tsio-NÁ-re|O paradoxo é que, uma vez explicada, deixa de funcionar.'],
+ ['pubblicare|pub-bli-CÁ-re|publicar','inventare|in-ven-TÁ-re|inventar',
+  'destinato a|des-ti-NÁ-to a|destinado a','definire|de-fi-NÍ-re|definir',
+  'la noncuranza|la non-cu-RÁN-tsa|descuido estudado','nascondere|nas-CÓN-de-re|esconder',
+  'costare|cos-TÁ-re|custar','lo sforzo|lo SFÓR-tso|esforço','volgare|vol-GÁ-re|vulgar',
+  'sudare|su-DÁ-re|transpirar','dappertutto|dap-per-TÚT-to|por todo o lado',
+  'la giacca|la DJÁC-ca|casaco','la manica|la MÁ-ni-ca|manga','il nodo|il NÔ-do|nó',
+  'storto|STÓR-to|torto','la pigrizia|la pi-GRÍ-tsia|preguiça','smettere|ZMÉT-te-re|deixar de'],
+ 'Tens aqui o <b>passato remoto</b> em uso real — <i>pubblicò, inventò, definì</i> — porque é registo literário e histórico. E o <b>congiuntivo imperfetto</b> em <i>come se non costassero nulla</i>: depois de <i>come se</i>, sempre conjuntivo imperfeito, nunca indicativo. Esse é um dos poucos erros que um italiano culto nota imediatamente.'),
+
+Tx('it-lingua','C1','Una lingua senza paese',
+ 'Como se inventou o italiano. E porque é que toda a gente fala dialeto.',
+ ['Quando l’Italia si unì, quasi nessuno parlava italiano.|CUÁN-do li-TÁ-lia si u-NÌ, CUÁ-zi nes-SÚ-no par-LÁ-va i-ta-LIÁ-no|Quando a Itália se uniu, quase ninguém falava italiano.',
+  'Le stime parlano del due e mezzo per cento della popolazione.|le STÍ-me PÁR-la-no del DÚ-e e MÉD-dzo per TCHÉN-to DÉL-la po-po-la-TSIÔ-ne|As estimativas falam de dois e meio por cento da população.',
+  'Tutti gli altri parlavano la lingua del proprio luogo.|TÚT-ti lhi ÁL-tri par-LÁ-va-no la LÍN-gua del PRÔ-prio LUÓ-go|Todos os outros falavam a língua do seu lugar.',
+  'Napoletano, siciliano, veneto, piemontese, sardo.|na-po-le-TÁ-no, si-tchi-LIÁ-no, VÈ-ne-to, pie-mon-TÊ-ze, SÁR-do|Napolitano, siciliano, véneto, piemontês, sardo.',
+  'Non dialetti nel senso di varianti, ma lingue a sé.|non dia-LÉT-ti nel SÉN-so di va-RIÁN-ti, ma LÍN-gue a se|Não dialetos no sentido de variantes, mas línguas próprias.',
+  'Un veneziano e un siciliano non si capivano affatto.|un ve-ne-TSIÁ-no e un si-tchi-LIÁ-no non si ca-PÍ-va-no af-FÁT-to|Um veneziano e um siciliano não se entendiam de todo.',
+  'L’italiano standard nacque come lingua scritta, non parlata.|li-ta-LIÁ-no STÁN-dard NÁC-cue CÔ-me LÍN-gua SCRÍT-ta, non par-LÁ-ta|O italiano padrão nasceu como língua escrita, não falada.',
+  'Si basava sul fiorentino del Trecento.|si ba-ZÁ-va sul fio-ren-TÍ-no del tre-TCHÉN-to|Baseava-se no florentino do século XIV.',
+  'Cioè sulla lingua di Dante, morto nel 1321.|tchoè SÚL-la LÍN-gua di DÁN-te, MÓR-to nel MÍL-le-tre-TCHÉN-to-ven-TÚ-no|Ou seja, na língua de Dante, morto em 1321.',
+  'Gli italiani hanno imparato a parlarsi in una lingua di cinque secoli prima.|lhi i-ta-LIÁ-ni ÁN-no im-pa-RÁ-to a par-LÁR-si in Ú-na LÍN-gua di TCHÍN-cue SÈ-co-li PRÍ-ma|Os italianos aprenderam a falar uns com os outros numa língua de cinco séculos antes.',
+  'Chi insegnò loro? Non la scuola, almeno non solo.|ki in-se-NHÒ LÔ-ro? non la SCUÓ-la, al-MÊ-no non SÔ-lo|Quem lhes ensinou? Não a escola, pelo menos não só.',
+  'Fu la televisione, negli anni Cinquanta.|fu la te-le-vi-ZIÔ-ne, NÉ-lhi ÁN-ni tchin-CUÁN-ta|Foi a televisão, nos anos cinquenta.',
+  'Un paese intero imparò la propria lingua guardando la TV.|un pa-ÊZ-e in-TÊ-ro im-pa-RÒ la PRÔ-pria LÍN-gua guar-DÁN-do la ti-VÙ|Um país inteiro aprendeu a sua própria língua a ver televisão.',
+  'Oggi quasi tutti parlano italiano, e quasi tutti parlano anche altro.|ÔD-dji CUÁ-zi TÚT-ti PÁR-la-no i-ta-LIÁ-no, e CUÁ-zi TÚT-ti PÁR-la-no ÁN-ke ÁL-tro|Hoje quase todos falam italiano, e quase todos falam também outra coisa.',
+  'Quella seconda lingua è dove tengono le emozioni.|CUÉL-la se-CÓN-da LÍN-gua è DÔ-ve TÉN-go-no le e-mo-TSIÔ-ni|Essa segunda língua é onde guardam as emoções.'],
+ ['unirsi|u-NÍR-si|unir-se','la stima|la STÍ-ma|estimativa','il luogo|il LUÓ-go|lugar',
+  'il dialetto|il dia-LÉT-to|dialeto','la variante|la va-RIÁN-te|variante',
+  'a sé|a se|por si, própria','affatto|af-FÁT-to|de todo','nascere|NÁ-xe-re|nascer',
+  'basarsi su|ba-ZÁR-si su|basear-se em','insegnare|in-se-NHÁ-re|ensinar',
+  'almeno|al-MÊ-no|pelo menos','intero|in-TÊ-ro|inteiro','proprio|PRÔ-prio|próprio',
+  'tenere|te-NÊ-re|guardar, manter'],
+ 'A última frase explica mais sobre a Itália do que qualquer estatística: o italiano é a língua pública, o dialeto é a língua do afeto. Um napolitano zanga-se, ama e chora em napolitano. Se tens família italiana, vale a pena perguntar de que <b>região</b> vinham — a língua da bisavó não era "italiano". E repara: passato remoto em todo o texto (<i>nacque, fu, imparò, insegnò</i>), porque é registo histórico.')
+];
+})();
+
+</script>
+<script>
 'use strict';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>
@@ -9961,7 +11057,7 @@ let cur=0, tab='hoje';
 const L=()=>LANGS[cur];
 
 const KEY='falar.v1';
-let DB={lang:0, srs:{}, seen:{}, started:null, alfabeto:false, novos:25, nivel:{}, somOk:0};
+let DB={lang:0, srs:{}, seen:{}, started:null, alfabeto:false, novos:25, nivel:{}, somOk:0, lidos:{}};
 function load(){
   try{ const r=JSON.parse(localStorage.getItem(KEY)||'null');
     if(r&&typeof r==='object'){ DB=Object.assign(DB,r); } }catch(e){}
@@ -10074,6 +11170,7 @@ const TABS_BASE=[['hoje','Hoje','◉'],['sons','Sons','♪'],['escrita','Placas'
 const TABS=()=>{
   const t=TABS_BASE.slice();
   if(L().curso&&L().curso.length) t.splice(1,0,['curso','Curso','▲']);
+  if(L().textos&&L().textos.length) t.splice(L().curso?2:1,0,['ler','Ler','▤']);
   return t;
 };
 function paintNav(){
@@ -10289,12 +11386,80 @@ function viewPlano(){
       <ul>${p.d.map(x=>'<li>'+esc(x)+'</li>').join('')}</ul></div>`).join('')}</div>`;
 }
 
+
+/* ===================== leitura graduada ===================== */
+let txtAberto=null, txtTudo=false;
+const TXT=()=>(L().textos||[]);
+function viewLer(){
+  const ts=TXT();
+  if(txtAberto){
+    const t=ts.find(x=>x.id===txtAberto);
+    if(t) return viewTexto(t);
+    txtAberto=null;
+  }
+  const porNivel={};
+  ts.forEach(t=>{ (porNivel[t.lvl]=porNivel[t.lvl]||[]).push(t); });
+  const lidos=DB.lidos||{};
+  return `<div class="card"><h2>Ler em ${esc(L().name)}</h2>
+    <p>Textos a sério, por nível. Lê a frase na língua, tenta perceber,
+    e só depois toca para ver a tradução. É assim que se chega ao C1 —
+    não com mais cartões, com páginas.</p></div>`
+  + NIVEIS.filter(n=>porNivel[n]).map(n=>
+    `<div class="card"><h2>${n}</h2>${porNivel[n].map(t=>
+      `<button class="txt" data-id="${esc(t.id)}">
+        <b>${esc(t.titulo)}</b>${lidos[t.id]?' <span class="ok">✓</span>':''}
+        <span>${esc(t.intro)}</span>
+        <i>${t.frases.length} frases · ${t.gloss.length} palavras novas</i>
+      </button>`).join('')}</div>`).join('');
+}
+function viewTexto(t){
+  const lidos=DB.lidos||{};
+  return `<div class="card leitor">
+    <button class="voltar" id="voltar">← todos os textos</button>
+    <h2>${esc(t.titulo)}</h2>
+    <p class="intro">${esc(t.intro)}</p>
+    <button class="lv2" id="tudo">${txtTudo?'esconder traduções':'mostrar tudo traduzido'}</button>
+    <div class="frases">${t.frases.map((f,i)=>
+      `<div class="fr ${txtTudo?'aberta':''}" data-i="${i}">
+        <div class="orig">${esc(f.j)}</div>
+        ${f.p?`<div class="pron">${esc(f.p)}</div>`:''}
+        <div class="trad">${esc(f.t)}</div>
+      </div>`).join('')}</div>
+    ${t.nota?`<div class="nota"><b>Nota</b> ${t.nota}</div>`:''}
+    </div>
+  <div class="card"><h2>Palavras novas</h2>
+    <div class="gl">${t.gloss.map(g=>
+      `<div class="gi"><b>${esc(g.w)}</b><span>${esc(g.p||'')}</span><i>${esc(g.t)}</i></div>`).join('')}</div>
+    <button class="lv2" id="marcar">${lidos[t.id]?'lido ✓ — marcar como não lido':'marcar como lido'}</button>
+  </div>`;
+}
+function wireLer(){
+  const v=$('view');
+  for(const b of v.querySelectorAll('button.txt'))
+    b.onclick=()=>{ txtAberto=b.dataset.id; txtTudo=false; paint(); window.scrollTo(0,0); };
+  const vb=$('voltar'); if(vb) vb.onclick=()=>{ txtAberto=null; paint(); window.scrollTo(0,0); };
+  const tb=$('tudo'); if(tb) tb.onclick=()=>{ txtTudo=!txtTudo; paint(); };
+  for(const f of v.querySelectorAll('.fr')){
+    f.onclick=()=>{
+      f.classList.toggle('aberta');
+      const o=f.querySelector('.orig');
+      if(o) say(o.textContent,.75);
+    };
+  }
+  const m=$('marcar');
+  if(m) m.onclick=()=>{ DB.lidos=DB.lidos||{};
+    if(DB.lidos[txtAberto]) delete DB.lidos[txtAberto]; else DB.lidos[txtAberto]=1;
+    save(); paint(); };
+}
+
 function paint(){
   paintLangs(); paintNav();
   const v=$('view');
-  v.innerHTML = tab==='hoje'? viewHoje() : tab==='curso'? viewCurso() : tab==='sons'? viewSons()
+  v.innerHTML = tab==='hoje'? viewHoje() : tab==='curso'? viewCurso() : tab==='ler'? viewLer()
+    : tab==='sons'? viewSons()
     : tab==='escrita'? viewEscrita() : tab==='frases'? viewFrases() : viewPlano();
   if(tab==='hoje') wireHoje();
+  if(tab==='ler') wireLer();
   const alfa=$('alfa');
   if(alfa) alfa.onclick=()=>{ DB.alfabeto=!DB.alfabeto; save(); paint(); };
   for(const b of v.querySelectorAll('button.lv'))
